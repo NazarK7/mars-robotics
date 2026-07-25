@@ -12,13 +12,14 @@ export const SITE = {
   emailDirect: 'ciro@marsroboticsystems.com',
   phone: '+34601367010',
   phoneDisplay: '+34 601 367 010',
+  phoneSecondary: '+34653067210',
+  phoneSecondaryDisplay: '+34 653 06 72 10',
   street: 'Calle José Burguera 37',
   postalCode: '46400',
   city: 'Cullera',
   region: 'Valencia',
   country: 'ES',
   linkedin: 'https://www.linkedin.com/in/ciro-capelletta/',
-  /** TODO: CIF della S.L. — obbligatorio nel footer per una società spagnola */
   vatId: '',
 } as const;
 

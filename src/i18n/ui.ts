@@ -7,10 +7,10 @@ export const DEFAULT_LOCALE: Locale = 'en';
 export const LOCALE_META: Record<Locale, {
   label: string; short: string; htmlLang: string; ogLocale: string;
 }> = {
-  en: { label: 'English',  short: 'EN', htmlLang: 'en',    ogLocale: 'en_GB' },
-  es: { label: 'Español',  short: 'ES', htmlLang: 'es-ES', ogLocale: 'es_ES' },
+  en: { label: 'English', short: 'EN', htmlLang: 'en', ogLocale: 'en_GB' },
+  es: { label: 'Español', short: 'ES', htmlLang: 'es-ES', ogLocale: 'es_ES' },
   it: { label: 'Italiano', short: 'IT', htmlLang: 'it-IT', ogLocale: 'it_IT' },
-  de: { label: 'Deutsch',  short: 'DE', htmlLang: 'de-DE', ogLocale: 'de_DE' },
+  de: { label: 'Deutsch', short: 'DE', htmlLang: 'de-DE', ogLocale: 'de_DE' },
 };
 
 export const ui = {
@@ -23,8 +23,10 @@ export const ui = {
     },
     meta: {
       homeTitle: 'Robot programming and commissioning across Europe',
-      homeDescription:
-        'On-site robot programming, commissioning and machine vision for automotive lines across Europe. ABB, KUKA, FANUC, COMAU, Yaskawa. Based in Cullera, Spain.',
+      homeDescription: 'On-site robot programming, commissioning and machine vision for automotive lines across Europe. ABB, KUKA, FANUC, COMAU, Yaskawa. Based in Cullera, Spain.',
+      contactTitle: 'Contact — On-site Robot Programming Engineers',
+      contactDescription: 'Send your cell layout, application and dates. On-site robot programming, commissioning and machine vision engineers across Europe, based in Cullera, Spain.',
+      notFoundTitle: 'Page Not Found',
     },
     hero: {
       eyebrow: `On site since ${'\u200B'}`,
@@ -52,18 +54,30 @@ export const ui = {
       title: 'Six things, done properly.',
       lede: 'We do not sell hardware and we do not build lines. We make the ones you already have run.',
       items: [
-        { name: 'Robot programming',
-          body: 'ABB, KUKA, FANUC, COMAU, Yaskawa, Mitsubishi, Panasonic, Universal Robots. Native languages, your customer\u2019s standards, no shortcuts.' },
-        { name: 'Commissioning & start-up',
-          body: 'Power-on to production. Robots, PLCs and field devices configured to the standard your customer signed off on.' },
-        { name: 'Machine vision',
-          body: 'Cognex, ISRA, VMT, INOS. Part location, robot guidance and inline quality control that survives a real production shift.' },
-        { name: 'PLC programming',
-          body: 'Siemens and Allen-Bradley, to your house standard or to ours. Fieldbus and device configuration included.' },
-        { name: 'Offline programming & virtual commissioning',
-          body: 'Simulation before steel. Reach, cycle and collisions validated while the cell is still a CAD model.' },
-        { name: 'Cycle time optimisation',
-          body: 'Motion and communication tuned together. The capacity gain that costs nothing but knowing where to look.' },
+        {
+          name: 'Robot programming',
+          body: 'ABB, KUKA, FANUC, COMAU, Yaskawa, Mitsubishi, Panasonic, Universal Robots. Native languages, your customer\u2019s standards, no shortcuts.'
+        },
+        {
+          name: 'Commissioning & start-up',
+          body: 'Power-on to production. Robots, PLCs and field devices configured to the standard your customer signed off on.'
+        },
+        {
+          name: 'Machine vision',
+          body: 'Cognex, ISRA, VMT, INOS. Part location, robot guidance and inline quality control that survives a real production shift.'
+        },
+        {
+          name: 'PLC programming',
+          body: 'Siemens and Allen-Bradley, to your house standard or to ours. Fieldbus and device configuration included.'
+        },
+        {
+          name: 'Offline programming & virtual commissioning',
+          body: 'Simulation before steel. Reach, cycle and collisions validated while the cell is still a CAD model.'
+        },
+        {
+          name: 'Cycle time optimisation',
+          body: 'Motion and communication tuned together. The capacity gain that costs nothing but knowing where to look.'
+        },
       ],
     },
     applications: {
@@ -84,11 +98,21 @@ export const ui = {
       cta: 'Send your CV',
     },
     contact: {
-      eyebrow: 'Contact',
-      title: 'Tell us what the line has to do.',
+      eyebrow: 'Contact', title: 'Tell us what the line has to do.',
       body: 'Send the cell layout, the application and the dates. You get a scoped answer, not a brochure.',
-      cta: 'Request a quote',
-      emailLabel: 'Email', phoneLabel: 'Phone', addressLabel: 'Office',
+      cta: 'Request a quote', emailLabel: 'Email', phoneLabel: 'Phone', addressLabel: 'Office',
+      form: {
+        heading: 'Send your request',
+        nameLabel: 'Name', emailLabel: 'Email', phoneLabel: 'Phone (optional)', companyLabel: 'Company (optional)',
+        messageLabel: 'Message', messagePlaceholder: 'Cell layout, application, plant location, target dates\u2026',
+        requiredHint: '* Required field',
+        consentPre: 'I have read and accept the ', consentLinkText: 'privacy policy', consentPost: '.',
+        submitCta: 'Send request', submitting: 'Sending\u2026',
+        successTitle: 'Request sent', successBody: 'We received your request and will get back to you.',
+        errorTitle: 'Something went wrong', errorBody: 'The request could not be sent. Please try again or write to us directly by email.',
+        emailSubject: 'New contact request \u2014 marsroboticsystems.com',
+      },
+      map: { heading: 'Where we are', cta: 'Open in Google Maps' },
     },
     footer: {
       tagline: 'On-site robot programming, commissioning and machine vision.',
@@ -96,6 +120,7 @@ export const ui = {
       privacy: 'Privacy', legal: 'Legal notice',
       sections: 'Sections', company: 'Company',
     },
+    notFound: { heading: 'Page not found', body: 'The page you\u2019re looking for doesn\u2019t exist or has moved.', cta: 'Back to homepage' }
   },
 
   es: {
@@ -107,8 +132,10 @@ export const ui = {
     },
     meta: {
       homeTitle: 'Programación y puesta en marcha de robots en toda Europa',
-      homeDescription:
-        'Programación de robots, puesta en marcha y visión artificial en planta para líneas de automoción en toda Europa. ABB, KUKA, FANUC, COMAU, Yaskawa. Sede en Cullera, España.',
+      homeDescription: 'Programación de robots, puesta en marcha y visión artificial en planta para líneas de automoción en toda Europa. ABB, KUKA, FANUC, COMAU, Yaskawa. Sede en Cullera, España.',
+      contactTitle: 'Contacto — Ingenieros de Programación de Robots',
+      contactDescription: 'Envía el layout de la célula, la aplicación y las fechas. Programación de robots, puesta en marcha y visión artificial en toda Europa. Sede en Cullera, España.',
+      notFoundTitle: 'Página No Encontrada',
     },
     hero: {
       eyebrow: 'En planta desde ',
@@ -136,18 +163,30 @@ export const ui = {
       title: 'Seis cosas, bien hechas.',
       lede: 'No vendemos hardware ni construimos líneas. Hacemos funcionar las que ya tienes.',
       items: [
-        { name: 'Programación de robots',
-          body: 'ABB, KUKA, FANUC, COMAU, Yaskawa, Mitsubishi, Panasonic, Universal Robots. Lenguajes nativos, el estándar de tu cliente, sin atajos.' },
-        { name: 'Puesta en marcha',
-          body: 'Del encendido a producción. Robots, PLC y dispositivos de campo configurados según el estándar que tu cliente ha aprobado.' },
-        { name: 'Visión artificial',
-          body: 'Cognex, ISRA, VMT, INOS. Localización de pieza, guiado de robot y control de calidad en línea que aguanta un turno real.' },
-        { name: 'Programación de PLC',
-          body: 'Siemens y Allen-Bradley, con tu estándar o con el nuestro. Configuración de bus de campo y dispositivos incluida.' },
-        { name: 'Programación offline y virtual commissioning',
-          body: 'Simulación antes que acero. Alcance, ciclo y colisiones validados mientras la célula es todavía un modelo CAD.' },
-        { name: 'Optimización de tiempo de ciclo',
-          body: 'Movimiento y comunicaciones ajustados a la vez. La capacidad que no cuesta nada salvo saber dónde mirar.' },
+        {
+          name: 'Programación de robots',
+          body: 'ABB, KUKA, FANUC, COMAU, Yaskawa, Mitsubishi, Panasonic, Universal Robots. Lenguajes nativos, el estándar de tu cliente, sin atajos.'
+        },
+        {
+          name: 'Puesta en marcha',
+          body: 'Del encendido a producción. Robots, PLC y dispositivos de campo configurados según el estándar que tu cliente ha aprobado.'
+        },
+        {
+          name: 'Visión artificial',
+          body: 'Cognex, ISRA, VMT, INOS. Localización de pieza, guiado de robot y control de calidad en línea que aguanta un turno real.'
+        },
+        {
+          name: 'Programación de PLC',
+          body: 'Siemens y Allen-Bradley, con tu estándar o con el nuestro. Configuración de bus de campo y dispositivos incluida.'
+        },
+        {
+          name: 'Programación offline y virtual commissioning',
+          body: 'Simulación antes que acero. Alcance, ciclo y colisiones validados mientras la célula es todavía un modelo CAD.'
+        },
+        {
+          name: 'Optimización de tiempo de ciclo',
+          body: 'Movimiento y comunicaciones ajustados a la vez. La capacidad que no cuesta nada salvo saber dónde mirar.'
+        },
       ],
     },
     applications: {
@@ -168,11 +207,21 @@ export const ui = {
       cta: 'Enviar mi CV',
     },
     contact: {
-      eyebrow: 'Contacto',
-      title: 'Cuéntanos qué tiene que hacer la línea.',
+      eyebrow: 'Contacto', title: 'Cuéntanos qué tiene que hacer la línea.',
       body: 'Envía el layout de la célula, la aplicación y las fechas. Recibes una respuesta concreta, no un folleto.',
-      cta: 'Solicitar presupuesto',
-      emailLabel: 'Correo', phoneLabel: 'Teléfono', addressLabel: 'Oficina',
+      cta: 'Solicitar presupuesto', emailLabel: 'Correo', phoneLabel: 'Teléfono', addressLabel: 'Oficina',
+      form: {
+        heading: 'Envía tu solicitud',
+        nameLabel: 'Nombre', emailLabel: 'Correo', phoneLabel: 'Teléfono (opcional)', companyLabel: 'Empresa (opcional)',
+        messageLabel: 'Mensaje', messagePlaceholder: 'Layout de la célula, aplicación, ubicación de la planta, fechas previstas\u2026',
+        requiredHint: '* Campo obligatorio',
+        consentPre: 'He leído y acepto la ', consentLinkText: 'política de privacidad', consentPost: '.',
+        submitCta: 'Enviar solicitud', submitting: 'Enviando\u2026',
+        successTitle: 'Solicitud enviada', successBody: 'Hemos recibido tu solicitud y te responderemos en breve.',
+        errorTitle: 'Algo ha fallado', errorBody: 'No se ha podido enviar la solicitud. Inténtalo de nuevo o escríbenos directamente por correo.',
+        emailSubject: 'Nueva solicitud de contacto \u2014 marsroboticsystems.com',
+      },
+      map: { heading: 'Dónde estamos', cta: 'Abrir en Google Maps' },
     },
     footer: {
       tagline: 'Programación de robots, puesta en marcha y visión artificial en planta.',
@@ -180,6 +229,7 @@ export const ui = {
       privacy: 'Privacidad', legal: 'Aviso legal',
       sections: 'Secciones', company: 'Empresa',
     },
+    notFound: { heading: 'Página no encontrada', body: 'La página que buscas no existe o se ha movido.', cta: 'Volver al inicio' }
   },
 
   it: {
@@ -191,8 +241,10 @@ export const ui = {
     },
     meta: {
       homeTitle: 'Programmazione robot e messa in servizio in tutta Europa',
-      homeDescription:
-        'Programmazione robot, messa in servizio e visione artificiale in stabilimento per linee automotive in tutta Europa. ABB, KUKA, FANUC, COMAU, Yaskawa. Sede a Cullera, Spagna.',
+      homeDescription: 'Programmazione robot, messa in servizio e visione artificiale in stabilimento per linee automotive in tutta Europa. ABB, KUKA, FANUC, COMAU, Yaskawa. Sede a Cullera, Spagna.',
+      contactTitle: 'Contatti — Ingegneri di Programmazione Robot',
+      contactDescription: 'Manda il layout cella, l\u2019applicazione e le date. Programmazione robot, messa in servizio e visione artificiale in tutta Europa. Sede a Cullera, Spagna.',
+      notFoundTitle: 'Pagina Non Trovata',
     },
     hero: {
       eyebrow: 'In linea dal ',
@@ -220,18 +272,30 @@ export const ui = {
       title: 'Sei cose, fatte bene.',
       lede: 'Non vendiamo hardware e non costruiamo linee. Facciamo funzionare quelle che hai già.',
       items: [
-        { name: 'Programmazione robot',
-          body: 'ABB, KUKA, FANUC, COMAU, Yaskawa, Mitsubishi, Panasonic, Universal Robots. Linguaggi nativi, lo standard del tuo cliente, senza scorciatoie.' },
-        { name: 'Messa in servizio e avviamento',
-          body: 'Dall\u2019accensione alla produzione. Robot, PLC e dispositivi di campo configurati secondo lo standard che il tuo cliente ha approvato.' },
-        { name: 'Visione artificiale',
-          body: 'Cognex, ISRA, VMT, INOS. Localizzazione pezzo, guida robot e controllo qualità in linea che regge un turno vero.' },
-        { name: 'Programmazione PLC',
-          body: 'Siemens e Allen-Bradley, con il tuo standard o con il nostro. Configurazione bus di campo e dispositivi inclusa.' },
-        { name: 'Programmazione offline e virtual commissioning',
-          body: 'Simulazione prima dell\u2019acciaio. Raggiungibilità, ciclo e collisioni validati quando la cella è ancora un modello CAD.' },
-        { name: 'Ottimizzazione tempo ciclo',
-          body: 'Movimento e comunicazioni tarati insieme. La capacità che non costa nulla se non sapere dove guardare.' },
+        {
+          name: 'Programmazione robot',
+          body: 'ABB, KUKA, FANUC, COMAU, Yaskawa, Mitsubishi, Panasonic, Universal Robots. Linguaggi nativi, lo standard del tuo cliente, senza scorciatoie.'
+        },
+        {
+          name: 'Messa in servizio e avviamento',
+          body: 'Dall\u2019accensione alla produzione. Robot, PLC e dispositivi di campo configurati secondo lo standard che il tuo cliente ha approvato.'
+        },
+        {
+          name: 'Visione artificiale',
+          body: 'Cognex, ISRA, VMT, INOS. Localizzazione pezzo, guida robot e controllo qualità in linea che regge un turno vero.'
+        },
+        {
+          name: 'Programmazione PLC',
+          body: 'Siemens e Allen-Bradley, con il tuo standard o con il nostro. Configurazione bus di campo e dispositivi inclusa.'
+        },
+        {
+          name: 'Programmazione offline e virtual commissioning',
+          body: 'Simulazione prima dell\u2019acciaio. Raggiungibilità, ciclo e collisioni validati quando la cella è ancora un modello CAD.'
+        },
+        {
+          name: 'Ottimizzazione tempo ciclo',
+          body: 'Movimento e comunicazioni tarati insieme. La capacità che non costa nulla se non sapere dove guardare.'
+        },
       ],
     },
     applications: {
@@ -252,11 +316,21 @@ export const ui = {
       cta: 'Invia il tuo CV',
     },
     contact: {
-      eyebrow: 'Contatti',
-      title: 'Dicci cosa deve fare la linea.',
+      eyebrow: 'Contatti', title: 'Dicci cosa deve fare la linea.',
       body: 'Manda il layout cella, l\u2019applicazione e le date. Ricevi una risposta concreta, non una brochure.',
-      cta: 'Richiedi un preventivo',
-      emailLabel: 'Email', phoneLabel: 'Telefono', addressLabel: 'Sede',
+      cta: 'Richiedi un preventivo', emailLabel: 'Email', phoneLabel: 'Telefono', addressLabel: 'Sede',
+      form: {
+        heading: 'Invia la tua richiesta',
+        nameLabel: 'Nome', emailLabel: 'Email', phoneLabel: 'Telefono (facoltativo)', companyLabel: 'Azienda (facoltativo)',
+        messageLabel: 'Messaggio', messagePlaceholder: 'Layout cella, applicazione, sede stabilimento, date previste\u2026',
+        requiredHint: '* Campo obbligatorio',
+        consentPre: 'Ho letto e accetto l\u2019', consentLinkText: 'informativa privacy', consentPost: '.',
+        submitCta: 'Invia richiesta', submitting: 'Invio in corso\u2026',
+        successTitle: 'Richiesta inviata', successBody: 'Abbiamo ricevuto la tua richiesta, ti risponderemo a breve.',
+        errorTitle: 'Qualcosa non ha funzionato', errorBody: 'Non è stato possibile inviare la richiesta. Riprova o scrivici direttamente via email.',
+        emailSubject: 'Nuova richiesta di contatto \u2014 marsroboticsystems.com',
+      },
+      map: { heading: 'Dove siamo', cta: 'Apri in Google Maps' },
     },
     footer: {
       tagline: 'Programmazione robot, messa in servizio e visione artificiale in stabilimento.',
@@ -264,6 +338,7 @@ export const ui = {
       privacy: 'Privacy', legal: 'Note legali',
       sections: 'Sezioni', company: 'Azienda',
     },
+    notFound: { heading: 'Pagina non trovata', body: 'La pagina che cerchi non esiste o è stata spostata.', cta: 'Torna alla home' }
   },
 
   de: {
@@ -275,8 +350,10 @@ export const ui = {
     },
     meta: {
       homeTitle: 'Roboterprogrammierung und Inbetriebnahme in ganz Europa',
-      homeDescription:
-        'Roboterprogrammierung, Inbetriebnahme und Bildverarbeitung vor Ort für Automotive-Linien in ganz Europa. ABB, KUKA, FANUC, COMAU, Yaskawa. Sitz in Cullera, Spanien.',
+      homeDescription: 'Roboterprogrammierung, Inbetriebnahme und Bildverarbeitung vor Ort für Automotive-Linien in ganz Europa. ABB, KUKA, FANUC, COMAU, Yaskawa. Sitz in Cullera, Spanien.',
+      contactTitle: 'Kontakt — Ingenieure für Roboterprogrammierung',
+      contactDescription: 'Senden Sie Zellenlayout, Anwendung und Termine. Roboterprogrammierung, Inbetriebnahme und Bildverarbeitung in ganz Europa. Sitz in Cullera, Spanien.',
+      notFoundTitle: 'Seite Nicht Gefunden',
     },
     hero: {
       eyebrow: 'Vor Ort seit ',
@@ -304,18 +381,30 @@ export const ui = {
       title: 'Sechs Dinge, richtig gemacht.',
       lede: 'Wir verkaufen keine Hardware und bauen keine Linien. Wir bringen die zum Laufen, die Sie bereits haben.',
       items: [
-        { name: 'Roboterprogrammierung',
-          body: 'ABB, KUKA, FANUC, COMAU, Yaskawa, Mitsubishi, Panasonic, Universal Robots. Native Sprachen, der Standard Ihres Kunden, keine Abkürzungen.' },
-        { name: 'Inbetriebnahme und Hochlauf',
-          body: 'Vom Einschalten bis zur Produktion. Roboter, SPS und Feldgeräte nach dem von Ihrem Kunden freigegebenen Standard konfiguriert.' },
-        { name: 'Bildverarbeitung',
-          body: 'Cognex, ISRA, VMT, INOS. Bauteillokalisierung, Roboterführung und Inline-Qualitätskontrolle, die eine echte Schicht übersteht.' },
-        { name: 'SPS-Programmierung',
-          body: 'Siemens und Allen-Bradley, nach Ihrem oder unserem Standard. Feldbus- und Gerätekonfiguration inklusive.' },
-        { name: 'Offline-Programmierung und virtuelle Inbetriebnahme',
-          body: 'Simulation vor Stahl. Reichweite, Takt und Kollisionen validiert, solange die Zelle noch ein CAD-Modell ist.' },
-        { name: 'Taktzeitoptimierung',
-          body: 'Bewegung und Kommunikation gemeinsam abgestimmt. Der Kapazitätsgewinn, der nichts kostet außer zu wissen, wo man hinschaut.' },
+        {
+          name: 'Roboterprogrammierung',
+          body: 'ABB, KUKA, FANUC, COMAU, Yaskawa, Mitsubishi, Panasonic, Universal Robots. Native Sprachen, der Standard Ihres Kunden, keine Abkürzungen.'
+        },
+        {
+          name: 'Inbetriebnahme und Hochlauf',
+          body: 'Vom Einschalten bis zur Produktion. Roboter, SPS und Feldgeräte nach dem von Ihrem Kunden freigegebenen Standard konfiguriert.'
+        },
+        {
+          name: 'Bildverarbeitung',
+          body: 'Cognex, ISRA, VMT, INOS. Bauteillokalisierung, Roboterführung und Inline-Qualitätskontrolle, die eine echte Schicht übersteht.'
+        },
+        {
+          name: 'SPS-Programmierung',
+          body: 'Siemens und Allen-Bradley, nach Ihrem oder unserem Standard. Feldbus- und Gerätekonfiguration inklusive.'
+        },
+        {
+          name: 'Offline-Programmierung und virtuelle Inbetriebnahme',
+          body: 'Simulation vor Stahl. Reichweite, Takt und Kollisionen validiert, solange die Zelle noch ein CAD-Modell ist.'
+        },
+        {
+          name: 'Taktzeitoptimierung',
+          body: 'Bewegung und Kommunikation gemeinsam abgestimmt. Der Kapazitätsgewinn, der nichts kostet außer zu wissen, wo man hinschaut.'
+        },
       ],
     },
     applications: {
@@ -336,11 +425,21 @@ export const ui = {
       cta: 'Lebenslauf senden',
     },
     contact: {
-      eyebrow: 'Kontakt',
-      title: 'Sagen Sie uns, was die Linie leisten soll.',
+      eyebrow: 'Kontakt', title: 'Sagen Sie uns, was die Linie leisten soll.',
       body: 'Senden Sie Zellenlayout, Anwendung und Termine. Sie bekommen eine konkrete Antwort, keine Broschüre.',
-      cta: 'Angebot anfordern',
-      emailLabel: 'E-Mail', phoneLabel: 'Telefon', addressLabel: 'Büro',
+      cta: 'Angebot anfordern', emailLabel: 'E-Mail', phoneLabel: 'Telefon', addressLabel: 'Büro',
+      form: {
+        heading: 'Anfrage senden',
+        nameLabel: 'Name', emailLabel: 'E-Mail', phoneLabel: 'Telefon (optional)', companyLabel: 'Unternehmen (optional)',
+        messageLabel: 'Nachricht', messagePlaceholder: 'Zellenlayout, Anwendung, Werksstandort, geplante Termine\u2026',
+        requiredHint: '* Pflichtfeld',
+        consentPre: 'Ich habe die ', consentLinkText: 'Datenschutzerklärung', consentPost: ' gelesen und akzeptiere sie.',
+        submitCta: 'Anfrage senden', submitting: 'Wird gesendet\u2026',
+        successTitle: 'Anfrage gesendet', successBody: 'Wir haben Ihre Anfrage erhalten und melden uns bei Ihnen.',
+        errorTitle: 'Etwas ist schiefgelaufen', errorBody: 'Die Anfrage konnte nicht gesendet werden. Versuchen Sie es erneut oder schreiben Sie uns direkt per E-Mail.',
+        emailSubject: 'Neue Kontaktanfrage \u2014 marsroboticsystems.com',
+      },
+      map: { heading: 'Wo wir sind', cta: 'In Google Maps öffnen' },
     },
     footer: {
       tagline: 'Roboterprogrammierung, Inbetriebnahme und Bildverarbeitung vor Ort.',
@@ -349,6 +448,7 @@ export const ui = {
       sections: 'Bereiche', company: 'Unternehmen',
     },
   },
+  notFound: { heading: 'Seite nicht gefunden', body: 'Die gesuchte Seite existiert nicht oder wurde verschoben.', cta: 'Zur Startseite' }
 } as const;
 
 export type Translations = (typeof ui)[Locale];
