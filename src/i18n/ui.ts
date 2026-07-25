@@ -447,8 +447,8 @@ export const ui = {
       privacy: 'Datenschutz', legal: 'Impressum',
       sections: 'Bereiche', company: 'Unternehmen',
     },
+    notFound: { heading: 'Seite nicht gefunden', body: 'Die gesuchte Seite existiert nicht oder wurde verschoben.', cta: 'Zur Startseite' }
   },
-  notFound: { heading: 'Seite nicht gefunden', body: 'Die gesuchte Seite existiert nicht oder wurde verschoben.', cta: 'Zur Startseite' }
 } as const;
 
 export type Translations = (typeof ui)[Locale];
