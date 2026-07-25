@@ -1,0 +1,29 @@
+---
+// src/pages/index.astro
+import { LOCALES, DEFAULT_LOCALE, LOCALE_META } from '../i18n/ui';
+import { SITE } from '../config/site';
+const fallback = `/${DEFAULT_LOCALE}/`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, follow" />
+    <meta http-equiv="refresh" content={`0; url=${fallback}`} />
+    <title>{SITE.shortName}</title>
+    {LOCALES.map((l) => (
+      <link rel="alternate" hreflang={LOCALE_META[l].htmlLang} href={`${SITE.url}/${l}/`} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={`${SITE.url}${fallback}`} />
+    <script is:inline define:vars={{ LOCALES, fallback }}>
+      const preferred = (navigator.languages || [navigator.language || 'en'])
+        .map((tag) => String(tag).slice(0, 2).toLowerCase())
+        .find((code) => LOCALES.includes(code));
+      location.replace(preferred ? `/${preferred}/` : fallback);
+    </script>
+  </head>
+  <body>
+    <p><a href={fallback}>{SITE.shortName}</a></p>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+---
+// src/components/sections/PlatformStrip.astro
+import { type Locale } from '../../i18n/ui';
+import { useTranslations } from '../../i18n/utils';
+import { ROBOT_PLATFORMS, CONTROL_PLATFORMS, VISION_PLATFORMS } from '../../config/site';
+
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const all = [...ROBOT_PLATFORMS, ...CONTROL_PLATFORMS, ...VISION_PLATFORMS];
+---
+<section class="border-b border-steel-800 bg-steel-900/30">
+  <div class="mx-auto max-w-[1400px] px-5 py-10 lg:px-10">
+    <h2 class="mb-6 font-mono text-[11px] uppercase tracking-[0.2em] text-steel-700">{t.platforms.title}</h2>
+    <ul class="flex flex-wrap items-center gap-x-8 gap-y-4">
+      {all.map((p) => (
+        <li class="font-display text-lg font-semibold tracking-tight text-steel-400 transition-colors hover:text-steel-50">{p}</li>
+      ))}
+    </ul>
+    <p class="mt-8 max-w-[80ch] text-[11px] leading-relaxed text-steel-700">{t.platforms.note}</p>
+  </div>
+</section>

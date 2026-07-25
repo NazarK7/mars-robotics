@@ -1,0 +1,354 @@
+// src/i18n/ui.ts
+
+export const LOCALES = ['en', 'es', 'it', 'de'] as const;
+export type Locale = (typeof LOCALES)[number];
+export const DEFAULT_LOCALE: Locale = 'en';
+
+export const LOCALE_META: Record<Locale, {
+  label: string; short: string; htmlLang: string; ogLocale: string;
+}> = {
+  en: { label: 'English',  short: 'EN', htmlLang: 'en',    ogLocale: 'en_GB' },
+  es: { label: 'Español',  short: 'ES', htmlLang: 'es-ES', ogLocale: 'es_ES' },
+  it: { label: 'Italiano', short: 'IT', htmlLang: 'it-IT', ogLocale: 'it_IT' },
+  de: { label: 'Deutsch',  short: 'DE', htmlLang: 'de-DE', ogLocale: 'de_DE' },
+};
+
+export const ui = {
+  en: {
+    nav: {
+      services: 'Services', applications: 'Applications', projects: 'Projects',
+      about: 'Company', careers: 'Careers', contact: 'Contact',
+      skipToContent: 'Skip to content', menu: 'Menu', close: 'Close',
+      language: 'Language', switchTo: 'Switch to',
+    },
+    meta: {
+      homeTitle: 'Robot programming and commissioning across Europe',
+      homeDescription:
+        'On-site robot programming, commissioning and machine vision for automotive lines across Europe. ABB, KUKA, FANUC, COMAU, Yaskawa. Based in Cullera, Spain.',
+    },
+    hero: {
+      eyebrow: `On site since ${'\u200B'}`,
+      eyebrowTail: 'Cullera (ES) \u2192 Europe',
+      title: 'Robot programming and commissioning, on your line.',
+      lede: 'MA.R.S. Robotic Systems sends certified engineers into your plant \u2014 ABB, KUKA, FANUC, COMAU, Yaskawa \u2014 for welding, dispensing, machine vision and PLC integration. We arrive when the line is down and leave when it runs at cycle time.',
+      ctaPrimary: 'Request a quote',
+      ctaSecondary: 'Work with us',
+      logTitle: 'Deployment log',
+      logNote: 'Plant, application and period. Customer names available under NDA.',
+      colPlant: 'Plant', colApplication: 'Application', colPeriod: 'Period',
+    },
+    apps: {
+      sealing: 'Sealing / PVC',
+      welding: 'Body-in-white welding',
+      hemming: 'Welding, roller hemming',
+      motorAssembly: 'Electric motor assembly',
+    },
+    platforms: {
+      title: 'Platforms we program',
+      note: 'Trade names are the property of their respective owners. MA.R.S. Robotic Systems is an independent service provider and is not affiliated with these manufacturers.',
+    },
+    services: {
+      eyebrow: 'What we do',
+      title: 'Six things, done properly.',
+      lede: 'We do not sell hardware and we do not build lines. We make the ones you already have run.',
+      items: [
+        { name: 'Robot programming',
+          body: 'ABB, KUKA, FANUC, COMAU, Yaskawa, Mitsubishi, Panasonic, Universal Robots. Native languages, your customer\u2019s standards, no shortcuts.' },
+        { name: 'Commissioning & start-up',
+          body: 'Power-on to production. Robots, PLCs and field devices configured to the standard your customer signed off on.' },
+        { name: 'Machine vision',
+          body: 'Cognex, ISRA, VMT, INOS. Part location, robot guidance and inline quality control that survives a real production shift.' },
+        { name: 'PLC programming',
+          body: 'Siemens and Allen-Bradley, to your house standard or to ours. Fieldbus and device configuration included.' },
+        { name: 'Offline programming & virtual commissioning',
+          body: 'Simulation before steel. Reach, cycle and collisions validated while the cell is still a CAD model.' },
+        { name: 'Cycle time optimisation',
+          body: 'Motion and communication tuned together. The capacity gain that costs nothing but knowing where to look.' },
+      ],
+    },
+    applications: {
+      eyebrow: 'Applications',
+      title: 'Processes we have run in production.',
+      items: [
+        'Spot welding', 'MIG / MAG', 'Laser welding', 'Plasma', 'Stud & nut welding',
+        'Structural glue', 'Anti-flutter', 'Underbody coating', 'Seam sealing',
+        'Sound deadener', 'Painting', 'Roller hemming', 'Riveting',
+        '3D measurement', 'Palletizing & handling', 'Conveyor tracking',
+        'Fieldbus configuration', 'Cobot integration',
+      ],
+    },
+    careers: {
+      eyebrow: 'Careers',
+      title: 'We are hiring robot programmers.',
+      body: 'Commissioning takes people who can read a plant, not just a manual. If that is you, send your CV. We work across Europe and we answer every application.',
+      cta: 'Send your CV',
+    },
+    contact: {
+      eyebrow: 'Contact',
+      title: 'Tell us what the line has to do.',
+      body: 'Send the cell layout, the application and the dates. You get a scoped answer, not a brochure.',
+      cta: 'Request a quote',
+      emailLabel: 'Email', phoneLabel: 'Phone', addressLabel: 'Office',
+    },
+    footer: {
+      tagline: 'On-site robot programming, commissioning and machine vision.',
+      rights: 'All rights reserved.',
+      privacy: 'Privacy', legal: 'Legal notice',
+      sections: 'Sections', company: 'Company',
+    },
+  },
+
+  es: {
+    nav: {
+      services: 'Servicios', applications: 'Aplicaciones', projects: 'Proyectos',
+      about: 'Empresa', careers: 'Empleo', contact: 'Contacto',
+      skipToContent: 'Ir al contenido', menu: 'Menú', close: 'Cerrar',
+      language: 'Idioma', switchTo: 'Cambiar a',
+    },
+    meta: {
+      homeTitle: 'Programación y puesta en marcha de robots en toda Europa',
+      homeDescription:
+        'Programación de robots, puesta en marcha y visión artificial en planta para líneas de automoción en toda Europa. ABB, KUKA, FANUC, COMAU, Yaskawa. Sede en Cullera, España.',
+    },
+    hero: {
+      eyebrow: 'En planta desde ',
+      eyebrowTail: 'Cullera (ES) \u2192 Europa',
+      title: 'Programación y puesta en marcha de robots, en tu línea.',
+      lede: 'MA.R.S. Robotic Systems envía ingenieros certificados a tu planta \u2014 ABB, KUKA, FANUC, COMAU, Yaskawa \u2014 para soldadura, dispensación, visión artificial e integración de PLC. Llegamos con la línea parada y nos vamos cuando produce a tiempo de ciclo.',
+      ctaPrimary: 'Solicitar presupuesto',
+      ctaSecondary: 'Trabaja con nosotros',
+      logTitle: 'Registro de intervenciones',
+      logNote: 'Planta, aplicación y periodo. Nombres de cliente disponibles bajo NDA.',
+      colPlant: 'Planta', colApplication: 'Aplicación', colPeriod: 'Periodo',
+    },
+    apps: {
+      sealing: 'Sellado / PVC',
+      welding: 'Soldadura de carrocería',
+      hemming: 'Soldadura, engatillado',
+      motorAssembly: 'Montaje de motor eléctrico',
+    },
+    platforms: {
+      title: 'Plataformas que programamos',
+      note: 'Las marcas citadas pertenecen a sus respectivos propietarios. MA.R.S. Robotic Systems es un proveedor de servicios independiente y no está afiliado a estos fabricantes.',
+    },
+    services: {
+      eyebrow: 'Qué hacemos',
+      title: 'Seis cosas, bien hechas.',
+      lede: 'No vendemos hardware ni construimos líneas. Hacemos funcionar las que ya tienes.',
+      items: [
+        { name: 'Programación de robots',
+          body: 'ABB, KUKA, FANUC, COMAU, Yaskawa, Mitsubishi, Panasonic, Universal Robots. Lenguajes nativos, el estándar de tu cliente, sin atajos.' },
+        { name: 'Puesta en marcha',
+          body: 'Del encendido a producción. Robots, PLC y dispositivos de campo configurados según el estándar que tu cliente ha aprobado.' },
+        { name: 'Visión artificial',
+          body: 'Cognex, ISRA, VMT, INOS. Localización de pieza, guiado de robot y control de calidad en línea que aguanta un turno real.' },
+        { name: 'Programación de PLC',
+          body: 'Siemens y Allen-Bradley, con tu estándar o con el nuestro. Configuración de bus de campo y dispositivos incluida.' },
+        { name: 'Programación offline y virtual commissioning',
+          body: 'Simulación antes que acero. Alcance, ciclo y colisiones validados mientras la célula es todavía un modelo CAD.' },
+        { name: 'Optimización de tiempo de ciclo',
+          body: 'Movimiento y comunicaciones ajustados a la vez. La capacidad que no cuesta nada salvo saber dónde mirar.' },
+      ],
+    },
+    applications: {
+      eyebrow: 'Aplicaciones',
+      title: 'Procesos que hemos llevado a producción.',
+      items: [
+        'Soldadura por puntos', 'MIG / MAG', 'Soldadura láser', 'Plasma', 'Soldadura de espárragos',
+        'Adhesivo estructural', 'Anti-flutter', 'Bajos de carrocería', 'Sellado de costuras',
+        'Insonorizante', 'Pintura', 'Engatillado', 'Remachado',
+        'Medición 3D', 'Paletizado y manipulación', 'Seguimiento de línea',
+        'Configuración de bus de campo', 'Integración de cobots',
+      ],
+    },
+    careers: {
+      eyebrow: 'Empleo',
+      title: 'Buscamos programadores de robots.',
+      body: 'La puesta en marcha necesita gente que sepa leer una planta, no solo un manual. Si eres de esos, envía tu CV. Trabajamos en toda Europa y respondemos a todas las candidaturas.',
+      cta: 'Enviar mi CV',
+    },
+    contact: {
+      eyebrow: 'Contacto',
+      title: 'Cuéntanos qué tiene que hacer la línea.',
+      body: 'Envía el layout de la célula, la aplicación y las fechas. Recibes una respuesta concreta, no un folleto.',
+      cta: 'Solicitar presupuesto',
+      emailLabel: 'Correo', phoneLabel: 'Teléfono', addressLabel: 'Oficina',
+    },
+    footer: {
+      tagline: 'Programación de robots, puesta en marcha y visión artificial en planta.',
+      rights: 'Todos los derechos reservados.',
+      privacy: 'Privacidad', legal: 'Aviso legal',
+      sections: 'Secciones', company: 'Empresa',
+    },
+  },
+
+  it: {
+    nav: {
+      services: 'Servizi', applications: 'Applicazioni', projects: 'Progetti',
+      about: 'Azienda', careers: 'Lavora con noi', contact: 'Contatti',
+      skipToContent: 'Vai al contenuto', menu: 'Menu', close: 'Chiudi',
+      language: 'Lingua', switchTo: 'Passa a',
+    },
+    meta: {
+      homeTitle: 'Programmazione robot e messa in servizio in tutta Europa',
+      homeDescription:
+        'Programmazione robot, messa in servizio e visione artificiale in stabilimento per linee automotive in tutta Europa. ABB, KUKA, FANUC, COMAU, Yaskawa. Sede a Cullera, Spagna.',
+    },
+    hero: {
+      eyebrow: 'In linea dal ',
+      eyebrowTail: 'Cullera (ES) \u2192 Europa',
+      title: 'Programmazione robot e messa in servizio, sulla tua linea.',
+      lede: 'MA.R.S. Robotic Systems porta in stabilimento tecnici certificati \u2014 ABB, KUKA, FANUC, COMAU, Yaskawa \u2014 per saldatura, dispensing, visione artificiale e integrazione PLC. Arriviamo a linea ferma e ripartiamo quando produce a tempo ciclo.',
+      ctaPrimary: 'Richiedi un preventivo',
+      ctaSecondary: 'Lavora con noi',
+      logTitle: 'Registro interventi',
+      logNote: 'Stabilimento, applicazione e periodo. Nomi cliente disponibili sotto NDA.',
+      colPlant: 'Stabilimento', colApplication: 'Applicazione', colPeriod: 'Periodo',
+    },
+    apps: {
+      sealing: 'Sigillatura / PVC',
+      welding: 'Saldatura scocca',
+      hemming: 'Saldatura, aggraffatura',
+      motorAssembly: 'Assemblaggio motore elettrico',
+    },
+    platforms: {
+      title: 'Piattaforme che programmiamo',
+      note: 'I marchi citati appartengono ai rispettivi proprietari. MA.R.S. Robotic Systems è un fornitore di servizi indipendente e non è affiliato a questi costruttori.',
+    },
+    services: {
+      eyebrow: 'Cosa facciamo',
+      title: 'Sei cose, fatte bene.',
+      lede: 'Non vendiamo hardware e non costruiamo linee. Facciamo funzionare quelle che hai già.',
+      items: [
+        { name: 'Programmazione robot',
+          body: 'ABB, KUKA, FANUC, COMAU, Yaskawa, Mitsubishi, Panasonic, Universal Robots. Linguaggi nativi, lo standard del tuo cliente, senza scorciatoie.' },
+        { name: 'Messa in servizio e avviamento',
+          body: 'Dall\u2019accensione alla produzione. Robot, PLC e dispositivi di campo configurati secondo lo standard che il tuo cliente ha approvato.' },
+        { name: 'Visione artificiale',
+          body: 'Cognex, ISRA, VMT, INOS. Localizzazione pezzo, guida robot e controllo qualità in linea che regge un turno vero.' },
+        { name: 'Programmazione PLC',
+          body: 'Siemens e Allen-Bradley, con il tuo standard o con il nostro. Configurazione bus di campo e dispositivi inclusa.' },
+        { name: 'Programmazione offline e virtual commissioning',
+          body: 'Simulazione prima dell\u2019acciaio. Raggiungibilità, ciclo e collisioni validati quando la cella è ancora un modello CAD.' },
+        { name: 'Ottimizzazione tempo ciclo',
+          body: 'Movimento e comunicazioni tarati insieme. La capacità che non costa nulla se non sapere dove guardare.' },
+      ],
+    },
+    applications: {
+      eyebrow: 'Applicazioni',
+      title: 'Processi che abbiamo portato in produzione.',
+      items: [
+        'Saldatura a punti', 'MIG / MAG', 'Saldatura laser', 'Plasma', 'Saldatura prigionieri',
+        'Colla strutturale', 'Anti-flutter', 'Sottoscocca', 'Sigillatura giunzioni',
+        'Insonorizzante', 'Verniciatura', 'Aggraffatura', 'Rivettatura',
+        'Misura 3D', 'Pallettizzazione e handling', 'Inseguimento linea',
+        'Configurazione bus di campo', 'Integrazione cobot',
+      ],
+    },
+    careers: {
+      eyebrow: 'Lavora con noi',
+      title: 'Cerchiamo programmatori robot.',
+      body: 'La messa in servizio richiede gente che sappia leggere uno stabilimento, non solo un manuale. Se sei così, mandaci il CV. Lavoriamo in tutta Europa e rispondiamo a ogni candidatura.',
+      cta: 'Invia il tuo CV',
+    },
+    contact: {
+      eyebrow: 'Contatti',
+      title: 'Dicci cosa deve fare la linea.',
+      body: 'Manda il layout cella, l\u2019applicazione e le date. Ricevi una risposta concreta, non una brochure.',
+      cta: 'Richiedi un preventivo',
+      emailLabel: 'Email', phoneLabel: 'Telefono', addressLabel: 'Sede',
+    },
+    footer: {
+      tagline: 'Programmazione robot, messa in servizio e visione artificiale in stabilimento.',
+      rights: 'Tutti i diritti riservati.',
+      privacy: 'Privacy', legal: 'Note legali',
+      sections: 'Sezioni', company: 'Azienda',
+    },
+  },
+
+  de: {
+    nav: {
+      services: 'Leistungen', applications: 'Anwendungen', projects: 'Projekte',
+      about: 'Unternehmen', careers: 'Karriere', contact: 'Kontakt',
+      skipToContent: 'Zum Inhalt springen', menu: 'Menü', close: 'Schließen',
+      language: 'Sprache', switchTo: 'Wechseln zu',
+    },
+    meta: {
+      homeTitle: 'Roboterprogrammierung und Inbetriebnahme in ganz Europa',
+      homeDescription:
+        'Roboterprogrammierung, Inbetriebnahme und Bildverarbeitung vor Ort für Automotive-Linien in ganz Europa. ABB, KUKA, FANUC, COMAU, Yaskawa. Sitz in Cullera, Spanien.',
+    },
+    hero: {
+      eyebrow: 'Vor Ort seit ',
+      eyebrowTail: 'Cullera (ES) \u2192 Europa',
+      title: 'Roboterprogrammierung und Inbetriebnahme \u2013 an Ihrer Linie.',
+      lede: 'MA.R.S. Robotic Systems bringt zertifizierte Ingenieure in Ihr Werk \u2014 ABB, KUKA, FANUC, COMAU, Yaskawa \u2014 für Schweißen, Dosiertechnik, Bildverarbeitung und SPS-Integration. Wir kommen, wenn die Linie steht, und gehen, wenn sie in Taktzeit produziert.',
+      ctaPrimary: 'Angebot anfordern',
+      ctaSecondary: 'Mit uns arbeiten',
+      logTitle: 'Einsatzprotokoll',
+      logNote: 'Werk, Anwendung und Zeitraum. Kundennamen auf Anfrage unter NDA.',
+      colPlant: 'Werk', colApplication: 'Anwendung', colPeriod: 'Zeitraum',
+    },
+    apps: {
+      sealing: 'Abdichtung / PVC',
+      welding: 'Karosserieschweißen',
+      hemming: 'Schweißen, Rollfalzen',
+      motorAssembly: 'Elektromotorenmontage',
+    },
+    platforms: {
+      title: 'Plattformen, die wir programmieren',
+      note: 'Genannte Marken sind Eigentum der jeweiligen Inhaber. MA.R.S. Robotic Systems ist ein unabhängiger Dienstleister und steht in keiner Verbindung zu diesen Herstellern.',
+    },
+    services: {
+      eyebrow: 'Was wir tun',
+      title: 'Sechs Dinge, richtig gemacht.',
+      lede: 'Wir verkaufen keine Hardware und bauen keine Linien. Wir bringen die zum Laufen, die Sie bereits haben.',
+      items: [
+        { name: 'Roboterprogrammierung',
+          body: 'ABB, KUKA, FANUC, COMAU, Yaskawa, Mitsubishi, Panasonic, Universal Robots. Native Sprachen, der Standard Ihres Kunden, keine Abkürzungen.' },
+        { name: 'Inbetriebnahme und Hochlauf',
+          body: 'Vom Einschalten bis zur Produktion. Roboter, SPS und Feldgeräte nach dem von Ihrem Kunden freigegebenen Standard konfiguriert.' },
+        { name: 'Bildverarbeitung',
+          body: 'Cognex, ISRA, VMT, INOS. Bauteillokalisierung, Roboterführung und Inline-Qualitätskontrolle, die eine echte Schicht übersteht.' },
+        { name: 'SPS-Programmierung',
+          body: 'Siemens und Allen-Bradley, nach Ihrem oder unserem Standard. Feldbus- und Gerätekonfiguration inklusive.' },
+        { name: 'Offline-Programmierung und virtuelle Inbetriebnahme',
+          body: 'Simulation vor Stahl. Reichweite, Takt und Kollisionen validiert, solange die Zelle noch ein CAD-Modell ist.' },
+        { name: 'Taktzeitoptimierung',
+          body: 'Bewegung und Kommunikation gemeinsam abgestimmt. Der Kapazitätsgewinn, der nichts kostet außer zu wissen, wo man hinschaut.' },
+      ],
+    },
+    applications: {
+      eyebrow: 'Anwendungen',
+      title: 'Prozesse, die wir in Produktion gebracht haben.',
+      items: [
+        'Punktschweißen', 'MIG / MAG', 'Laserschweißen', 'Plasma', 'Bolzenschweißen',
+        'Strukturkleber', 'Anti-Flutter', 'Unterbodenschutz', 'Nahtabdichtung',
+        'Dämmmaterial', 'Lackierung', 'Rollfalzen', 'Nieten',
+        '3D-Messtechnik', 'Palettieren und Handling', 'Conveyor-Tracking',
+        'Feldbuskonfiguration', 'Cobot-Integration',
+      ],
+    },
+    careers: {
+      eyebrow: 'Karriere',
+      title: 'Wir suchen Roboterprogrammierer.',
+      body: 'Inbetriebnahme braucht Leute, die ein Werk lesen können, nicht nur ein Handbuch. Wenn das auf Sie zutrifft, senden Sie uns Ihren Lebenslauf. Wir arbeiten europaweit und beantworten jede Bewerbung.',
+      cta: 'Lebenslauf senden',
+    },
+    contact: {
+      eyebrow: 'Kontakt',
+      title: 'Sagen Sie uns, was die Linie leisten soll.',
+      body: 'Senden Sie Zellenlayout, Anwendung und Termine. Sie bekommen eine konkrete Antwort, keine Broschüre.',
+      cta: 'Angebot anfordern',
+      emailLabel: 'E-Mail', phoneLabel: 'Telefon', addressLabel: 'Büro',
+    },
+    footer: {
+      tagline: 'Roboterprogrammierung, Inbetriebnahme und Bildverarbeitung vor Ort.',
+      rights: 'Alle Rechte vorbehalten.',
+      privacy: 'Datenschutz', legal: 'Impressum',
+      sections: 'Bereiche', company: 'Unternehmen',
+    },
+  },
+} as const;
+
+export type Translations = (typeof ui)[Locale];

@@ -1,0 +1,23 @@
+---
+// src/components/sections/Applications.astro
+import { type Locale } from '../../i18n/ui';
+import { useTranslations } from '../../i18n/utils';
+
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+---
+<section id="applications" class="border-b border-steel-800 bg-steel-900/30">
+  <div class="mx-auto max-w-[1400px] px-5 py-20 lg:px-10 lg:py-24">
+    <p class="mb-5 font-mono text-[11px] uppercase tracking-[0.2em] text-brand">{t.applications.eyebrow}</p>
+    <h2 class="max-w-[20ch] text-3xl font-extrabold leading-tight sm:text-4xl">{t.applications.title}</h2>
+
+    <ul class="mt-12 flex flex-wrap gap-2.5">
+      {t.applications.items.map((app) => (
+        <li class="border border-steel-800 bg-steel-950 px-4 py-2 font-mono text-xs tracking-wide text-steel-400 transition-colors hover:border-azure hover:text-steel-50">
+          {app}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

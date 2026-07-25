@@ -1,0 +1,72 @@
+---
+// src/components/seo/JsonLd.astro
+import { SITE, FOUNDED_YEAR, ROBOT_PLATFORMS, VISION_PLATFORMS, CONTROL_PLATFORMS } from '../../config/site';
+import { LOCALE_META, type Locale } from '../../i18n/ui';
+
+interface Props { locale: Locale; pageUrl: string; pageTitle: string; pageDescription: string; }
+const { locale, pageUrl, pageTitle, pageDescription } = Astro.props;
+
+const orgId = `${SITE.url}/#organization`;
+const siteId = `${SITE.url}/#website`;
+
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': ['Organization', 'ProfessionalService'],
+      '@id': orgId,
+      name: SITE.shortName,
+      legalName: SITE.legalName,
+      url: SITE.url,
+      logo: `${SITE.url}/logo/logo-mars.svg`,
+      email: SITE.email,
+      telephone: SITE.phone,
+      foundingDate: String(FOUNDED_YEAR),
+      description: pageDescription,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: SITE.street,
+        postalCode: SITE.postalCode,
+        addressLocality: SITE.city,
+        addressRegion: SITE.region,
+        addressCountry: SITE.country,
+      },
+      sameAs: [SITE.linkedin],
+      areaServed: ['ES', 'DE', 'IT', 'FR', 'GB', 'SE', 'BE', 'NL', 'PL', 'CZ', 'AT', 'PT', 'HU', 'SK', 'RO'],
+      knowsAbout: [
+        'Industrial robot programming', 'Robot commissioning', 'Machine vision',
+        'PLC programming', 'Offline programming', 'Virtual commissioning',
+        'Cycle time optimization', 'Resistance spot welding', 'Sealing and dispensing',
+        'Roller hemming', ...ROBOT_PLATFORMS, ...VISION_PLATFORMS, ...CONTROL_PLATFORMS,
+      ],
+      contactPoint: [{
+        '@type': 'ContactPoint',
+        contactType: 'sales',
+        email: SITE.email,
+        telephone: SITE.phone,
+        availableLanguage: ['en', 'es', 'it', 'de'],
+        areaServed: 'EU',
+      }],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': siteId,
+      url: SITE.url,
+      name: SITE.shortName,
+      publisher: { '@id': orgId },
+      inLanguage: LOCALE_META[locale].htmlLang,
+    },
+    {
+      '@type': 'WebPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: pageTitle,
+      description: pageDescription,
+      isPartOf: { '@id': siteId },
+      about: { '@id': orgId },
+      inLanguage: LOCALE_META[locale].htmlLang,
+    },
+  ],
+};
+---
+<script type="application/ld+json" is:inline set:html={JSON.stringify(graph)} />

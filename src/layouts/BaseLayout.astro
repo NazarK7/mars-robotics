@@ -1,0 +1,61 @@
+---
+// src/layouts/BaseLayout.astro
+import '../styles/global.css';
+import { LOCALE_META, type Locale } from '../i18n/ui';
+import { alternatesFor, absoluteUrl, pathFor } from '../i18n/utils';
+import type { RouteKey } from '../i18n/routes';
+import { SITE } from '../config/site';
+import JsonLd from '../components/seo/JsonLd.astro';
+
+interface Props {
+  locale: Locale;
+  routeKey: RouteKey;
+  title: string;
+  description: string;
+  ogImage?: string;
+  noindex?: boolean;
+}
+
+const { locale, routeKey, title, description, ogImage = '/og/default.jpg', noindex = false } = Astro.props;
+
+const alternates = alternatesFor(routeKey);
+const canonical = absoluteUrl(SITE.url, pathFor(locale, routeKey));
+const meta = LOCALE_META[locale];
+const fullTitle = `${title} | ${SITE.shortName}`;
+---
+<!doctype html>
+<html lang={meta.htmlLang} class="scroll-pt-24">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+    {alternates.map(({ locale: l, path }) => (
+      <link rel="alternate" hreflang={LOCALE_META[l].htmlLang} href={absoluteUrl(SITE.url, path)} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={absoluteUrl(SITE.url, pathFor('en', routeKey))} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.shortName} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={absoluteUrl(SITE.url, ogImage)} />
+    <meta property="og:locale" content={meta.ogLocale} />
+    {alternates.filter((a) => a.locale !== locale).map(({ locale: l }) => (
+      <meta property="og:locale:alternate" content={LOCALE_META[l].ogLocale} />
+    ))}
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#0a0c0f" />
+
+    <JsonLd locale={locale} pageUrl={canonical} pageTitle={fullTitle} pageDescription={description} />
+  </head>
+  <body class="bg-steel-950 text-steel-50 antialiased">
+    <slot />
+  </body>
+</html>

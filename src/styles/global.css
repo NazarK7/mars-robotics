@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@import "@fontsource-variable/archivo";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
+
+@theme {
+  --color-brand:        oklch(0.710 0.196 47.2);
+  --color-brand-hover:  oklch(0.660 0.190 47.2);
+  --color-brand-ink:    oklch(0.153 0.007 258.4);
+  --color-azure:        oklch(0.603 0.218 257.4);
+  --color-danger:       oklch(0.643 0.243 27.6);
+
+  --color-steel-950: oklch(0.153 0.007 258.4);
+  --color-steel-900: oklch(0.199 0.014 258.4);
+  --color-steel-800: oklch(0.245 0.018 255.7);
+  --color-steel-700: oklch(0.320 0.018 255.0);
+  --color-steel-400: oklch(0.662 0.018 250.9);
+  --color-steel-200: oklch(0.880 0.006 258.0);
+  --color-steel-50:  oklch(0.976 0.003 264.5);
+
+  --font-display: "Archivo Variable", system-ui, sans-serif;
+  --font-sans:    "Inter Variable", system-ui, sans-serif;
+  --font-mono:    "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --breakpoint-3xl: 120rem;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-steel-950);
+  color: var(--color-steel-50);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+body { overflow-x: hidden; }
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 100;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+/* Il tedesco compone parole lunghe e indivisibili: stringi l'asse di larghezza
+   invece di lasciare che i titoli vadano a capo male. */
+:lang(de) h1, :lang(de) h2 { font-variation-settings: "wdth" 90; }
+
+p { text-wrap: pretty; }
+
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Griglia tecnica di fondo: richiama la carta dei layout cella. */
+.tech-grid {
+  background-image:
+    repeating-linear-gradient(0deg,   color-mix(in oklab, var(--color-steel-700) 28%, transparent) 0 1px, transparent 1px 72px),
+    repeating-linear-gradient(90deg,  color-mix(in oklab, var(--color-steel-700) 28%, transparent) 0 1px, transparent 1px 72px);
+  mask-image: radial-gradient(120% 80% at 50% 0%, #000 25%, transparent 75%);
+}
+
+.hairline { border-color: var(--color-steel-800); }
+
+@keyframes log-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.log-row { animation: log-in 420ms cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
