@@ -17,38 +17,45 @@ const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURICom
 ---
 <div class="space-y-8">
   <div>
-    <h2 class="mb-4 font-mono text-[11px] uppercase tracking-[0.2em] text-steel-700">{t.contact.eyebrow}</h2>
-    <ul class="space-y-3 text-sm">
+    <h2 class="mb-4 font-mono text-[11px] uppercase tracking-[0.2em] text-steel-400">{t.contact.eyebrow}</h2>
+    <ul class="space-y-4 text-sm">
       <li>
-        <span class="block text-steel-700">{t.contact.emailLabel}</span>
+        <span class="block text-steel-400">{t.contact.emailLabel}</span>
         <a href={`mailto:${SITE.email}`} class="text-steel-50 transition-colors hover:text-brand">
           {SITE.email}
         </a>
       </li>
       <li>
-        <span class="block text-steel-700">{t.contact.phoneLabel}</span>
-        <a href={`tel:${SITE.phone}`} class="font-mono text-steel-50 transition-colors hover:text-brand">
-          {SITE.phoneDisplay}
-        </a>
-        <span class="text-steel-700"> / </span>
-        <a href={`tel:${SITE.phoneSecondary}`} class="font-mono text-steel-50 transition-colors hover:text-brand">
-          {SITE.phoneSecondaryDisplay}
-        </a>
+        <span class="block text-steel-400">{t.contact.phoneLabel}</span>
+        <div class="flex flex-wrap gap-x-5 gap-y-1">
+          <span>
+            <a href={`tel:${SITE.phone}`} class="font-mono text-steel-50 transition-colors hover:text-brand">
+              {SITE.phoneDisplay}
+            </a>
+            <span class="ml-1 text-xs text-steel-400">({SITE.phoneOwner})</span>
+          </span>
+          <span>
+            <a href={`tel:${SITE.phoneSecondary}`} class="font-mono text-steel-50 transition-colors hover:text-brand">
+              {SITE.phoneSecondaryDisplay}
+            </a>
+            <span class="ml-1 text-xs text-steel-400">({SITE.phoneSecondaryOwner})</span>
+          </span>
+        </div>
       </li>
       <li>
-        <span class="block text-steel-700">{t.contact.addressLabel}</span>
+        <span class="block text-steel-400">{t.contact.addressLabel}</span>
         <span class="font-mono text-steel-50">{SITE.street}, {SITE.postalCode} {SITE.city} ({SITE.region})</span>
       </li>
     </ul>
   </div>
 
   <div class="border-t border-steel-800 pt-8">
-    <h2 class="mb-4 font-mono text-[11px] uppercase tracking-[0.2em] text-steel-700">{t.contact.map.heading}</h2>
+    <h2 class="mb-4 font-mono text-[11px] uppercase tracking-[0.2em] text-steel-400">{t.contact.map.heading}</h2>
     <a
       href={mapsHref}
       rel="noopener"
       target="_blank"
-      class="tech-grid group block border border-steel-800 p-6 transition-colors hover:border-brand"
+      class="group block border border-steel-800 bg-steel-900/40 p-6 transition-colors hover:border-brand"
     >
       <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-brand" aria-hidden="true">
         <path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11Z" />

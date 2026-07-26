@@ -3,9 +3,12 @@
 //
 // Invio 100% client-side via Web3Forms (nessun endpoint API nostro: fetch diretto
 // alla loro API, come raccomandato dalla loro stessa documentazione — l'uso
-// server-side richiederebbe piano a pagamento + whitelist IP). Antispam a due
-// livelli: honeypot (campo nascosto "botcheck") + hCaptcha zero-config di
-// Web3Forms (non serve una sitekey vostra sul piano free).
+// server-side richiederebbe piano a pagamento + whitelist IP). Antispam: honeypot
+// (campo nascosto "botcheck") + time-trap (blocca submit più veloci di 3s, tempo
+// minimo realistico per compilare il form a mano). Niente hCaptcha: introduceva
+// frizione visiva e localizzazione poco affidabile: se serve più protezione in
+// futuro, l'alternativa senza widget visibile è Cloudflare Turnstile, ma su
+// Web3Forms è una feature del piano Pro, non del free.
 //
 // ATTENZIONE GDPR: Web3Forms conserva le submission sui propri server USA
 // (US-East), non in UE — vedi la nota separata sull'informativa privacy.
@@ -69,8 +72,6 @@ const inputClass =
     ></textarea>
   </label>
 
-  <div class="h-captcha" data-captcha="true"></div>
-
   <label class="flex items-start gap-2.5 text-xs text-steel-400">
     <input
       type="checkbox"
@@ -83,7 +84,7 @@ const inputClass =
     </span>
   </label>
 
-  <p class="font-mono text-[11px] text-steel-700">{f.requiredHint}</p>
+  <p class="font-mono text-[11px] text-steel-400">{f.requiredHint}</p>
 
   <button
     type="submit"
@@ -100,8 +101,9 @@ const inputClass =
   </p>
 </form>
 
-<script src="https://web3forms.com/client/script.js" async defer></script>
 <script define:vars={{ submittingText: f.submitting, defaultLabel: f.submitCta }}>
+  const MIN_FILL_MS = 3000; // sotto questa soglia, quasi certamente un bot
+  const formLoadedAt = Date.now();
   const form = document.getElementById('contact-form');
 
   if (form) {
@@ -114,9 +116,7 @@ const inputClass =
       successEl.hidden = true;
       errorEl.hidden = true;
 
-      // hCaptcha inserisce questo campo dinamicamente quando risolto.
-      const hCaptchaField = form.querySelector('[name="h-captcha-response"]');
-      if (!hCaptchaField || !hCaptchaField.value) {
+      if (Date.now() - formLoadedAt < MIN_FILL_MS) {
         errorEl.hidden = false;
         return;
       }

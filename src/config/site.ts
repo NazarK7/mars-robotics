@@ -1,5 +1,7 @@
 // src/config/site.ts
 
+/** ⚠️ DA VERIFICARE CON CIRO: l'anno si riferisce alla S.L. o alla carriera del fondatore?
+ *  Il claim "25 anni" sul sito pubblico dev'essere sostenibile. */
 export const FOUNDED_YEAR = 2013;
 
 export const SITE = {
@@ -10,14 +12,17 @@ export const SITE = {
   emailDirect: 'ciro@marsroboticsystems.com',
   phone: '+34601367010',
   phoneDisplay: '+34 601 367 010',
+  phoneOwner: 'Ciro',
   phoneSecondary: '+34653067210',
   phoneSecondaryDisplay: '+34 653 06 72 10',
+  phoneSecondaryOwner: 'Helena',
   street: 'Calle José Burguera 37',
   postalCode: '46400',
   city: 'Cullera',
   region: 'Valencia',
   country: 'ES',
   linkedin: 'https://www.linkedin.com/in/ciro-capelletta/',
+  /** TODO: CIF della S.L. — obbligatorio nel footer per una società spagnola */
   vatId: '',
 } as const;
 
