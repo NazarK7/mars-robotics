@@ -1,0 +1,150 @@
+---
+// src/components/sections/contact/ContactForm.astro
+//
+// Invio 100% client-side via Web3Forms (nessun endpoint API nostro: fetch diretto
+// alla loro API, come raccomandato dalla loro stessa documentazione — l'uso
+// server-side richiederebbe piano a pagamento + whitelist IP). Antispam a due
+// livelli: honeypot (campo nascosto "botcheck") + hCaptcha zero-config di
+// Web3Forms (non serve una sitekey vostra sul piano free).
+//
+// ATTENZIONE GDPR: Web3Forms conserva le submission sui propri server USA
+// (US-East), non in UE — vedi la nota separata sull'informativa privacy.
+import { type Locale } from '../../../i18n/ui';
+import { useTranslations, pathFor } from '../../../i18n/utils';
+import { WEB3FORMS_ACCESS_KEY } from '../../../config/forms';
+
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const f = t.contact.form;
+const privacyHref = pathFor(locale, 'privacy');
+
+const inputClass =
+  'mt-1.5 w-full rounded-sm border border-steel-700 bg-steel-900 px-3 py-2.5 text-sm text-steel-50 outline-none transition-colors focus:border-brand';
+---
+<form id="contact-form" class="space-y-5">
+  <h2 class="font-display text-xl font-bold">{f.heading}</h2>
+
+  <input type="hidden" name="access_key" value={WEB3FORMS_ACCESS_KEY} />
+  <input type="hidden" name="subject" value={f.emailSubject} />
+  <input type="hidden" name="from_name" value="MA.R.S. Robotic Systems — sito web" />
+
+  {/* Honeypot: campo nascosto, i bot lo compilano, gli umani non lo vedono */}
+  <input
+    type="checkbox"
+    name="botcheck"
+    class="hidden"
+    style="display:none"
+    tabindex="-1"
+    autocomplete="off"
+  />
+
+  <div class="grid gap-5 sm:grid-cols-2">
+    <label class="block text-sm">
+      <span class="text-steel-200">{f.nameLabel} *</span>
+      <input type="text" name="name" required class={inputClass} />
+    </label>
+    <label class="block text-sm">
+      <span class="text-steel-200">{f.emailLabel} *</span>
+      <input type="email" name="email" required class={inputClass} />
+    </label>
+    <label class="block text-sm">
+      <span class="text-steel-200">{f.phoneLabel}</span>
+      <input type="tel" name="phone" class={inputClass} />
+    </label>
+    <label class="block text-sm">
+      <span class="text-steel-200">{f.companyLabel}</span>
+      <input type="text" name="company" class={inputClass} />
+    </label>
+  </div>
+
+  <label class="block text-sm">
+    <span class="text-steel-200">{f.messageLabel} *</span>
+    <textarea
+      name="message"
+      required
+      rows="5"
+      placeholder={f.messagePlaceholder}
+      class={`${inputClass} resize-y`}
+    ></textarea>
+  </label>
+
+  <div class="h-captcha" data-captcha="true"></div>
+
+  <label class="flex items-start gap-2.5 text-xs text-steel-400">
+    <input
+      type="checkbox"
+      name="consent"
+      required
+      class="mt-0.5 h-4 w-4 shrink-0 rounded-sm border-steel-700 bg-steel-900 accent-brand"
+    />
+    <span>
+      {f.consentPre}<a href={privacyHref} class="text-steel-200 underline hover:text-brand">{f.consentLinkText}</a>{f.consentPost}
+    </span>
+  </label>
+
+  <p class="font-mono text-[11px] text-steel-700">{f.requiredHint}</p>
+
+  <button
+    type="submit"
+    class="bg-brand px-6 py-3.5 font-display text-sm font-bold uppercase tracking-wider text-brand-ink transition-colors hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-60"
+  >
+    {f.submitCta}
+  </button>
+
+  <p data-state="success" hidden class="border border-steel-800 bg-steel-900/60 p-4 text-sm text-steel-200">
+    <strong class="block font-display">{f.successTitle}</strong>{f.successBody}
+  </p>
+  <p data-state="error" hidden class="border border-danger/40 bg-danger/10 p-4 text-sm text-steel-200">
+    <strong class="mb-1 block font-display text-danger">{f.errorTitle}</strong>{f.errorBody}
+  </p>
+</form>
+
+<script src="https://web3forms.com/client/script.js" async defer></script>
+<script define:vars={{ submittingText: f.submitting, defaultLabel: f.submitCta }}>
+  const form = document.getElementById('contact-form');
+
+  if (form) {
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const successEl = form.querySelector('[data-state="success"]');
+    const errorEl = form.querySelector('[data-state="error"]');
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      successEl.hidden = true;
+      errorEl.hidden = true;
+
+      // hCaptcha inserisce questo campo dinamicamente quando risolto.
+      const hCaptchaField = form.querySelector('[name="h-captcha-response"]');
+      if (!hCaptchaField || !hCaptchaField.value) {
+        errorEl.hidden = false;
+        return;
+      }
+
+      const formData = new FormData(form);
+      submitBtn.disabled = true;
+      submitBtn.textContent = submittingText;
+
+      try {
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: formData,
+        });
+        const result = await response.json();
+
+        if (result.success) {
+          form.reset();
+          successEl.hidden = false;
+        } else {
+          errorEl.hidden = false;
+        }
+      } catch (err) {
+        errorEl.hidden = false;
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = defaultLabel;
+      }
+    });
+  }
+</script>

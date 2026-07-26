@@ -3,8 +3,12 @@
 import { SITE, FOUNDED_YEAR, ROBOT_PLATFORMS, VISION_PLATFORMS, CONTROL_PLATFORMS } from '../../config/site';
 import { LOCALE_META, type Locale } from '../../i18n/ui';
 
-interface Props { locale: Locale; pageUrl: string; pageTitle: string; pageDescription: string; }
-const { locale, pageUrl, pageTitle, pageDescription } = Astro.props;
+interface Props {
+  locale: Locale; pageUrl: string; pageTitle: string; pageDescription: string;
+  /** Nodi extra da aggiungere al @graph (es. ContactPage, BreadcrumbList) per pagine non-home. */
+  extraGraph?: Record<string, unknown>[];
+}
+const { locale, pageUrl, pageTitle, pageDescription, extraGraph = [] } = Astro.props;
 
 const orgId = `${SITE.url}/#organization`;
 const siteId = `${SITE.url}/#website`;
@@ -66,6 +70,7 @@ const graph = {
       about: { '@id': orgId },
       inLanguage: LOCALE_META[locale].htmlLang,
     },
+    ...extraGraph,
   ],
 };
 ---

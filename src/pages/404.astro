@@ -1,0 +1,48 @@
+---
+// src/pages/404.astro
+// Pagina 404 unica, fuori da [lang]: con output 'static' + i18n a prefisso obbligatorio
+// non è possibile sapere a build time quale lingua serviva una route inesistente, quindi
+// mostra tutte e 4 le lingue impilate. Head minimale, non passa da BaseLayout: canonical,
+// hreflang e OG non hanno senso su una pagina d'errore. @astrojs/sitemap esclude
+// automaticamente /404 e /500 dal sitemap.xml: nessuna configurazione extra necessaria.
+import '../styles/global.css';
+import { LOCALES, LOCALE_META, ui } from '../i18n/ui';
+import { pathFor } from '../i18n/utils';
+import { SITE } from '../config/site';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>404 | {SITE.shortName}</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#0a0c0f" />
+  </head>
+  <body class="bg-steel-950 text-steel-50 antialiased">
+    <main class="mx-auto flex min-h-screen max-w-[720px] flex-col justify-center px-5 py-20">
+      <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-brand">Error</p>
+      <h1 class="mt-3 text-5xl font-extrabold leading-none sm:text-6xl">404</h1>
+
+      <div class="mt-10 divide-y divide-steel-800 border-y border-steel-800">
+        {LOCALES.map((locale) => (
+          <div class="py-6" lang={LOCALE_META[locale].htmlLang}>
+            <h2 class="text-xl font-extrabold leading-tight sm:text-2xl">
+              {ui[locale].notFound.heading}
+            </h2>
+            <p class="mt-2 max-w-[50ch] text-sm leading-relaxed text-steel-400">
+              {ui[locale].notFound.body}
+            </p>
+            <a
+              href={pathFor(locale, 'home')}
+              class="mt-4 inline-block border border-steel-700 px-5 py-2.5 font-display text-xs font-bold uppercase tracking-wider text-steel-200 transition-colors hover:border-brand hover:text-brand"
+            >
+              {ui[locale].notFound.cta}
+            </a>
+          </div>
+        ))}
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,76 @@
+---
+// src/pages/[lang]/[slug].astro
+//
+// Shell di routing condiviso per tutte le pagine di contenuto non-home (contact,
+// services, ...). Necessario perché ogni ROUTES ha uno slug diverso per lingua
+// ('servizi' / 'services' / 'kontakt'...): Astro non permette più file dinamici
+// con lo stesso pattern nella stessa cartella, quindi un solo file risolve
+// slug -> routeKey e monta la sezione giusta. getStaticPaths passa già il
+// routeKey risolto come prop: zero lookup a runtime.
+//
+// Per ora implementa solo 'contact'. Aggiungendo una seconda pagina (es. services),
+// generalizzare getStaticPaths con un flatMap su più routeKey e sostituire il
+// riferimento diretto a `t.meta.contactTitle` con un lookup tipo
+// `t.meta[`${routeKey}Title`]`.
+import { LOCALES, type Locale } from '../../i18n/ui';
+import { ROUTES } from '../../i18n/routes';
+import { useTranslations, absoluteUrl, pathFor } from '../../i18n/utils';
+import { SITE } from '../../config/site';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/layout/Header.astro';
+import Footer from '../../components/layout/Footer.astro';
+import ContactPage from '../../components/sections/contact/ContactPage.astro';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({
+    params: { lang, slug: ROUTES.contact[lang] },
+    props: { routeKey: 'contact' as const },
+  }));
+}
+
+const { routeKey } = Astro.props as { routeKey: 'contact' };
+const locale = Astro.params.lang as Locale;
+const t = useTranslations(locale);
+
+const canonical = absoluteUrl(SITE.url, pathFor(locale, routeKey));
+
+// Nodi JSON-LD specifici di questa pagina, iniettati in aggiunta a
+// Organization/WebSite/WebPage già generati da BaseLayout -> JsonLd.
+const breadcrumb = {
+  '@type': 'BreadcrumbList',
+  '@id': `${canonical}#breadcrumb`,
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: SITE.shortName, item: SITE.url },
+    { '@type': 'ListItem', position: 2, name: t.meta.contactTitle, item: canonical },
+  ],
+};
+const contactPageNode = {
+  '@type': 'ContactPage',
+  '@id': `${canonical}#contactpage`,
+  url: canonical,
+  name: t.meta.contactTitle,
+  description: t.meta.contactDescription,
+  isPartOf: { '@id': `${SITE.url}/#website` },
+  about: { '@id': `${SITE.url}/#organization` },
+  inLanguage: locale,
+};
+---
+<BaseLayout
+  locale={locale}
+  routeKey={routeKey}
+  title={t.meta.contactTitle}
+  description={t.meta.contactDescription}
+  extraGraph={[breadcrumb, contactPageNode]}
+>
+  <a
+    href="#main"
+    class="sr-only focus:not-sr-only focus:fixed focus:z-[100] focus:m-3 focus:bg-brand focus:px-4 focus:py-2 focus:font-display focus:text-sm focus:font-bold focus:uppercase focus:tracking-wider focus:text-brand-ink"
+  >
+    {t.nav.skipToContent}
+  </a>
+  <Header locale={locale} routeKey={routeKey} />
+  <main id="main">
+    <ContactPage locale={locale} />
+  </main>
+  <Footer locale={locale} />
+</BaseLayout>

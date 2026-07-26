@@ -14,9 +14,11 @@ interface Props {
   description: string;
   ogImage?: string;
   noindex?: boolean;
+  /** Nodi JSON-LD extra (ContactPage, BreadcrumbList, Service...) per pagine non-home. */
+  extraGraph?: Record<string, unknown>[];
 }
 
-const { locale, routeKey, title, description, ogImage = '/og/default.jpg', noindex = false } = Astro.props;
+const { locale, routeKey, title, description, ogImage = '/og/default.jpg', noindex = false, extraGraph = [] } = Astro.props;
 
 const alternates = alternatesFor(routeKey);
 const canonical = absoluteUrl(SITE.url, pathFor(locale, routeKey));
@@ -53,7 +55,7 @@ const fullTitle = `${title} | ${SITE.shortName}`;
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#0a0c0f" />
 
-    <JsonLd locale={locale} pageUrl={canonical} pageTitle={fullTitle} pageDescription={description} />
+    <JsonLd locale={locale} pageUrl={canonical} pageTitle={fullTitle} pageDescription={description} extraGraph={extraGraph} />
   </head>
   <body class="bg-steel-950 text-steel-50 antialiased">
     <slot />

@@ -1,0 +1,64 @@
+---
+// src/components/sections/contact/ContactInfo.astro
+//
+// Mappa come card statica brandizzata invece di iframe Google Maps: un iframe
+// porta con sé una UI chiara e arrotondata che stona con l'estetica scura a
+// spigoli vivi del sito. Zero dipendenze, zero JS, link diretto alle indicazioni.
+import { type Locale } from '../../../i18n/ui';
+import { useTranslations } from '../../../i18n/utils';
+import { SITE } from '../../../config/site';
+
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+
+const mapsQuery = `${SITE.street}, ${SITE.postalCode} ${SITE.city}, ${SITE.country}`;
+const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapsQuery)}`;
+---
+<div class="space-y-8">
+  <div>
+    <h2 class="mb-4 font-mono text-[11px] uppercase tracking-[0.2em] text-steel-700">{t.contact.eyebrow}</h2>
+    <ul class="space-y-3 text-sm">
+      <li>
+        <span class="block text-steel-700">{t.contact.emailLabel}</span>
+        <a href={`mailto:${SITE.email}`} class="text-steel-50 transition-colors hover:text-brand">
+          {SITE.email}
+        </a>
+      </li>
+      <li>
+        <span class="block text-steel-700">{t.contact.phoneLabel}</span>
+        <a href={`tel:${SITE.phone}`} class="font-mono text-steel-50 transition-colors hover:text-brand">
+          {SITE.phoneDisplay}
+        </a>
+        <span class="text-steel-700"> / </span>
+        <a href={`tel:${SITE.phoneSecondary}`} class="font-mono text-steel-50 transition-colors hover:text-brand">
+          {SITE.phoneSecondaryDisplay}
+        </a>
+      </li>
+      <li>
+        <span class="block text-steel-700">{t.contact.addressLabel}</span>
+        <span class="font-mono text-steel-50">{SITE.street}, {SITE.postalCode} {SITE.city} ({SITE.region})</span>
+      </li>
+    </ul>
+  </div>
+
+  <div class="border-t border-steel-800 pt-8">
+    <h2 class="mb-4 font-mono text-[11px] uppercase tracking-[0.2em] text-steel-700">{t.contact.map.heading}</h2>
+    <a
+      href={mapsHref}
+      rel="noopener"
+      target="_blank"
+      class="tech-grid group block border border-steel-800 p-6 transition-colors hover:border-brand"
+    >
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-brand" aria-hidden="true">
+        <path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11Z" />
+        <circle cx="12" cy="10" r="2.5" />
+      </svg>
+      <p class="mt-4 font-mono text-xs text-steel-400">{SITE.street}</p>
+      <p class="font-mono text-xs text-steel-400">{SITE.postalCode} {SITE.city}, {SITE.country}</p>
+      <span class="mt-4 inline-block border border-steel-700 px-4 py-2 font-display text-xs font-bold uppercase tracking-wider text-steel-200 transition-colors group-hover:border-brand group-hover:text-brand">
+        {t.contact.map.cta}
+      </span>
+    </a>
+  </div>
+</div>

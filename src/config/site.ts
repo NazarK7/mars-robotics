@@ -1,7 +1,5 @@
 // src/config/site.ts
 
-/** ⚠️ DA VERIFICARE CON CIRO: l'anno si riferisce alla S.L. o alla carriera del fondatore?
- *  Il claim "25 anni" sul sito pubblico dev'essere sostenibile. */
 export const FOUNDED_YEAR = 2013;
 
 export const SITE = {
