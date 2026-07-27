@@ -28,8 +28,17 @@ export const POST: APIRoute = async ({ request }) => {
   const consent = formData.get('consent') === 'on';
   const cvFile = formData.get('cv');
 
-  if (!name || !consent || (!email && !phone) || !(cvFile instanceof File)) {
-    return new Response(JSON.stringify({ success: false, error: 'invalid' }), { status: 400 });
+  if (!name) {
+    return new Response(JSON.stringify({ success: false, error: 'missing_name' }), { status: 400 });
+  }
+  if (!consent) {
+    return new Response(JSON.stringify({ success: false, error: 'missing_consent' }), { status: 400 });
+  }
+  if (!email && !phone) {
+    return new Response(JSON.stringify({ success: false, error: 'missing_contact' }), { status: 400 });
+  }
+  if (!(cvFile instanceof File)) {
+    return new Response(JSON.stringify({ success: false, error: 'missing_cv' }), { status: 400 });
   }
 
   const sql = getDb();
@@ -50,7 +59,7 @@ export const POST: APIRoute = async ({ request }) => {
     contentType: validated.mimeType,
   });
 
-await sql`
+  await sql`
     INSERT INTO job_applications
       (locale, name, email, phone, message, cv_blob_pathname, cv_original_filename, cv_mime_type, cv_size_bytes, consent_given)
     VALUES
