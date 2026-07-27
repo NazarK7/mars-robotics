@@ -27,8 +27,17 @@ export const POST: APIRoute = async ({ request }) => {
   const message = String(formData.get('message') ?? '').trim();
   const consent = formData.get('consent') === 'on';
 
-  if (!name || !message || !consent || (!email && !phone)) {
-    return new Response(JSON.stringify({ success: false, error: 'invalid' }), { status: 400 });
+  if (!name) {
+    return new Response(JSON.stringify({ success: false, error: 'missing_name' }), { status: 400 });
+  }
+  if (!message) {
+    return new Response(JSON.stringify({ success: false, error: 'missing_message' }), { status: 400 });
+  }
+  if (!consent) {
+    return new Response(JSON.stringify({ success: false, error: 'missing_consent' }), { status: 400 });
+  }
+  if (!email && !phone) {
+    return new Response(JSON.stringify({ success: false, error: 'missing_contact' }), { status: 400 });
   }
 
   const sql = getDb();

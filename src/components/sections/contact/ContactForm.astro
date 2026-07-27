@@ -4,25 +4,35 @@
 // Invio via endpoint proprio su Vercel (/api/contact) → Postgres (Neon, regione UE)
 // per lo storage + Brevo SMTP per la notifica email. Nessun form-backend terzo:
 // antispam honeypot ("botcheck") + time-trap replicati anche lato server.
-import { type Locale } from '../../../i18n/ui';
-import { useTranslations, pathFor } from '../../../i18n/utils';
+import { type Locale } from "../../../i18n/ui";
+import { useTranslations, pathFor } from "../../../i18n/utils";
 
-interface Props { locale: Locale; }
+interface Props {
+  locale: Locale;
+}
 const { locale } = Astro.props;
 const t = useTranslations(locale);
 const f = t.contact.form;
-const privacyHref = pathFor(locale, 'privacy');
+const privacyHref = pathFor(locale, "privacy");
 
 const inputClass =
-  'mt-1.5 w-full rounded-sm border border-steel-700 bg-steel-900 px-3 py-2.5 text-sm text-steel-50 outline-none transition-colors focus:border-brand';
+  "mt-1.5 w-full rounded-sm border border-steel-700 bg-steel-900 px-3 py-2.5 text-sm text-steel-50 outline-none transition-colors focus:border-brand";
 ---
+
 <form id="contact-form" class="space-y-5">
   <h2 class="font-display text-xl font-bold">{f.heading}</h2>
 
   <input type="hidden" name="locale" value={locale} />
   <input type="hidden" name="rendered_at" value="" data-rendered-at />
 
-  <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off" />
+  <input
+    type="checkbox"
+    name="botcheck"
+    class="hidden"
+    style="display:none"
+    tabindex="-1"
+    autocomplete="off"
+  />
 
   <div class="grid gap-5 sm:grid-cols-2">
     <label class="block text-sm">
@@ -47,56 +57,108 @@ const inputClass =
 
   <label class="block text-sm">
     <span class="text-steel-200">{f.messageLabel} *</span>
-    <textarea name="message" required rows="5" placeholder={f.messagePlaceholder} class={`${inputClass} resize-y`}></textarea>
+    <textarea
+      name="message"
+      required
+      rows="5"
+      placeholder={f.messagePlaceholder}
+      class={`${inputClass} resize-y`}></textarea>
   </label>
 
   <label class="flex items-start gap-2.5 text-xs text-steel-400">
-    <input type="checkbox" name="consent" required class="mt-0.5 h-4 w-4 shrink-0 rounded-sm border-steel-700 bg-steel-900 accent-brand" />
-    <span>{f.consentPre}<a href={privacyHref} class="text-steel-200 underline hover:text-brand">{f.consentLinkText}</a>{f.consentPost}</span>
+    <input
+      type="checkbox"
+      name="consent"
+      required
+      class="mt-0.5 h-4 w-4 shrink-0 rounded-sm border-steel-700 bg-steel-900 accent-brand"
+    />
+    <span
+      >{f.consentPre}<a
+        href={privacyHref}
+        class="text-steel-200 underline hover:text-brand">{f.consentLinkText}</a
+      >{f.consentPost}</span
+    >
   </label>
 
   <p class="font-mono text-[11px] text-steel-400">{f.requiredHint}</p>
 
-  <button type="submit" class="bg-brand px-6 py-3.5 font-display text-sm font-bold uppercase tracking-wider text-brand-ink transition-colors hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-60">
+  <button
+    type="submit"
+    class="bg-brand px-6 py-3.5 font-display text-sm font-bold uppercase tracking-wider text-brand-ink transition-colors hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-60"
+  >
     {f.submitCta}
   </button>
 
-  <p data-state="success" hidden class="border border-steel-800 bg-steel-900/60 p-4 text-sm text-steel-200">
+  <p
+    data-state="success"
+    hidden
+    class="border border-steel-800 bg-steel-900/60 p-4 text-sm text-steel-200"
+  >
     <strong class="block font-display">{f.successTitle}</strong>{f.successBody}
   </p>
-  <p data-state="error" hidden class="border border-danger/40 bg-danger/10 p-4 text-sm text-steel-200">
-    <strong class="mb-1 block font-display text-danger">{f.errorTitle}</strong>{f.errorBody}
+  <p
+    data-state="error"
+    hidden
+    class="border border-danger/40 bg-danger/10 p-4 text-sm text-steel-200"
+  >
+    <strong class="mb-1 block font-display text-danger">{f.errorTitle}</strong>
+    <span data-error-text>{f.errorBody}</span>
   </p>
 </form>
 
-<script define:vars={{ submittingText: f.submitting, defaultLabel: f.submitCta }}>
-  const form = document.getElementById('contact-form');
+<script
+  define:vars={{
+    submittingText: f.submitting,
+    defaultLabel: f.submitCta,
+    errorGeneric: f.errorBody,
+    missingContactText: f.emailOrPhoneHint,
+  }}
+>
+  const form = document.getElementById("contact-form");
   if (form) {
-    form.querySelector('[data-rendered-at]').value = Date.now();
+    form.querySelector("[data-rendered-at]").value = Date.now();
 
     const submitBtn = form.querySelector('button[type="submit"]');
     const successEl = form.querySelector('[data-state="success"]');
     const errorEl = form.querySelector('[data-state="error"]');
+    const errorTextEl = errorEl.querySelector("[data-error-text]");
+    const emailInput = form.querySelector('[name="email"]');
+    const phoneInput = form.querySelector('[name="phone"]');
 
-    form.addEventListener('submit', async (event) => {
+    form.addEventListener("submit", async (event) => {
       event.preventDefault();
       successEl.hidden = true;
       errorEl.hidden = true;
+
+      if (!emailInput.value.trim() && !phoneInput.value.trim()) {
+        errorTextEl.textContent = missingContactText;
+        errorEl.hidden = false;
+        emailInput.focus();
+        return;
+      }
 
       const formData = new FormData(form);
       submitBtn.disabled = true;
       submitBtn.textContent = submittingText;
 
       try {
-        const response = await fetch('/api/contact/', { method: 'POST', body: formData });
+        const response = await fetch("/api/contact/", {
+          method: "POST",
+          body: formData,
+        });
         const result = await response.json();
         if (result.success) {
           form.reset();
           successEl.hidden = false;
         } else {
+          const messages = {
+            missing_contact: missingContactText,
+          };
+          errorTextEl.textContent = messages[result.error] ?? errorGeneric;
           errorEl.hidden = false;
         }
       } catch {
+        errorTextEl.textContent = errorGeneric;
         errorEl.hidden = false;
       } finally {
         submitBtn.disabled = false;

@@ -73,7 +73,7 @@ const inputClass =
             class="mt-0.5 h-4 w-4 shrink-0 rounded-sm border-steel-700 bg-steel-900 accent-brand"
         />
         <span
-            >{f.consentPre}<a
+            >{f.consentPre}
                 href={privacyHref}
                 class="text-steel-200 underline hover:text-brand"
                 >{f.consentLinkText}</a
@@ -118,6 +118,7 @@ const inputClass =
         errorGeneric: f.errorBody,
         errorFileType: f.errorFileType,
         errorFileSize: f.errorFileSize,
+        missingContactText: f.emailOrPhoneHint,
     }}
 >
     const form = document.getElementById("application-form");
@@ -128,11 +129,20 @@ const inputClass =
         const successEl = form.querySelector('[data-state="success"]');
         const errorEl = form.querySelector('[data-state="error"]');
         const errorTextEl = errorEl.querySelector("[data-error-text]");
+        const emailInput = form.querySelector('[name="email"]');
+        const phoneInput = form.querySelector('[name="phone"]');
 
         form.addEventListener("submit", async (event) => {
             event.preventDefault();
             successEl.hidden = true;
             errorEl.hidden = true;
+
+            if (!emailInput.value.trim() && !phoneInput.value.trim()) {
+                errorTextEl.textContent = missingContactText;
+                errorEl.hidden = false;
+                emailInput.focus();
+                return;
+            }
 
             const formData = new FormData(form);
             submitBtn.disabled = true;
@@ -150,6 +160,7 @@ const inputClass =
                     successEl.hidden = false;
                 } else {
                     const messages = {
+                        missing_contact: missingContactText,
                         size: errorFileSize,
                         not_docx: errorFileType,
                         docx_macro: errorFileType,
