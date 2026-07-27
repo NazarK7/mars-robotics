@@ -1,12 +1,13 @@
+// src/pages/api/admin/cv/[id].ts
 export const prerender = false;
 
 import type { APIRoute } from 'astro';
 import { head } from '@vercel/blob';
 import { getDb } from '../../../../lib/db';
-import { checkBasicAuth, unauthorizedResponse } from '../../../../lib/admin-auth';
+import { checkSession, unauthorizedRedirect } from '../../../../lib/admin-auth';
 
 export const GET: APIRoute = async ({ params, request }) => {
-  if (!checkBasicAuth(request)) return unauthorizedResponse();
+  if (!checkSession(request)) return unauthorizedRedirect();
 
   const sql = getDb();
   const rows = await sql`
@@ -25,6 +26,7 @@ export const GET: APIRoute = async ({ params, request }) => {
     headers: {
       'Content-Type': row.cv_mime_type,
       'Content-Disposition': `attachment; filename="${row.cv_original_filename.replace(/"/g, '')}"`,
+      'X-Robots-Tag': 'noindex, nofollow',
     },
   });
 };
