@@ -38,10 +38,19 @@ export const POST: APIRoute = async ({ request }) => {
     return new Response(JSON.stringify({ success: false, error: 'rate_limited' }), { status: 429 });
   }
 
-  await sql`
+ await sql`
     INSERT INTO contact_submissions (locale, name, email, phone, company, message, consent_given)
     VALUES (${locale}, ${name}, ${email || null}, ${phone || null}, ${company || null}, ${message}, ${consent})
   `;
+
+  try {
+    await sendNotification(
+      'Nuovo contatto dal sito — marsroboticsystems.com',
+      `Nome: ${name}\nEmail: ${email || '-'}\nTelefono: ${phone || '-'}\nAzienda: ${company || '-'}\n\nMessaggio:\n${message}`
+    );
+  } catch (err) {
+    console.error('Notifica email fallita (contact):', err);
+  }
 
   await sendNotification(
     'Nuovo contatto dal sito — marsroboticsystems.com',

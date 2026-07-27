@@ -50,13 +50,24 @@ export const POST: APIRoute = async ({ request }) => {
     contentType: validated.mimeType,
   });
 
-  await sql`
+await sql`
     INSERT INTO job_applications
       (locale, name, email, phone, message, cv_blob_pathname, cv_original_filename, cv_mime_type, cv_size_bytes, consent_given)
     VALUES
       (${locale}, ${name}, ${email || null}, ${phone || null}, ${message || null},
        ${blobPathname}, ${cvFile.name}, ${validated.mimeType}, ${cvFile.size}, ${consent})
   `;
+
+  try {
+    await sendNotification(
+      'Nuova candidatura — marsroboticsystems.com',
+      `Nome: ${name}\nEmail: ${email || '-'}\nTelefono: ${phone || '-'}\n\nMessaggio:\n${message || '-'}\n\nCV disponibile nel pannello admin: https://marsroboticsystems.com/admin/`
+    );
+  } catch (err) {
+    console.error('Notifica email fallita (apply):', err);
+  }
+
+  return new Response(JSON.stringify({ success: true }), { status: 200 });
 
   await sendNotification(
     'Nuova candidatura — marsroboticsystems.com',
