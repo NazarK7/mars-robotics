@@ -1,20 +1,11 @@
 ---
 // src/components/sections/contact/ContactForm.astro
 //
-// Invio 100% client-side via Web3Forms (nessun endpoint API nostro: fetch diretto
-// alla loro API, come raccomandato dalla loro stessa documentazione — l'uso
-// server-side richiederebbe piano a pagamento + whitelist IP). Antispam: honeypot
-// (campo nascosto "botcheck") + time-trap (blocca submit più veloci di 3s, tempo
-// minimo realistico per compilare il form a mano). Niente hCaptcha: introduceva
-// frizione visiva e localizzazione poco affidabile: se serve più protezione in
-// futuro, l'alternativa senza widget visibile è Cloudflare Turnstile, ma su
-// Web3Forms è una feature del piano Pro, non del free.
-//
-// ATTENZIONE GDPR: Web3Forms conserva le submission sui propri server USA
-// (US-East), non in UE — vedi la nota separata sull'informativa privacy.
+// Invio via endpoint proprio su Vercel (/api/contact) → Postgres (Neon, regione UE)
+// per lo storage + Brevo SMTP per la notifica email. Nessun form-backend terzo:
+// antispam honeypot ("botcheck") + time-trap replicati anche lato server.
 import { type Locale } from '../../../i18n/ui';
 import { useTranslations, pathFor } from '../../../i18n/utils';
-import { WEB3FORMS_ACCESS_KEY } from '../../../config/forms';
 
 interface Props { locale: Locale; }
 const { locale } = Astro.props;
@@ -28,19 +19,10 @@ const inputClass =
 <form id="contact-form" class="space-y-5">
   <h2 class="font-display text-xl font-bold">{f.heading}</h2>
 
-  <input type="hidden" name="access_key" value={WEB3FORMS_ACCESS_KEY} />
-  <input type="hidden" name="subject" value={f.emailSubject} />
-  <input type="hidden" name="from_name" value="MA.R.S. Robotic Systems — sito web" />
+  <input type="hidden" name="locale" value={locale} />
+  <input type="hidden" name="rendered_at" value="" data-rendered-at />
 
-  {/* Honeypot: campo nascosto, i bot lo compilano, gli umani non lo vedono */}
-  <input
-    type="checkbox"
-    name="botcheck"
-    class="hidden"
-    style="display:none"
-    tabindex="-1"
-    autocomplete="off"
-  />
+  <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off" />
 
   <div class="grid gap-5 sm:grid-cols-2">
     <label class="block text-sm">
@@ -48,8 +30,8 @@ const inputClass =
       <input type="text" name="name" required class={inputClass} />
     </label>
     <label class="block text-sm">
-      <span class="text-steel-200">{f.emailLabel} *</span>
-      <input type="email" name="email" required class={inputClass} />
+      <span class="text-steel-200">{f.emailLabel}</span>
+      <input type="email" name="email" class={inputClass} />
     </label>
     <label class="block text-sm">
       <span class="text-steel-200">{f.phoneLabel}</span>
@@ -61,35 +43,21 @@ const inputClass =
     </label>
   </div>
 
+  <p class="text-xs text-steel-400">{f.emailOrPhoneHint}</p>
+
   <label class="block text-sm">
     <span class="text-steel-200">{f.messageLabel} *</span>
-    <textarea
-      name="message"
-      required
-      rows="5"
-      placeholder={f.messagePlaceholder}
-      class={`${inputClass} resize-y`}
-    ></textarea>
+    <textarea name="message" required rows="5" placeholder={f.messagePlaceholder} class={`${inputClass} resize-y`}></textarea>
   </label>
 
   <label class="flex items-start gap-2.5 text-xs text-steel-400">
-    <input
-      type="checkbox"
-      name="consent"
-      required
-      class="mt-0.5 h-4 w-4 shrink-0 rounded-sm border-steel-700 bg-steel-900 accent-brand"
-    />
-    <span>
-      {f.consentPre}<a href={privacyHref} class="text-steel-200 underline hover:text-brand">{f.consentLinkText}</a>{f.consentPost}
-    </span>
+    <input type="checkbox" name="consent" required class="mt-0.5 h-4 w-4 shrink-0 rounded-sm border-steel-700 bg-steel-900 accent-brand" />
+    <span>{f.consentPre}<a href={privacyHref} class="text-steel-200 underline hover:text-brand">{f.consentLinkText}</a>{f.consentPost}</span>
   </label>
 
   <p class="font-mono text-[11px] text-steel-400">{f.requiredHint}</p>
 
-  <button
-    type="submit"
-    class="bg-brand px-6 py-3.5 font-display text-sm font-bold uppercase tracking-wider text-brand-ink transition-colors hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-60"
-  >
+  <button type="submit" class="bg-brand px-6 py-3.5 font-display text-sm font-bold uppercase tracking-wider text-brand-ink transition-colors hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-60">
     {f.submitCta}
   </button>
 
@@ -102,11 +70,10 @@ const inputClass =
 </form>
 
 <script define:vars={{ submittingText: f.submitting, defaultLabel: f.submitCta }}>
-  const MIN_FILL_MS = 3000; // sotto questa soglia, quasi certamente un bot
-  const formLoadedAt = Date.now();
   const form = document.getElementById('contact-form');
-
   if (form) {
+    form.querySelector('[data-rendered-at]').value = Date.now();
+
     const submitBtn = form.querySelector('button[type="submit"]');
     const successEl = form.querySelector('[data-state="success"]');
     const errorEl = form.querySelector('[data-state="error"]');
@@ -116,30 +83,20 @@ const inputClass =
       successEl.hidden = true;
       errorEl.hidden = true;
 
-      if (Date.now() - formLoadedAt < MIN_FILL_MS) {
-        errorEl.hidden = false;
-        return;
-      }
-
       const formData = new FormData(form);
       submitBtn.disabled = true;
       submitBtn.textContent = submittingText;
 
       try {
-        const response = await fetch('https://api.web3forms.com/submit', {
-          method: 'POST',
-          headers: { Accept: 'application/json' },
-          body: formData,
-        });
+        const response = await fetch('/api/contact', { method: 'POST', body: formData });
         const result = await response.json();
-
         if (result.success) {
           form.reset();
           successEl.hidden = false;
         } else {
           errorEl.hidden = false;
         }
-      } catch (err) {
+      } catch {
         errorEl.hidden = false;
       } finally {
         submitBtn.disabled = false;

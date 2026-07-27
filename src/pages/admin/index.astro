@@ -1,0 +1,75 @@
+---
+export const prerender = false;
+
+import { getDb } from '../../lib/db';
+import { checkBasicAuth, unauthorizedResponse } from '../../lib/admin-auth';
+
+if (!checkBasicAuth(Astro.request)) {
+  return unauthorizedResponse();
+}
+
+const sql = getDb();
+const contacts = await sql`
+  SELECT id, locale, name, email, phone, company, message, created_at
+  FROM contact_submissions ORDER BY created_at DESC LIMIT 200
+`;
+const applications = await sql`
+  SELECT id, locale, name, email, phone, message, cv_original_filename, created_at
+  FROM job_applications ORDER BY created_at DESC LIMIT 200
+`;
+---
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin — MA.R.S.</title>
+  <link rel="stylesheet" href="/styles/global.css" />
+</head>
+<body class="bg-steel-950 text-steel-50 p-8 font-mono text-sm">
+  <h1 class="font-display text-2xl mb-8">Pannello richieste</h1>
+
+  <h2 class="text-brand uppercase tracking-widest text-xs mb-3">Contatti / preventivi</h2>
+  <table class="w-full border-collapse mb-12">
+    <thead>
+      <tr class="border-b border-steel-800 text-left text-steel-400">
+        <th class="py-2 pr-4">Data</th><th class="py-2 pr-4">Nome</th><th class="py-2 pr-4">Contatto</th>
+        <th class="py-2 pr-4">Azienda</th><th class="py-2">Messaggio</th>
+      </tr>
+    </thead>
+    <tbody>
+      {contacts.map((c: any) => (
+        <tr class="border-b border-steel-900">
+          <td class="py-2 pr-4 whitespace-nowrap">{new Date(c.created_at).toLocaleString('it-IT')}</td>
+          <td class="py-2 pr-4">{c.name}</td>
+          <td class="py-2 pr-4">{c.email || c.phone}</td>
+          <td class="py-2 pr-4">{c.company || '-'}</td>
+          <td class="py-2 max-w-[40ch]">{c.message}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+
+  <h2 class="text-brand uppercase tracking-widest text-xs mb-3">Candidature</h2>
+  <table class="w-full border-collapse">
+    <thead>
+      <tr class="border-b border-steel-800 text-left text-steel-400">
+        <th class="py-2 pr-4">Data</th><th class="py-2 pr-4">Nome</th><th class="py-2 pr-4">Contatto</th>
+        <th class="py-2 pr-4">Messaggio</th><th class="py-2">CV</th>
+      </tr>
+    </thead>
+    <tbody>
+      {applications.map((a: any) => (
+        <tr class="border-b border-steel-900">
+          <td class="py-2 pr-4 whitespace-nowrap">{new Date(a.created_at).toLocaleString('it-IT')}</td>
+          <td class="py-2 pr-4">{a.name}</td>
+          <td class="py-2 pr-4">{a.email || a.phone}</td>
+          <td class="py-2 max-w-[30ch]">{a.message || '-'}</td>
+          <td class="py-2"><a href={`/api/admin/cv/${a.id}`} class="text-azure underline">{a.cv_original_filename}</a></td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</body>
+</html>

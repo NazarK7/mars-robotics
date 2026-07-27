@@ -111,6 +111,7 @@ export const ui = {
         successTitle: 'Request sent', successBody: 'We received your request and will get back to you.',
         errorTitle: 'Something went wrong', errorBody: 'The request could not be sent. Please try again or write to us directly by email.',
         emailSubject: 'New contact request \u2014 marsroboticsystems.com',
+        emailOrPhoneHint: 'Provide at least an email or a phone number.'
       },
       map: { heading: 'Where we are', cta: 'Open in Google Maps' },
     },
@@ -220,6 +221,7 @@ export const ui = {
         successTitle: 'Solicitud enviada', successBody: 'Hemos recibido tu solicitud y te responderemos en breve.',
         errorTitle: 'Algo ha fallado', errorBody: 'No se ha podido enviar la solicitud. Inténtalo de nuevo o escríbenos directamente por correo.',
         emailSubject: 'Nueva solicitud de contacto \u2014 marsroboticsystems.com',
+        emailOrPhoneHint: 'Indica al menos un email o un teléfono.'
       },
       map: { heading: 'Dónde estamos', cta: 'Abrir en Google Maps' },
     },
@@ -329,6 +331,7 @@ export const ui = {
         successTitle: 'Richiesta inviata', successBody: 'Abbiamo ricevuto la tua richiesta, ti risponderemo a breve.',
         errorTitle: 'Qualcosa non ha funzionato', errorBody: 'Non è stato possibile inviare la richiesta. Riprova o scrivici direttamente via email.',
         emailSubject: 'Nuova richiesta di contatto \u2014 marsroboticsystems.com',
+        emailOrPhoneHint: 'Indica almeno email o telefono.'
       },
       map: { heading: 'Dove siamo', cta: 'Apri in Google Maps' },
     },
@@ -438,6 +441,7 @@ export const ui = {
         successTitle: 'Anfrage gesendet', successBody: 'Wir haben Ihre Anfrage erhalten und melden uns bei Ihnen.',
         errorTitle: 'Etwas ist schiefgelaufen', errorBody: 'Die Anfrage konnte nicht gesendet werden. Versuchen Sie es erneut oder schreiben Sie uns direkt per E-Mail.',
         emailSubject: 'Neue Kontaktanfrage \u2014 marsroboticsystems.com',
+        emailOrPhoneHint: 'Geben Sie mindestens eine E-Mail-Adresse oder Telefonnummer an.'
       },
       map: { heading: 'Wo wir sind', cta: 'In Google Maps öffnen' },
     },
