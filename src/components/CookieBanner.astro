@@ -1,0 +1,238 @@
+---
+// src/components/CookieBanner.astro
+//
+// Consenso salvato in localStorage (non un cookie: evita di dover gestire
+// scrittura server-side per una pagina statica). Vercel Analytics è
+// caricato via import() dinamico SOLO se l'utente ha acconsentito —
+// prima di quel momento zero script analytics viene scaricato.
+import { type Locale } from "../i18n/ui";
+import { useTranslations, pathFor } from "../i18n/utils";
+
+interface Props {
+    locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const c = t.cookieBanner;
+const privacyHref = pathFor(locale, "privacy");
+import { GA_MEASUREMENT_ID } from "../config/site";
+---
+
+<div
+    id="cookie-banner"
+    class="fixed inset-x-0 bottom-0 z-[90] hidden border-t border-steel-800 bg-steel-950/97 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="false"
+    aria-labelledby="cookie-banner-title"
+>
+    <div class="mx-auto max-w-[1400px] px-5 py-6 lg:px-10">
+        <div
+            class="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-start lg:gap-10"
+        >
+            <div>
+                <h2
+                    id="cookie-banner-title"
+                    class="font-display text-base font-bold"
+                >
+                    {c.title}
+                </h2>
+                <p
+                    class="mt-2 max-w-[70ch] text-sm leading-relaxed text-steel-400"
+                >
+                    {c.body}{" "}
+                    <a
+                        href={privacyHref}
+                        class="text-steel-200 underline hover:text-brand"
+                        >{c.linkText}</a
+                    >
+                </p>
+
+                <div class="mt-4 space-y-3 border-t border-steel-800 pt-4">
+                    <label class="flex items-start gap-3 text-sm">
+                        <input
+                            type="checkbox"
+                            checked
+                            disabled
+                            class="mt-0.5 h-4 w-4 shrink-0 rounded-sm border-steel-700 bg-steel-800 accent-steel-700"
+                        />
+                        <span>
+                            <span class="block font-medium text-steel-200"
+                                >{c.necessaryLabel}</span
+                            >
+                            <span class="block text-xs text-steel-400"
+                                >{c.necessaryDescription}</span
+                            >
+                        </span>
+                    </label>
+                    <label class="flex items-start gap-3 text-sm">
+                        <input
+                            type="checkbox"
+                            id="cookie-analytics-toggle"
+                            class="mt-0.5 h-4 w-4 shrink-0 rounded-sm border-steel-700 bg-steel-900 accent-brand"
+                        />
+                        <span>
+                            <span class="block font-medium text-steel-200"
+                                >{c.analyticsLabel}</span
+                            >
+                            <span class="block text-xs text-steel-400"
+                                >{c.analyticsDescription}</span
+                            >
+                        </span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="flex shrink-0 flex-col gap-2.5 sm:flex-row lg:flex-col">
+                <button
+                    type="button"
+                    id="cookie-accept-all"
+                    class="whitespace-nowrap bg-brand px-6 py-3 font-display text-sm font-bold uppercase tracking-wider text-brand-ink transition-colors hover:bg-brand-hover"
+                >
+                    {c.acceptAll}
+                </button>
+                <button
+                    type="button"
+                    id="cookie-save"
+                    class="whitespace-nowrap border border-steel-700 px-6 py-3 font-display text-sm font-bold uppercase tracking-wider text-steel-200 transition-colors hover:border-brand hover:text-brand"
+                >
+                    {c.savePreferences}
+                </button>
+                <button
+                    type="button"
+                    id="cookie-reject-all"
+                    class="whitespace-nowrap px-6 py-3 font-mono text-xs uppercase tracking-widest text-steel-400 transition-colors hover:text-steel-50"
+                >
+                    {c.rejectAll}
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+import { GA_MEASUREMENT_ID } from "../config/site";
+
+    const STORAGE_KEY = "mars_cookie_consent";
+    const CONSENT_VERSION = 1;
+
+    interface Consent {
+        version: number;
+        necessary: true;
+        analytics: boolean;
+        ts: number;
+    }
+
+    function readConsent(): Consent | null {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) return null;
+            const parsed = JSON.parse(raw) as Consent;
+            if (parsed.version !== CONSENT_VERSION) return null;
+            return parsed;
+        } catch {
+            return null;
+        }
+    }
+
+    function writeConsent(analytics: boolean): Consent {
+        const consent: Consent = {
+            version: CONSENT_VERSION,
+            necessary: true,
+            analytics,
+            ts: Date.now(),
+        };
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(consent));
+        } catch {
+            // localStorage non disponibile (es. modalità privata restrittiva):
+            // il banner ricomparirà al prossimo giro, degrado accettabile.
+        }
+        return consent;
+    }
+
+    async function applyConsent(consent: Consent) {
+        if (!consent.analytics) return;
+
+        const { inject } = await import("@vercel/analytics");
+        inject();
+
+        loadGoogleAnalytics();
+    }
+
+    function loadGoogleAnalytics() {
+        if ((window as any).__gaLoaded) return;
+        (window as any).__gaLoaded = true;
+
+        (window as any).dataLayer = (window as any).dataLayer || [];
+        function gtag(...args: unknown[]) {
+            (window as any).dataLayer.push(args);
+        }
+        (window as any).gtag = gtag;
+        gtag("js", new Date());
+        gtag("config", GA_MEASUREMENT_ID);
+
+        const script = document.createElement("script");
+        script.async = true;
+        script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
+        document.head.appendChild(script);
+    }
+
+    function showBanner(banner: HTMLElement) {
+        banner.classList.remove("hidden");
+    }
+
+    function hideBanner(banner: HTMLElement) {
+        banner.classList.add("hidden");
+    }
+
+    function initCookieBanner() {
+        const banner = document.getElementById("cookie-banner");
+        if (!banner) return;
+
+        const existing = readConsent();
+        if (existing) {
+            void applyConsent(existing);
+            return;
+        }
+
+        showBanner(banner);
+
+        const analyticsToggle = document.getElementById(
+            "cookie-analytics-toggle",
+        ) as HTMLInputElement | null;
+
+        document
+            .getElementById("cookie-accept-all")
+            ?.addEventListener("click", () => {
+                const consent = writeConsent(true);
+                hideBanner(banner);
+                void applyConsent(consent);
+            });
+
+        document
+            .getElementById("cookie-reject-all")
+            ?.addEventListener("click", () => {
+                const consent = writeConsent(false);
+                hideBanner(banner);
+                void applyConsent(consent);
+            });
+
+        document
+            .getElementById("cookie-save")
+            ?.addEventListener("click", () => {
+                const consent = writeConsent(Boolean(analyticsToggle?.checked));
+                hideBanner(banner);
+                void applyConsent(consent);
+            });
+
+        // Esposta per un futuro link "Preferenze cookie" nel footer:
+        // riapre il banner senza reload di pagina.
+        (window as any).marsReopenCookiePreferences = () => showBanner(banner);
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initCookieBanner);
+    } else {
+        initCookieBanner();
+    }
+</script>

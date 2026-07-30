@@ -6,6 +6,7 @@ import { alternatesFor, absoluteUrl, pathFor } from '../i18n/utils';
 import type { RouteKey } from '../i18n/routes';
 import { SITE } from '../config/site';
 import JsonLd from '../components/seo/JsonLd.astro';
+import CookieBanner from '../components/CookieBanner.astro';
 
 interface Props {
   locale: Locale;
@@ -59,5 +60,6 @@ const fullTitle = `${title} | ${SITE.shortName}`;
   </head>
   <body class="bg-steel-950 text-steel-50 antialiased">
     <slot />
+     <CookieBanner locale={locale} />
   </body>
 </html>

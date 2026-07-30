@@ -2,7 +2,7 @@
 
 
 export const FOUNDED_YEAR = 2013;
-
+export const GA_MEASUREMENT_ID = 'G-F88DWMWNQ5';
 export const SITE = {
   url: 'https://marsroboticsystems.com',
   legalName: 'MA.R.S. Robotic Systems S.L.',

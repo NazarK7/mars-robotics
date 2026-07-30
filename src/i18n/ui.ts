@@ -15,6 +15,19 @@ export const LOCALE_META: Record<Locale, {
 
 export const ui = {
   en: {
+    cookieBanner: {
+  title: 'We respect your privacy',
+  body: 'We use only the cookies required to run this site, plus optional, anonymous traffic statistics. No profiling, no third-party ad trackers.',
+  linkText: 'Read the full privacy policy',
+  necessaryLabel: 'Necessary',
+  necessaryDescription: 'Required for the site and the admin area to function. Always on.',
+  analyticsLabel: 'Statistics (Vercel Analytics)',
+  analyticsDescription: 'Anonymous, aggregated page-view counts. No cookies, no cross-site tracking, no personal data.',
+  acceptAll: 'Accept all',
+  rejectAll: 'Reject non-essential',
+  savePreferences: 'Save preferences',
+  managePreferences: 'Cookie preferences',
+},
     nav: {
       services: 'Services', applications: 'Applications', projects: 'Projects',
       about: 'Company', careers: 'Careers', contact: 'Contact',
@@ -141,6 +154,19 @@ export const ui = {
   },
 
   es: {
+    cookieBanner: {
+  title: 'Respetamos tu privacidad',
+  body: 'Usamos solo las cookies necesarias para el funcionamiento del sitio, más estadísticas de tráfico opcionales y anónimas. Sin perfilado, sin rastreadores publicitarios de terceros.',
+  linkText: 'Lee la política de privacidad completa',
+  necessaryLabel: 'Necesarias',
+  necessaryDescription: 'Imprescindibles para el sitio y el panel de administración. Siempre activas.',
+  analyticsLabel: 'Estadísticas (Vercel Analytics)',
+  analyticsDescription: 'Recuento de visitas anónimo y agregado. Sin cookies, sin rastreo entre sitios, sin datos personales.',
+  acceptAll: 'Aceptar todo',
+  rejectAll: 'Rechazar no necesarias',
+  savePreferences: 'Guardar preferencias',
+  managePreferences: 'Preferencias de cookies',
+},
     nav: {
       services: 'Servicios', applications: 'Aplicaciones', projects: 'Proyectos',
       about: 'Empresa', careers: 'Empleo', contact: 'Contacto',
@@ -267,6 +293,19 @@ export const ui = {
   },
 
   it: {
+    cookieBanner: {
+  title: 'Rispettiamo la tua privacy',
+  body: 'Usiamo solo i cookie necessari al funzionamento del sito, più statistiche di traffico anonime e facoltative. Nessuna profilazione, nessun tracciamento pubblicitario di terze parti.',
+  linkText: "Leggi l'informativa privacy completa",
+  necessaryLabel: 'Necessari',
+  necessaryDescription: 'Indispensabili per il sito e per il pannello admin. Sempre attivi.',
+  analyticsLabel: 'Statistiche (Vercel Analytics)',
+  analyticsDescription: 'Conteggio visite anonimo e aggregato. Nessun cookie, nessun tracciamento cross-site, nessun dato personale.',
+  acceptAll: 'Accetta tutto',
+  rejectAll: 'Rifiuta non necessari',
+  savePreferences: 'Salva preferenze',
+  managePreferences: 'Preferenze cookie',
+},
     nav: {
       services: 'Servizi', applications: 'Applicazioni', projects: 'Progetti',
       about: 'Azienda', careers: 'Lavora con noi', contact: 'Contatti',
@@ -394,6 +433,19 @@ export const ui = {
   },
 
   de: {
+    cookieBanner: {
+  title: 'Wir respektieren Ihre Privatsphäre',
+  body: 'Wir verwenden nur die für den Betrieb der Website notwendigen Cookies sowie optionale, anonyme Besucherstatistiken. Kein Profiling, kein Werbe-Tracking durch Dritte.',
+  linkText: 'Vollständige Datenschutzerklärung lesen',
+  necessaryLabel: 'Notwendig',
+  necessaryDescription: 'Erforderlich für die Website und den Admin-Bereich. Immer aktiv.',
+  analyticsLabel: 'Statistiken (Vercel Analytics)',
+  analyticsDescription: 'Anonyme, aggregierte Seitenaufrufe. Keine Cookies, kein Cross-Site-Tracking, keine personenbezogenen Daten.',
+  acceptAll: 'Alle akzeptieren',
+  rejectAll: 'Nicht notwendige ablehnen',
+  savePreferences: 'Einstellungen speichern',
+  managePreferences: 'Cookie-Einstellungen',
+},
     nav: {
       services: 'Leistungen', applications: 'Anwendungen', projects: 'Projekte',
       about: 'Unternehmen', careers: 'Karriere', contact: 'Kontakt',

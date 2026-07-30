@@ -5,13 +5,14 @@ import { SITE } from '../config/site';
 const fallback = `/${DEFAULT_LOCALE}/`;
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" class="bg-steel-950">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, follow" />
     <meta http-equiv="refresh" content={`0; url=${fallback}`} />
     <title>{SITE.shortName}</title>
+    <link rel="stylesheet" href="/styles/global.css" />
     {LOCALES.map((l) => (
       <link rel="alternate" hreflang={LOCALE_META[l].htmlLang} href={`${SITE.url}/${l}/`} />
     ))}
@@ -23,7 +24,7 @@ const fallback = `/${DEFAULT_LOCALE}/`;
       location.replace(preferred ? `/${preferred}/` : fallback);
     </script>
   </head>
-  <body>
+  <body class="bg-steel-950 text-steel-50">
     <p><a href={fallback}>{SITE.shortName}</a></p>
   </body>
 </html>
