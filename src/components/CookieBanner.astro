@@ -82,14 +82,23 @@ import { GA_MEASUREMENT_ID } from "../config/site";
                 </div>
             </div>
 
-            <div class="flex shrink-0 flex-col gap-2.5 sm:flex-row lg:flex-col">
-                <button
-                    type="button"
-                    id="cookie-accept-all"
-                    class="whitespace-nowrap bg-brand px-6 py-3 font-display text-sm font-bold uppercase tracking-wider text-brand-ink transition-colors hover:bg-brand-hover"
-                >
-                    {c.acceptAll}
-                </button>
+            <div class="flex shrink-0 flex-col gap-2.5 lg:w-64">
+                <div class="flex gap-2.5">
+                    <button
+                        type="button"
+                        id="cookie-accept-all"
+                        class="flex-1 whitespace-nowrap bg-brand px-4 py-3 font-display text-sm font-bold uppercase tracking-wider text-brand-ink transition-colors hover:bg-brand-hover"
+                    >
+                        {c.acceptAll}
+                    </button>
+                    <button
+                        type="button"
+                        id="cookie-reject-all"
+                        class="flex-1 whitespace-nowrap border border-steel-600 bg-steel-800 px-4 py-3 font-display text-sm font-bold uppercase tracking-wider text-steel-50 transition-colors hover:border-steel-400"
+                    >
+                        {c.rejectAll}
+                    </button>
+                </div>
                 <button
                     type="button"
                     id="cookie-save"
@@ -97,20 +106,13 @@ import { GA_MEASUREMENT_ID } from "../config/site";
                 >
                     {c.savePreferences}
                 </button>
-                <button
-                    type="button"
-                    id="cookie-reject-all"
-                    class="whitespace-nowrap px-6 py-3 font-mono text-xs uppercase tracking-widest text-steel-400 transition-colors hover:text-steel-50"
-                >
-                    {c.rejectAll}
-                </button>
             </div>
         </div>
     </div>
 </div>
 
 <script>
-import { GA_MEASUREMENT_ID } from "../config/site";
+    import { GA_MEASUREMENT_ID } from "../config/site";
 
     const STORAGE_KEY = "mars_cookie_consent";
     const CONSENT_VERSION = 1;
