@@ -87,14 +87,14 @@ import { GA_MEASUREMENT_ID } from "../config/site";
                     <button
                         type="button"
                         id="cookie-accept-all"
-                        class="flex-1 whitespace-nowrap bg-brand px-4 py-3 font-display text-sm font-bold uppercase tracking-wider text-brand-ink transition-colors hover:bg-brand-hover"
+                        class="flex-1 whitespace-nowrap border border-steel-600 bg-steel-800 px-4 py-3 font-display text-sm font-bold uppercase tracking-wider text-steel-50 transition-colors hover:border-brand hover:text-brand"
                     >
                         {c.acceptAll}
                     </button>
                     <button
                         type="button"
                         id="cookie-reject-all"
-                        class="flex-1 whitespace-nowrap border border-steel-600 bg-steel-800 px-4 py-3 font-display text-sm font-bold uppercase tracking-wider text-steel-50 transition-colors hover:border-steel-400"
+                        class="flex-1 whitespace-nowrap border border-steel-600 bg-steel-800 px-4 py-3 font-display text-sm font-bold uppercase tracking-wider text-steel-50 transition-colors hover:border-brand hover:text-brand"
                     >
                         {c.rejectAll}
                     </button>
@@ -124,12 +124,15 @@ import { GA_MEASUREMENT_ID } from "../config/site";
         ts: number;
     }
 
+    const CONSENT_TTL_MS = 365 * 24 * 60 * 60 * 1000; // 12 mesi, coerente con la retention dati già dichiarata nel progetto
+
     function readConsent(): Consent | null {
         try {
             const raw = localStorage.getItem(STORAGE_KEY);
             if (!raw) return null;
             const parsed = JSON.parse(raw) as Consent;
             if (parsed.version !== CONSENT_VERSION) return null;
+            if (Date.now() - parsed.ts > CONSENT_TTL_MS) return null;
             return parsed;
         } catch {
             return null;

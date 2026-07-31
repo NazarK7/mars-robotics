@@ -1,76 +1,127 @@
 ---
 // src/pages/[lang]/[slug].astro
 //
-// Shell di routing condiviso per tutte le pagine di contenuto non-home (contact,
-// services, ...). Necessario perché ogni ROUTES ha uno slug diverso per lingua
-// ('servizi' / 'services' / 'kontakt'...): Astro non permette più file dinamici
+// Shell di routing condiviso per le pagine di contenuto non-home con slug
+// diverso per lingua (contact, careers, ...). Necessario perché ogni ROUTES
+// ha uno slug diverso per lingua ('contacto'/'contatti'/'kontakt',
+// 'empleo'/'lavora-con-noi'/'karriere'...): Astro non permette file dinamici
 // con lo stesso pattern nella stessa cartella, quindi un solo file risolve
 // slug -> routeKey e monta la sezione giusta. getStaticPaths passa già il
 // routeKey risolto come prop: zero lookup a runtime.
 //
-// Per ora implementa solo 'contact'. Aggiungendo una seconda pagina (es. services),
-// generalizzare getStaticPaths con un flatMap su più routeKey e sostituire il
-// riferimento diretto a `t.meta.contactTitle` con un lookup tipo
-// `t.meta[`${routeKey}Title`]`.
-import { LOCALES, type Locale } from '../../i18n/ui';
-import { ROUTES } from '../../i18n/routes';
-import { useTranslations, absoluteUrl, pathFor } from '../../i18n/utils';
-import { SITE } from '../../config/site';
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import Header from '../../components/layout/Header.astro';
-import Footer from '../../components/layout/Footer.astro';
-import ContactPage from '../../components/sections/contact/ContactPage.astro';
+// Per aggiungere una pagina a questo shell: routeKey in SLUG_ROUTE_KEYS,
+// entry in ROUTES (routes.ts), meta.<key>Title/Description in ui.ts per le
+// 4 lingue, poi un branch nel <main> qui sotto.
+import { LOCALES, type Locale } from "../../i18n/ui";
+import { ROUTES, type RouteKey } from "../../i18n/routes";
+import { useTranslations, absoluteUrl, pathFor } from "../../i18n/utils";
+import { SITE } from "../../config/site";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Header from "../../components/layout/Header.astro";
+import Footer from "../../components/layout/Footer.astro";
+import ContactPage from "../../components/sections/contact/ContactPage.astro";
+import ApplicationForm from "../../components/sections/careers/ApplicationForm.astro";
 
+import { SLUG_ROUTE_KEYS } from "../../i18n/routes";
+type SlugRouteKey = (typeof SLUG_ROUTE_KEYS)[number];
 export function getStaticPaths() {
-  return LOCALES.map((lang) => ({
-    params: { lang, slug: ROUTES.contact[lang] },
-    props: { routeKey: 'contact' as const },
-  }));
+  return SLUG_ROUTE_KEYS.flatMap((routeKey) =>
+    LOCALES.map((lang) => ({
+      params: { lang, slug: ROUTES[routeKey][lang] },
+      props: { routeKey },
+    })),
+  );
 }
 
-const { routeKey } = Astro.props as { routeKey: 'contact' };
+const { routeKey } = Astro.props as { routeKey: SlugRouteKey };
 const locale = Astro.params.lang as Locale;
 const t = useTranslations(locale);
 
+const routeMeta: Record<SlugRouteKey, { title: string; description: string }> =
+  {
+    contact: {
+      title: t.meta.contactTitle,
+      description: t.meta.contactDescription,
+    },
+    careers: {
+      title: t.meta.careersTitle,
+      description: t.meta.careersDescription,
+    },
+  };
+const { title: pageTitle, description: pageDescription } = routeMeta[routeKey];
+
 const canonical = absoluteUrl(SITE.url, pathFor(locale, routeKey));
 
-// Nodi JSON-LD specifici di questa pagina, iniettati in aggiunta a
-// Organization/WebSite/WebPage già generati da BaseLayout -> JsonLd.
 const breadcrumb = {
-  '@type': 'BreadcrumbList',
-  '@id': `${canonical}#breadcrumb`,
+  "@type": "BreadcrumbList",
+  "@id": `${canonical}#breadcrumb`,
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: SITE.shortName, item: SITE.url },
-    { '@type': 'ListItem', position: 2, name: t.meta.contactTitle, item: canonical },
+    { "@type": "ListItem", position: 1, name: SITE.shortName, item: SITE.url },
+    { "@type": "ListItem", position: 2, name: pageTitle, item: canonical },
   ],
 };
-const contactPageNode = {
-  '@type': 'ContactPage',
-  '@id': `${canonical}#contactpage`,
-  url: canonical,
-  name: t.meta.contactTitle,
-  description: t.meta.contactDescription,
-  isPartOf: { '@id': `${SITE.url}/#website` },
-  about: { '@id': `${SITE.url}/#organization` },
-  inLanguage: locale,
-};
+
+// ContactPage è specifico di 'contact'. Per 'careers' niente schema aggiuntivo:
+// il WebPage generico emesso da BaseLayout->JsonLd basta, e resta la scelta
+// esplicita del progetto di non usare JobPosting su una pagina "mandaci il CV".
+const extraGraph =
+  routeKey === "contact"
+    ? [
+        breadcrumb,
+        {
+          "@type": "ContactPage",
+          "@id": `${canonical}#contactpage`,
+          url: canonical,
+          name: pageTitle,
+          description: pageDescription,
+          isPartOf: { "@id": `${SITE.url}/#website` },
+          about: { "@id": `${SITE.url}/#organization` },
+          inLanguage: locale,
+        },
+      ]
+    : [breadcrumb];
 ---
+
 <BaseLayout
   locale={locale}
   routeKey={routeKey}
-  title={t.meta.contactTitle}
-  description={t.meta.contactDescription}
-  extraGraph={[breadcrumb, contactPageNode]}
+  title={pageTitle}
+  description={pageDescription}
+  extraGraph={extraGraph}
 >
   <a
     href="#main"
-    class="sr-only focus:not-sr-only focus:fixed focus:z-[100] focus:m-3 focus:bg-brand focus:px-4 focus:py-2 focus:font-display focus:text-sm focus:font-bold focus:uppercase focus:tracking-wider focus:text-brand-ink"
+    class="sr-only focus:not-sr-only focus:fixed focus:z-[100]
+  focus:m-3 focus:bg-brand focus:px-4 focus:py-2 focus:font-display
+  focus:text-sm focus:font-bold focus:uppercase focus:tracking-wider
+  focus:text-brand-ink"
   >
     {t.nav.skipToContent}
   </a>
   <Header locale={locale} routeKey={routeKey} />
   <main id="main">
-    <ContactPage locale={locale} />
+    {routeKey === "contact" && <ContactPage locale={locale} />}
+
+    {
+      routeKey === "careers" && (
+        <section class="border-b border-steel-800 py-20 lg:py-28">
+          <div class="mx-auto max-w-[1400px] px-5 lg:px-10">
+            <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-brand">
+              {t.careers.eyebrow}
+            </p>
+            <h1 class="mt-3 max-w-[16ch] text-4xl font-extrabold leading-[1.05] sm:text-5xl lg:text-[3.75rem]">
+              {t.careers.title}
+            </h1>
+            <p class="mt-6 max-w-[58ch] text-base leading-relaxed text-steel-400">
+              {t.careers.body}
+            </p>
+            <div class="mt-12 max-w-2xl lg:mt-16">
+              <ApplicationForm locale={locale} />
+            </div>
+          </div>
+        </section>
+      )
+    }
   </main>
   <Footer locale={locale} />
 </BaseLayout>

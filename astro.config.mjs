@@ -7,6 +7,7 @@ import vercel from '@astrojs/vercel';
 export default defineConfig({
   site: 'https://marsroboticsystems.com',
   trailingSlash: 'always',
+  redirects: { '/': '/en/' },
   // 'static' + adapter = tutto prerenderizzato tranne le route
   // marcate con `export const prerender = false` (upload CV, admin, API).
   // Il sito vetrina resta HTML statico servito da CDN: TTFB minimo, costo Vercel minimo.
@@ -16,6 +17,7 @@ export default defineConfig({
     // webAnalytics rimosso: Vercel Analytics e Google Analytics ora si
     // caricano entrambi manualmente da CookieBanner.astro, solo dopo
     // consenso esplicito alla categoria "Statistiche".
+
   }),
   i18n: {
     defaultLocale: 'en',
