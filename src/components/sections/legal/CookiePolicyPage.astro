@@ -1,0 +1,92 @@
+---
+// src/components/sections/legal/CookiePolicyPage.astro
+import { type Locale } from '../../../i18n/ui';
+import { useTranslations, pathFor } from '../../../i18n/utils';
+import { POLICY_EFFECTIVE_DATE } from '../../../config/site';
+
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const c = t.cookiePolicy;
+const privacyHref = pathFor(locale, 'privacy');
+---
+<section class="border-b border-steel-800 py-20 lg:py-28">
+  <div class="mx-auto max-w-[1400px] px-5 lg:px-10">
+    <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-brand">{c.eyebrow}</p>
+    <h1 class="mt-3 max-w-[20ch] text-4xl font-extrabold leading-[1.05] sm:text-5xl lg:text-[3.75rem]">
+      {c.title}
+    </h1>
+    <p class="mt-6 max-w-[70ch] text-base leading-relaxed text-steel-400">{c.intro}</p>
+    <p class="mt-4 font-mono text-[11px] text-steel-700">{c.updatedLabel}: {POLICY_EFFECTIVE_DATE}</p>
+
+    <div class="mt-14 max-w-[75ch] space-y-14">
+
+      <div>
+        <h2 class="text-xl font-bold text-steel-50">{c.whatAreCookies.heading}</h2>
+        <div class="mt-3 space-y-3 text-sm leading-relaxed text-steel-400">
+          {c.whatAreCookies.body.map((para) => <p>{para}</p>)}
+        </div>
+      </div>
+
+      <div>
+        <h2 class="text-xl font-bold text-steel-50">{c.legalBasis.heading}</h2>
+        <div class="mt-3 space-y-3 text-sm leading-relaxed text-steel-400">
+          {c.legalBasis.body.map((para) => <p>{para}</p>)}
+        </div>
+      </div>
+
+      <div>
+        <h2 class="text-xl font-bold text-steel-50">{c.table.heading}</h2>
+        <div class="mt-5 overflow-x-auto border border-steel-800">
+          <table class="w-full min-w-[640px] border-collapse text-left text-sm">
+            <thead>
+              <tr class="border-b border-steel-800 bg-steel-900/40">
+                <th scope="col" class="px-4 py-3 font-mono text-[10px] font-normal uppercase tracking-widest text-steel-700">{c.table.colName}</th>
+                <th scope="col" class="px-4 py-3 font-mono text-[10px] font-normal uppercase tracking-widest text-steel-700">{c.table.colType}</th>
+                <th scope="col" class="px-4 py-3 font-mono text-[10px] font-normal uppercase tracking-widest text-steel-700">{c.table.colPurpose}</th>
+                <th scope="col" class="px-4 py-3 font-mono text-[10px] font-normal uppercase tracking-widest text-steel-700">{c.table.colDuration}</th>
+                <th scope="col" class="px-4 py-3 font-mono text-[10px] font-normal uppercase tracking-widest text-steel-700">{c.table.colConsent}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {c.table.rows.map((row) => (
+                <tr class="border-b border-steel-900 last:border-0">
+                  <td class="px-4 py-3 align-top font-mono text-xs text-steel-50">{row.name}</td>
+                  <td class="px-4 py-3 align-top text-xs text-steel-400">{row.type}</td>
+                  <td class="px-4 py-3 align-top text-xs text-steel-400">{row.purpose}</td>
+                  <td class="px-4 py-3 align-top text-xs text-steel-400">{row.duration}</td>
+                  <td class="px-4 py-3 align-top text-xs text-steel-400">{row.consent}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="text-xl font-bold text-steel-50">{c.manage.heading}</h2>
+        <div class="mt-3 space-y-3 text-sm leading-relaxed text-steel-400">
+          {c.manage.body.map((para) => <p>{para}</p>)}
+        </div>
+        <button
+          type="button"
+          id="cookie-policy-reopen"
+          class="mt-5 border border-steel-700 px-6 py-3 font-display text-sm font-bold uppercase tracking-wider text-steel-200 transition-colors hover:border-brand hover:text-brand"
+        >
+          {c.manage.reopenCta}
+        </button>
+      </div>
+
+      <p class="border-t border-steel-800 pt-6 text-sm text-steel-400">
+        <a href={privacyHref} class="text-steel-200 underline hover:text-brand">{c.privacyLinkText}</a>
+      </p>
+
+    </div>
+  </div>
+</section>
+
+<script>
+  document.getElementById('cookie-policy-reopen')?.addEventListener('click', () => {
+    (window as any).marsReopenCookiePreferences?.();
+  });
+</script>

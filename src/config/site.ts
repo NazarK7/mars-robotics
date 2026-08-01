@@ -2,7 +2,8 @@
 
 
 export const FOUNDED_YEAR = 2013;
-export const GA_MEASUREMENT_ID = 'G-F88DWMWNQ5';
+export const GA_MEASUREMENT_ID = 'G-2290JT9ZR2';
+export const POLICY_EFFECTIVE_DATE = '2026-08-01';
 export const SITE = {
   url: 'https://marsroboticsystems.com',
   legalName: 'MA.R.S. Robotic Systems S.L.',
@@ -21,8 +22,10 @@ export const SITE = {
   region: 'Valencia',
   country: 'ES',
   linkedin: 'https://www.linkedin.com/in/ciro-capelletta/',
-  /** TODO: CIF della S.L. — obbligatorio nel footer per una società spagnola */
-  vatId: '',
+  /** CIF nazionale spagnolo. */
+  vatId: 'B93254803',
+  /** NIF-IVA intracomunitario (per fatturazione UE / operazioni transfrontaliere). */
+  vatIdEU: 'ESB93254803',
 } as const;
 
 /** Piattaforme robot su cui MA.R.S. programma. Testo, non loghi: evita il nodo licenze marchi. */

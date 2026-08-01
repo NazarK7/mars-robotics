@@ -11,15 +11,10 @@ export const ROUTES = {
   contact: { en: 'contact', es: 'contacto', it: 'contatti', de: 'kontakt' },
   privacy: { en: 'privacy', es: 'privacidad', it: 'privacy', de: 'datenschutz' },
   legal: { en: 'legal-notice', es: 'aviso-legal', it: 'note-legali', de: 'impressum' },
+   cookies:      { en: 'cookie-policy',es: 'politica-de-cookies', it: 'cookie-policy', de: 'cookie-richtlinie' },
 } as const satisfies Record<string, Record<Locale, string>>;
 
 export type RouteKey = keyof typeof ROUTES;
-
-
-
-export const NAV_KEYS = [
-  'careers', 'contact',
-] as const satisfies readonly RouteKey[];
 
 export const SLUG_ROUTE_KEYS = [
   'contact', 'careers',

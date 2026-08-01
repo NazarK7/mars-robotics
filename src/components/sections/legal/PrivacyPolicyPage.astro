@@ -1,0 +1,249 @@
+---
+// src/components/sections/legal/PrivacyPolicyPage.astro
+import { type Locale } from "../../../i18n/ui";
+import { useTranslations, pathFor } from "../../../i18n/utils";
+import { SITE, POLICY_EFFECTIVE_DATE } from "../../../config/site";
+
+interface Props {
+    locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const p = t.privacyPage;
+const cookiesHref = pathFor(locale, "cookies");
+---
+
+<section class="border-b border-steel-800 py-20 lg:py-28">
+    <div class="mx-auto max-w-[1400px] px-5 lg:px-10">
+        <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-brand">
+            {p.eyebrow}
+        </p>
+        <h1
+            class="mt-3 max-w-[20ch] text-4xl font-extrabold leading-[1.05] sm:text-5xl lg:text-[3.75rem]"
+        >
+            {p.title}
+        </h1>
+        <p class="mt-6 max-w-[70ch] text-base leading-relaxed text-steel-400">
+            {p.intro}
+        </p>
+        <p class="mt-4 font-mono text-[11px] text-steel-700">
+            {p.updatedLabel}: {POLICY_EFFECTIVE_DATE}
+        </p>
+
+        <div class="mt-14 max-w-[75ch] space-y-14">
+            <div>
+                <h2 class="text-xl font-bold text-steel-50">
+                    {p.controller.heading}
+                </h2>
+                <div
+                    class="mt-3 space-y-3 text-sm leading-relaxed text-steel-400"
+                >
+                    {p.controller.body.map((para) => <p>{para}</p>)}
+                </div>
+                <address
+                    class="mt-4 space-y-1 border-l border-steel-800 pl-4 font-mono text-xs not-italic leading-relaxed text-steel-400"
+                >
+                    <div>{SITE.legalName}</div>
+                    <div>{SITE.street}</div>
+                    <div>
+                        {SITE.postalCode}
+                        {SITE.city} ({SITE.region}), {SITE.country}
+                    </div>
+                    <div>CIF {SITE.vatId}</div>
+                    <div>
+                        <a
+                            href={`mailto:${SITE.email}`}
+                            class="hover:text-brand">{SITE.email}</a>
+                    </div>
+                </address>
+            </div>
+
+            <div>
+                <h2 class="text-xl font-bold text-steel-50">
+                    {p.purposes.heading}
+                </h2>
+                <p class="mt-3 text-sm leading-relaxed text-steel-400">
+                    {p.purposes.intro}
+                </p>
+                <div class="mt-5 overflow-hidden border border-steel-800">
+                    <table class="w-full border-collapse text-left text-sm">
+                        <thead>
+                            <tr
+                                class="border-b border-steel-800 bg-steel-900/40"
+                            >
+                                <th
+                                    scope="col"
+                                    class="px-4 py-3 font-mono text-[10px] font-normal uppercase tracking-widest text-steel-700"
+                                    >{p.purposes.table.colPurpose}</th
+                                >
+                                <th
+                                    scope="col"
+                                    class="hidden px-4 py-3 font-mono text-[10px] font-normal uppercase tracking-widest text-steel-700 sm:table-cell"
+                                    >{p.purposes.table.colData}</th
+                                >
+                                <th
+                                    scope="col"
+                                    class="px-4 py-3 font-mono text-[10px] font-normal uppercase tracking-widest text-steel-700"
+                                    >{p.purposes.table.colBasis}</th
+                                >
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {
+                                p.purposes.rows.map((row) => (
+                                    <tr class="border-b border-steel-900 last:border-0">
+                                        <td class="px-4 py-3 align-top text-steel-50">
+                                            {row.purpose}
+                                            <span class="mt-1 block text-xs text-steel-400 sm:hidden">
+                                                {row.data}
+                                            </span>
+                                        </td>
+                                        <td class="hidden px-4 py-3 align-top text-steel-400 sm:table-cell">
+                                            {row.data}
+                                        </td>
+                                        <td class="px-4 py-3 align-top text-xs text-steel-400">
+                                            {row.basis}
+                                        </td>
+                                    </tr>
+                                ))
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div>
+                <h2 class="text-xl font-bold text-steel-50">
+                    {p.sensitiveData.heading}
+                </h2>
+                <div
+                    class="mt-3 space-y-3 text-sm leading-relaxed text-steel-400"
+                >
+                    {p.sensitiveData.body.map((para) => <p>{para}</p>)}
+                </div>
+            </div>
+
+            <div>
+                <h2 class="text-xl font-bold text-steel-50">
+                    {p.recipients.heading}
+                </h2>
+                <p class="mt-3 text-sm leading-relaxed text-steel-400">
+                    {p.recipients.intro}
+                </p>
+                <ul
+                    class="mt-5 divide-y divide-steel-900 border-t border-steel-800"
+                >
+                    {
+                        p.recipients.items.map((item) => (
+                            <li class="py-4">
+                                <span class="font-display text-sm font-bold text-steel-50">
+                                    {item.name}
+                                </span>
+                                <span class="mt-0.5 block font-mono text-[11px] uppercase tracking-wide text-azure">
+                                    {item.role}
+                                </span>
+                                <span class="mt-1.5 block text-sm leading-relaxed text-steel-400">
+                                    {item.body}
+                                </span>
+                            </li>
+                        ))
+                    }
+                </ul>
+            </div>
+
+            <div>
+                <h2 class="text-xl font-bold text-steel-50">
+                    {p.transfers.heading}
+                </h2>
+                <div
+                    class="mt-3 space-y-3 text-sm leading-relaxed text-steel-400"
+                >
+                    {p.transfers.body.map((para) => <p>{para}</p>)}
+                </div>
+            </div>
+
+            <div>
+                <h2 class="text-xl font-bold text-steel-50">
+                    {p.retention.heading}
+                </h2>
+                <div
+                    class="mt-3 space-y-3 text-sm leading-relaxed text-steel-400"
+                >
+                    {p.retention.body.map((para) => <p>{para}</p>)}
+                </div>
+            </div>
+
+            <div>
+                <h2 class="text-xl font-bold text-steel-50">
+                    {p.rights.heading}
+                </h2>
+                <p class="mt-3 text-sm leading-relaxed text-steel-400">
+                    {p.rights.intro}
+                </p>
+                <ul
+                    class="mt-4 space-y-2 border-l border-steel-800 pl-4 text-sm leading-relaxed text-steel-400"
+                >
+                    {p.rights.list.map((item) => <li>{item}</li>)}
+                </ul>
+                <p class="mt-4 text-sm leading-relaxed text-steel-400">
+                    {p.rights.contact}
+                </p>
+            </div>
+
+            <div>
+                <h2 class="text-xl font-bold text-steel-50">
+                    {p.security.heading}
+                </h2>
+                <p class="mt-3 text-sm leading-relaxed text-steel-400">
+                    {p.security.intro}
+                </p>
+                <ul
+                    class="mt-4 space-y-2 border-l border-steel-800 pl-4 text-sm leading-relaxed text-steel-400"
+                >
+                    {p.security.list.map((item) => <li>{item}</li>)}
+                </ul>
+            </div>
+
+            <div>
+                <h2 class="text-xl font-bold text-steel-50">
+                    {p.minors.heading}
+                </h2>
+                <div
+                    class="mt-3 space-y-3 text-sm leading-relaxed text-steel-400"
+                >
+                    {p.minors.body.map((para) => <p>{para}</p>)}
+                </div>
+            </div>
+
+            <div>
+                <h2 class="text-xl font-bold text-steel-50">
+                    {p.automatedDecisions.heading}
+                </h2>
+                <div
+                    class="mt-3 space-y-3 text-sm leading-relaxed text-steel-400"
+                >
+                    {p.automatedDecisions.body.map((para) => <p>{para}</p>)}
+                </div>
+            </div>
+
+            <div>
+                <h2 class="text-xl font-bold text-steel-50">
+                    {p.changes.heading}
+                </h2>
+                <div
+                    class="mt-3 space-y-3 text-sm leading-relaxed text-steel-400"
+                >
+                    {p.changes.body.map((para) => <p>{para}</p>)}
+                </div>
+            </div>
+
+            <p class="border-t border-steel-800 pt-6 text-sm text-steel-400">
+                <a
+                    href={cookiesHref}
+                    class="text-steel-200 underline hover:text-brand"
+                    >{p.cookieLinkText}</a
+                >
+            </p>
+        </div>
+    </div>
+</section>

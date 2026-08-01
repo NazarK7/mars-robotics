@@ -42,6 +42,11 @@ export const ui = {
       notFoundTitle: 'Page Not Found',
       careersTitle: 'Careers — Robot Programmers Wanted',
       careersDescription: 'MA.R.S. Robotic Systems is hiring on-site robot programming and commissioning engineers across Europe. Send your CV — ABB, KUKA, FANUC, COMAU, Yaskawa experience welcome.',
+
+      privacyTitle: 'Privacy Policy — How We Handle Your Data',
+      privacyDescription: 'How MA.R.S. Robotic Systems S.L. collects, uses and protects personal data submitted through this website, under the GDPR.',
+      cookiesTitle: 'Cookie Policy',
+      cookiesDescription: 'Which cookies and similar technologies this site uses, why, and how to manage your consent.',
     },
     hero: {
       eyebrow: `On site since ${'\u200B'}`,
@@ -149,8 +154,150 @@ export const ui = {
       rights: 'All rights reserved.',
       privacy: 'Privacy', legal: 'Legal notice',
       sections: 'Sections', company: 'Company',
+      cookies: 'Cookies', cookiePreferences: 'Cookie preferences',
     },
-    notFound: { heading: 'Page not found', body: 'The page you\u2019re looking for doesn\u2019t exist or has moved.', cta: 'Back to homepage' }
+    notFound: { heading: 'Page not found', body: 'The page you\u2019re looking for doesn\u2019t exist or has moved.', cta: 'Back to homepage' },
+    cookiePolicy: {
+      eyebrow: 'Cookies',
+      title: 'Cookie Policy',
+      intro: 'This page lists every cookie and similar technology (such as local storage) used on marsroboticsystems.com, why we use it, how long it lasts, and whether it requires your consent.',
+      updatedLabel: 'Last updated',
+      privacyLinkText: 'our Privacy Policy',
+      whatAreCookies: {
+        heading: 'What cookies (and similar technologies) are',
+        body: [
+          'Cookies are small text files a website stores on your device. We also use browser local storage for the same purpose \u2014 to remember your cookie preference. Both are treated the same way under this policy and under the ePrivacy rules that apply to them.',
+        ],
+      },
+      legalBasis: {
+        heading: 'Legal basis and categories',
+        body: [
+          'Strictly necessary technologies do not require consent, as they are essential to provide a service you explicitly requested. Everything else \u2014 in our case, analytics \u2014 is only activated after you actively accept it in the cookie banner. You can accept or reject each category with equal ease; nothing is pre-checked in your favour.',
+        ],
+      },
+      table: {
+        heading: 'Cookies and technologies used on this site',
+        colName: 'Name', colType: 'Type', colPurpose: 'Purpose', colDuration: 'Duration', colConsent: 'Consent',
+        rows: [
+          { name: 'mars_cookie_consent', type: 'Local storage, first-party', purpose: 'Remembers your cookie choice', duration: '\u2248 24 months, then asked again', consent: 'Not required' },
+          { name: 'mars_admin_session', type: 'Cookie, first-party, HttpOnly', purpose: 'Authenticates the staff-only admin area', duration: '8 hours', consent: 'Not required' },
+          { name: 'Vercel Web Analytics', type: 'No cookie set', purpose: 'Aggregated, anonymous traffic statistics', duration: 'Not applicable', consent: 'Grouped under \u201cStatistics\u201d as a precaution, though no personal data or cookie is involved' },
+          { name: '_ga', type: 'Cookie, third-party (Google)', purpose: 'Distinguishes visitors for analytics', duration: '\u2248 2 years', consent: 'Required \u2014 Statistics' },
+          { name: '_ga_<container-id>', type: 'Cookie, third-party (Google)', purpose: 'Persists analytics session state', duration: '\u2248 2 years', consent: 'Required \u2014 Statistics' },
+        ],
+      },
+      manage: {
+        heading: 'Managing your choice',
+        body: [
+          'You can change or withdraw your consent at any time using the button below, or through your browser settings, which let you delete existing cookies and block new ones. Blocking strictly necessary cookies may prevent parts of the site \u2014 such as the admin area \u2014 from working.',
+        ],
+        reopenCta: 'Manage cookie preferences',
+      },
+    },
+    privacyPage: {
+      eyebrow: 'Privacy',
+      title: 'Privacy Policy',
+      intro: 'This page explains what personal data MA.R.S. Robotic Systems S.L. collects through marsroboticsystems.com, why, for how long, and who it is shared with. It applies to the contact form, the job application form, and the site\u2019s technical logs.',
+      updatedLabel: 'Last updated',
+      cookieLinkText: 'our Cookie Policy',
+      controller: {
+        heading: 'Data controller',
+        body: [
+          'The data controller is MA.R.S. Robotic Systems S.L., with registered office at Calle Jos\u00e9 Burguera 37, 46400 Cullera (Valencia), Spain, CIF B93254803.',
+          'No Data Protection Officer has been appointed: under Article 37 GDPR and Article 34 of Spanish Organic Law 3/2018 (LOPDGDD), our activity does not fall within the categories for which a DPO is mandatory.',
+        ],
+      },
+      purposes: {
+        heading: 'Purposes and legal basis',
+        intro: 'We only process the data strictly needed to answer your request. No data is used for advertising or sold to third parties.',
+        table: {
+          colPurpose: 'Purpose', colData: 'Data', colBasis: 'Legal basis',
+        },
+        rows: [
+          { purpose: 'Answering a quote or contact request', data: 'Name, email and/or phone, company, message', basis: 'Art. 6(1)(b) GDPR \u2014 steps taken at your request prior to a possible contract' },
+          { purpose: 'Handling a job application', data: 'Name, contact details, message, CV file', basis: 'Art. 6(1)(b) GDPR for a specific vacancy; Art. 6(1)(f) legitimate interest for unsolicited applications' },
+          { purpose: 'Preventing abuse of the forms (rate limiting)', data: 'Hashed IP address', basis: 'Art. 6(1)(f) GDPR \u2014 legitimate interest in service security' },
+          { purpose: 'Administering the site (staff-only area)', data: 'Signed session cookie', basis: 'Art. 6(1)(f) GDPR \u2014 necessary to provide the service you requested (login)' },
+          { purpose: 'Website analytics', data: 'Client identifier, browsing behaviour', basis: 'Art. 6(1)(a) GDPR \u2014 consent, given through the cookie banner' },
+        ],
+      },
+      sensitiveData: {
+        heading: 'Special category data in your CV',
+        body: [
+          'Please avoid including in your CV or message any information revealing racial or ethnic origin, health, religious beliefs, trade union membership or sexual orientation, unless directly relevant to the role. If you choose to include such information, we will treat it as data you have voluntarily and explicitly provided for the sole purpose of evaluating your application, and for no other purpose.',
+        ],
+      },
+      recipients: {
+        heading: 'Who processes your data',
+        intro: 'We use a small number of service providers strictly to run the site. None of them may use your data for their own purposes.',
+        items: [
+          { name: 'Vercel, Inc.', role: 'Hosting, serverless functions, file storage (Vercel Blob)', body: 'Runs the site and stores CV files. A Data Processing Addendum with Standard Contractual Clauses is in place for any transfer outside the EEA.' },
+          { name: 'Neon, Inc.', role: 'Database (contact and application records)', body: 'Stores the structured data submitted through the forms. Neon relies on the EU-U.S. Data Privacy Framework and Standard Contractual Clauses as transfer safeguards.' },
+          { name: 'Sendinblue SAS (Brevo)', role: 'Transactional email notifications', body: 'A French company that processes and stores this data within the EU; no transfer outside the EEA takes place for this purpose.' },
+          { name: 'Google Workspace', role: 'Business mailbox (info@ and ciro@marsroboticsystems.com)', body: 'The content of form notifications is also accessible in our own mailbox, hosted on Google Workspace.' },
+          { name: 'Google Analytics (Google LLC)', role: 'Website analytics, only if you consent', body: 'Google LLC is certified under the EU-U.S. Data Privacy Framework (Commission Implementing Decision (EU) 2023/1795).' },
+        ],
+      },
+      transfers: {
+        heading: 'International transfers',
+        body: [
+          'Some of the providers above are US-based companies (Vercel, Neon, Google), even where the underlying infrastructure runs on servers located in the EU. Where a transfer of personal data outside the European Economic Area occurs, we rely on the safeguards listed above \u2014 Standard Contractual Clauses and/or the EU-U.S. Data Privacy Framework \u2014 as recognised transfer mechanisms under Chapter V GDPR.',
+          'Sendinblue SAS (Brevo) processes data entirely within the EU for the purposes described here, with no international transfer involved.',
+        ],
+      },
+      retention: {
+        heading: 'Retention periods',
+        body: [
+          'Contact requests and job applications, including CV files, are kept for 12 months from submission and then automatically and permanently deleted by an automated process.',
+          'Rate-limiting logs (hashed IP addresses) are kept for 24 hours. Admin session cookies expire after 8 hours.',
+          'You may request earlier deletion at any time \u2014 see \u201cYour rights\u201d below.',
+        ],
+      },
+      rights: {
+        heading: 'Your rights',
+        intro: 'Under the GDPR, you may exercise the following rights regarding your personal data:',
+        list: [
+          'Access \u2014 obtain confirmation of whether we process your data, and a copy of it',
+          'Rectification \u2014 correct inaccurate or incomplete data',
+          'Erasure \u2014 request deletion where there is no legitimate reason for us to keep it',
+          'Restriction \u2014 limit how we use your data in specific circumstances',
+          'Portability \u2014 receive data you provided in a structured, commonly used format',
+          'Objection \u2014 object to processing based on our legitimate interest',
+          'Withdraw consent \u2014 for analytics, at any time, without affecting past processing',
+        ],
+        contact: 'To exercise any of these rights, write to info@marsroboticsystems.com, including proof of identity. You also have the right to lodge a complaint with the Spanish Data Protection Agency (aepd.es) or with the supervisory authority of your own country of residence.',
+      },
+      security: {
+        heading: 'Security measures',
+        intro: 'We apply the following technical measures to protect your data:',
+        list: [
+          'Encrypted transport (HTTPS/TLS) across the entire site',
+          'CV files stored privately, never publicly accessible',
+          'File content validated on upload; files carrying active or executable content are rejected',
+          'IP addresses used for anti-abuse checks are cryptographically hashed, never stored in plain text',
+          'Staff login sessions use signed, HttpOnly cookies with an 8-hour expiry',
+          'Automated, scheduled deletion of data past its retention period',
+        ],
+      },
+      minors: {
+        heading: 'Minors',
+        body: [
+          'This website is a B2B site addressed to industry professionals and is not directed at minors. We do not knowingly collect data from anyone under 18. If you believe a minor has submitted data to us, contact us and we will delete it promptly.',
+        ],
+      },
+      automatedDecisions: {
+        heading: 'Automated decision-making',
+        body: [
+          'We do not carry out automated decision-making or profiling that produces legal effects or similarly significantly affects you.',
+        ],
+      },
+      changes: {
+        heading: 'Changes to this policy',
+        body: [
+          'We may update this policy as the service evolves or the law changes. The date at the top of this page reflects the latest revision; we encourage you to check it periodically.',
+        ],
+      },
+    },
   },
 
   es: {
@@ -181,6 +328,10 @@ export const ui = {
       notFoundTitle: 'Página No Encontrada',
       careersTitle: 'Empleo — Buscamos programadores de robots',
       careersDescription: 'MA.R.S. Robotic Systems busca ingenieros de programación de robots y puesta en marcha en toda Europa. Envía tu CV — experiencia en ABB, KUKA, FANUC, COMAU, Yaskawa valorada.',
+      privacyTitle: 'Política de Privacidad — Cómo tratamos tus datos',
+      privacyDescription: 'Cómo MA.R.S. Robotic Systems S.L. recoge, utiliza y protege los datos personales enviados a través de este sitio, conforme al RGPD.',
+      cookiesTitle: 'Política de Cookies',
+      cookiesDescription: 'Qué cookies y tecnologías similares utiliza este sitio, para qué, y cómo gestionar tu consentimiento.',
     },
     hero: {
       eyebrow: 'En planta desde ',
@@ -288,8 +439,148 @@ export const ui = {
       rights: 'Todos los derechos reservados.',
       privacy: 'Privacidad', legal: 'Aviso legal',
       sections: 'Secciones', company: 'Empresa',
+      cookies: 'Cookies', cookiePreferences: 'Preferencias de cookies',
     },
-    notFound: { heading: 'Página no encontrada', body: 'La página que buscas no existe o se ha movido.', cta: 'Volver al inicio' }
+    notFound: { heading: 'Página no encontrada', body: 'La página que buscas no existe o se ha movido.', cta: 'Volver al inicio' },
+    cookiePolicy: {
+      eyebrow: 'Cookies',
+      title: 'Política de Cookies',
+      intro: 'Esta página enumera todas las cookies y tecnologías similares (como el almacenamiento local) utilizadas en marsroboticsystems.com, para qué las usamos, cuánto duran y si requieren tu consentimiento.',
+      updatedLabel: 'Última actualización',
+      privacyLinkText: 'nuestra Política de Privacidad',
+      whatAreCookies: {
+        heading: 'Qué son las cookies (y tecnologías similares)',
+        body: [
+          'Las cookies son pequeños archivos de texto que un sitio web almacena en tu dispositivo. También utilizamos el almacenamiento local del navegador con la misma finalidad: recordar tu preferencia de cookies. Ambas tecnologías reciben el mismo tratamiento en esta política y bajo la normativa de cookies que les resulta aplicable (art. 22.2 LSSI).',
+        ],
+      },
+      legalBasis: {
+        heading: 'Base jurídica y categorías',
+        body: [
+          'Las tecnologías estrictamente necesarias no requieren consentimiento, ya que son imprescindibles para prestar un servicio que has solicitado expresamente. El resto \u2014 en nuestro caso, la analítica \u2014 solo se activa cuando la aceptas de forma activa en el banner de cookies. Puedes aceptar o rechazar cada categoría con la misma facilidad; nada aparece premarcado a tu favor.',
+        ],
+      },
+      table: {
+        heading: 'Cookies y tecnologías utilizadas en este sitio',
+        colName: 'Nombre', colType: 'Tipo', colPurpose: 'Finalidad', colDuration: 'Duración', colConsent: 'Consentimiento',
+        rows: [
+          { name: 'mars_cookie_consent', type: 'Almacenamiento local, propia', purpose: 'Recuerda tu elección sobre cookies', duration: '\u2248 24 meses, después se solicita de nuevo', consent: 'No requerido' },
+          { name: 'mars_admin_session', type: 'Cookie, propia, HttpOnly', purpose: 'Autentica el área de administración (solo personal)', duration: '8 horas', consent: 'No requerido' },
+          { name: 'Vercel Web Analytics', type: 'No instala cookie', purpose: 'Estadísticas de tráfico agregadas y anónimas', duration: 'No aplica', consent: 'Agrupada en \u201cEstadísticas\u201d por precaución, aunque no implica datos personales ni cookies' },
+          { name: '_ga', type: 'Cookie, de terceros (Google)', purpose: 'Distingue a los visitantes con fines analíticos', duration: '\u2248 2 años', consent: 'Requerido \u2014 Estadísticas' },
+          { name: '_ga_<container-id>', type: 'Cookie, de terceros (Google)', purpose: 'Mantiene el estado de la sesión de analítica', duration: '\u2248 2 años', consent: 'Requerido \u2014 Estadísticas' },
+        ],
+      },
+      manage: {
+        heading: 'Gestionar tu elección',
+        body: [
+          'Puedes cambiar o retirar tu consentimiento en cualquier momento con el botón de abajo, o desde la configuración de tu navegador, que te permite eliminar las cookies existentes y bloquear las nuevas. Bloquear las cookies estrictamente necesarias puede impedir que funcionen partes del sitio, como el área de administración.',
+        ],
+        reopenCta: 'Gestionar preferencias de cookies',
+      },
+    },
+    privacyPage: {
+      eyebrow: 'Privacidad',
+      title: 'Política de Privacidad',
+      intro: 'Esta página explica qué datos personales recoge MA.R.S. Robotic Systems S.L. a través de marsroboticsystems.com, con qué finalidad, durante cuánto tiempo y con quién se comparten. Se aplica al formulario de contacto, al formulario de candidatura y a los registros técnicos del sitio.',
+      updatedLabel: 'Última actualización',
+      cookieLinkText: 'nuestra Política de Cookies',
+      controller: {
+        heading: 'Responsable del tratamiento',
+        body: [
+          'El responsable del tratamiento es MA.R.S. Robotic Systems S.L., con domicilio social en Calle José Burguera 37, 46400 Cullera (Valencia), CIF B93254803.',
+          'No se ha designado un Delegado de Protección de Datos (DPD): conforme al artículo 37 del RGPD y al artículo 34 de la LOPDGDD, nuestra actividad no se encuentra entre los supuestos de designación obligatoria.',
+        ],
+      },
+      purposes: {
+        heading: 'Finalidades y bases jurídicas',
+        intro: 'Solo tratamos los datos estrictamente necesarios para responder a tu solicitud. Ningún dato se utiliza con fines publicitarios ni se vende a terceros.',
+        table: { colPurpose: 'Finalidad', colData: 'Datos', colBasis: 'Base jurídica' },
+        rows: [
+          { purpose: 'Responder a una solicitud de presupuesto o contacto', data: 'Nombre, email y/o teléfono, empresa, mensaje', basis: 'Art. 6.1.b RGPD \u2014 medidas precontractuales a solicitud tuya' },
+          { purpose: 'Gestionar una candidatura', data: 'Nombre, contacto, mensaje, archivo del CV', basis: 'Art. 6.1.b RGPD si existe vacante concreta; interés legítimo (art. 6.1.f) para candidaturas espontáneas' },
+          { purpose: 'Prevenir abusos en los formularios (rate limiting)', data: 'Dirección IP cifrada (hash)', basis: 'Art. 6.1.f RGPD \u2014 interés legítimo en la seguridad del servicio' },
+          { purpose: 'Administrar el sitio (área reservada)', data: 'Cookie de sesión firmada', basis: 'Art. 6.1.f RGPD \u2014 necesario para prestar el servicio solicitado (acceso)' },
+          { purpose: 'Analítica del sitio web', data: 'Identificador de cliente, comportamiento de navegación', basis: 'Art. 6.1.a RGPD \u2014 consentimiento, otorgado mediante el banner de cookies' },
+        ],
+      },
+      sensitiveData: {
+        heading: 'Datos de categoría especial en tu CV',
+        body: [
+          'Te pedimos que evites incluir en tu CV o mensaje información que revele origen racial o étnico, salud, creencias religiosas, afiliación sindical u orientación sexual, salvo que sea directamente relevante para el puesto. Si decides incluir dicha información, la trataremos como datos aportados voluntaria y explícitamente por ti, únicamente para valorar tu candidatura y para ningún otro fin.',
+        ],
+      },
+      recipients: {
+        heading: 'Destinatarios de los datos',
+        intro: 'Utilizamos un número reducido de proveedores, estrictamente para el funcionamiento del sitio. Ninguno puede usar tus datos para fines propios.',
+        items: [
+          { name: 'Vercel, Inc.', role: 'Alojamiento, funciones serverless, almacenamiento de archivos (Vercel Blob)', body: 'Ejecuta el sitio y almacena los CV. Existe un Data Processing Addendum con Cláusulas Contractuales Tipo para cualquier transferencia fuera del EEE.' },
+          { name: 'Neon, Inc.', role: 'Base de datos (registros de contacto y candidaturas)', body: 'Almacena los datos estructurados enviados a través de los formularios. Neon se apoya en el Marco de Privacidad de Datos UE-EE.UU. y en Cláusulas Contractuales Tipo como garantías de transferencia.' },
+          { name: 'Sendinblue SAS (Brevo)', role: 'Notificaciones de correo transaccional', body: 'Empresa francesa que procesa y almacena estos datos dentro de la UE; para esta finalidad no existe transferencia fuera del EEE.' },
+          { name: 'Google Workspace', role: 'Buzón de correo corporativo (info@ y ciro@marsroboticsystems.com)', body: 'El contenido de las notificaciones de los formularios también es accesible en nuestro propio buzón, alojado en Google Workspace.' },
+          { name: 'Google Analytics (Google LLC)', role: 'Analítica del sitio, solo si das tu consentimiento', body: 'Google LLC está certificada bajo el Marco de Privacidad de Datos UE-EE.UU. (Decisión de Ejecución (UE) 2023/1795 de la Comisión).' },
+        ],
+      },
+      transfers: {
+        heading: 'Transferencias internacionales',
+        body: [
+          'Algunos de los proveedores anteriores son empresas con sede en EE.UU. (Vercel, Neon, Google), incluso cuando la infraestructura subyacente se ejecuta en servidores ubicados en la UE. Cuando se produce una transferencia de datos personales fuera del Espacio Económico Europeo, nos apoyamos en las garantías indicadas más arriba \u2014 Cláusulas Contractuales Tipo y/o el Marco de Privacidad de Datos UE-EE.UU. \u2014 como mecanismos de transferencia reconocidos por el Capítulo V del RGPD.',
+          'Sendinblue SAS (Brevo) procesa los datos íntegramente dentro de la UE para las finalidades aquí descritas, sin transferencia internacional.',
+        ],
+      },
+      retention: {
+        heading: 'Plazos de conservación',
+        body: [
+          'Las solicitudes de contacto y las candidaturas, incluidos los archivos de CV, se conservan durante 12 meses desde su envío y después se eliminan automática y permanentemente mediante un proceso automatizado.',
+          'Los registros de rate limiting (IP cifrada) se conservan 24 horas. Las cookies de sesión del panel de administración caducan a las 8 horas.',
+          'Puedes solicitar la supresión anticipada en cualquier momento \u2014 ver "Tus derechos" más abajo.',
+        ],
+      },
+      rights: {
+        heading: 'Tus derechos',
+        intro: 'De acuerdo con el RGPD, puedes ejercer los siguientes derechos sobre tus datos personales:',
+        list: [
+          'Acceso \u2014 confirmación de si tratamos tus datos, y copia de los mismos',
+          'Rectificación \u2014 corrección de datos inexactos o incompletos',
+          'Supresión \u2014 solicitar su eliminación cuando no exista motivo legítimo para conservarlos',
+          'Limitación \u2014 restringir el uso de tus datos en circunstancias concretas',
+          'Portabilidad \u2014 recibir los datos que nos facilitaste en un formato estructurado y de uso común',
+          'Oposición \u2014 oponerte al tratamiento basado en nuestro interés legítimo',
+          'Retirar el consentimiento \u2014 para analítica, en cualquier momento, sin afectar al tratamiento anterior',
+        ],
+        contact: 'Para ejercer cualquiera de estos derechos, escribe a info@marsroboticsystems.com, adjuntando prueba de identidad. También tienes derecho a presentar una reclamación ante la Agencia Española de Protección de Datos (aepd.es) o ante la autoridad de control de tu país de residencia.',
+      },
+      security: {
+        heading: 'Medidas de seguridad',
+        intro: 'Aplicamos las siguientes medidas técnicas para proteger tus datos:',
+        list: [
+          'Transporte cifrado (HTTPS/TLS) en todo el sitio',
+          'Archivos de CV almacenados de forma privada, nunca accesibles públicamente',
+          'Validación del contenido real de los archivos al subirlos; se rechazan los que contienen contenido activo o ejecutable',
+          'Las direcciones IP usadas en los controles antiabuso se cifran (hash), nunca se almacenan en texto plano',
+          'Las sesiones de acceso del personal usan cookies firmadas HttpOnly con caducidad de 8 horas',
+          'Eliminación automática y programada de los datos una vez superado su plazo de conservación',
+        ],
+      },
+      minors: {
+        heading: 'Menores',
+        body: [
+          'Este sitio es un espacio B2B dirigido a profesionales del sector y no está destinado a menores. No recogemos conscientemente datos de personas menores de 18 años. Si crees que un menor nos ha facilitado datos, contáctanos y los eliminaremos sin demora.',
+        ],
+      },
+      automatedDecisions: {
+        heading: 'Decisiones automatizadas',
+        body: [
+          'No realizamos decisiones automatizadas ni elaboración de perfiles que produzcan efectos jurídicos o te afecten significativamente de forma similar.',
+        ],
+      },
+      changes: {
+        heading: 'Cambios en esta política',
+        body: [
+          'Podemos actualizar esta política a medida que el servicio evoluciona o cambia la normativa. La fecha indicada al inicio de esta página refleja la última revisión; te recomendamos consultarla periódicamente.',
+        ],
+      },
+    },
   },
 
   it: {
@@ -318,7 +609,10 @@ export const ui = {
       contactTitle: 'Contatti — Ingegneri di Programmazione Robot',
       contactDescription: 'Manda il layout cella, l\u2019applicazione e le date. Programmazione robot, messa in servizio e visione artificiale in tutta Europa. Sede a Cullera, Spagna.',
       notFoundTitle: 'Pagina Non Trovata',
-
+      privacyTitle: 'Informativa Privacy — Come trattiamo i tuoi dati',
+      privacyDescription: 'Come MA.R.S. Robotic Systems S.L. raccoglie, utilizza e protegge i dati personali inviati tramite questo sito, ai sensi del GDPR.',
+      cookiesTitle: 'Cookie Policy',
+      cookiesDescription: 'Quali cookie e tecnologie simili utilizza questo sito, per quali finalità, e come gestire il consenso.',
       careersTitle: 'Lavora con noi — Cerchiamo programmatori robot',
       careersDescription: 'MA.R.S. Robotic Systems cerca ingegneri per programmazione robot e messa in servizio in tutta Europa. Invia il tuo CV — esperienza ABB, KUKA, FANUC, COMAU, Yaskawa gradita.',
     },
@@ -428,8 +722,148 @@ export const ui = {
       rights: 'Tutti i diritti riservati.',
       privacy: 'Privacy', legal: 'Note legali',
       sections: 'Sezioni', company: 'Azienda',
+      cookies: 'Cookie', cookiePreferences: 'Preferenze cookie',
     },
-    notFound: { heading: 'Pagina non trovata', body: 'La pagina che cerchi non esiste o è stata spostata.', cta: 'Torna alla home' }
+    notFound: { heading: 'Pagina non trovata', body: 'La pagina che cerchi non esiste o è stata spostata.', cta: 'Torna alla home' },
+    cookiePolicy: {
+      eyebrow: 'Cookie',
+      title: 'Cookie Policy',
+      intro: 'Questa pagina elenca ogni cookie e tecnologia simile (come il local storage) utilizzata su marsroboticsystems.com, perché la usiamo, quanto dura e se richiede il tuo consenso.',
+      updatedLabel: 'Ultimo aggiornamento',
+      privacyLinkText: 'la nostra Informativa Privacy',
+      whatAreCookies: {
+        heading: 'Cosa sono i cookie (e le tecnologie simili)',
+        body: [
+          'I cookie sono piccoli file di testo che un sito web salva sul tuo dispositivo. Usiamo anche il local storage del browser con la stessa finalità: ricordare la tua preferenza sui cookie. Entrambe le tecnologie ricevono lo stesso trattamento in questa policy e nella normativa sui cookie a cui sono soggette.',
+        ],
+      },
+      legalBasis: {
+        heading: 'Base giuridica e categorie',
+        body: [
+          'Le tecnologie strettamente necessarie non richiedono consenso, perché indispensabili per fornire un servizio da te esplicitamente richiesto. Tutto il resto \u2014 nel nostro caso, l\u2019analisi statistica \u2014 si attiva solo quando lo accetti attivamente nel banner cookie. Puoi accettare o rifiutare ciascuna categoria con la stessa facilità; nulla è pre-selezionato a tuo sfavore.',
+        ],
+      },
+      table: {
+        heading: 'Cookie e tecnologie utilizzate su questo sito',
+        colName: 'Nome', colType: 'Tipo', colPurpose: 'Finalità', colDuration: 'Durata', colConsent: 'Consenso',
+        rows: [
+          { name: 'mars_cookie_consent', type: 'Local storage, prima parte', purpose: 'Ricorda la tua scelta sui cookie', duration: '\u2248 24 mesi, poi richiesta di nuovo', consent: 'Non richiesto' },
+          { name: 'mars_admin_session', type: 'Cookie, prima parte, HttpOnly', purpose: 'Autentica l\u2019area admin (solo staff)', duration: '8 ore', consent: 'Non richiesto' },
+          { name: 'Vercel Web Analytics', type: 'Nessun cookie installato', purpose: 'Statistiche di traffico aggregate e anonime', duration: 'Non applicabile', consent: 'Raggruppata sotto \u201cStatistiche\u201d per prudenza, pur non comportando dati personali né cookie' },
+          { name: '_ga', type: 'Cookie, terze parti (Google)', purpose: 'Distingue i visitatori a fini statistici', duration: '\u2248 2 anni', consent: 'Richiesto \u2014 Statistiche' },
+          { name: '_ga_<container-id>', type: 'Cookie, terze parti (Google)', purpose: 'Mantiene lo stato della sessione di analisi', duration: '\u2248 2 anni', consent: 'Richiesto \u2014 Statistiche' },
+        ],
+      },
+      manage: {
+        heading: 'Gestire la tua scelta',
+        body: [
+          'Puoi modificare o revocare il consenso in qualsiasi momento tramite il pulsante qui sotto, oppure dalle impostazioni del tuo browser, che permettono di eliminare i cookie esistenti e bloccarne di nuovi. Bloccare i cookie strettamente necessari può impedire il funzionamento di alcune parti del sito, come l\u2019area admin.',
+        ],
+        reopenCta: 'Gestisci preferenze cookie',
+      },
+    },
+    privacyPage: {
+      eyebrow: 'Privacy',
+      title: 'Informativa Privacy',
+      intro: 'Questa pagina spiega quali dati personali raccoglie MA.R.S. Robotic Systems S.L. tramite marsroboticsystems.com, con quali finalità, per quanto tempo e con chi vengono condivisi. Si applica al modulo di contatto, al modulo di candidatura e ai log tecnici del sito.',
+      updatedLabel: 'Ultimo aggiornamento',
+      cookieLinkText: 'la nostra Cookie Policy',
+      controller: {
+        heading: 'Titolare del trattamento',
+        body: [
+          'Il Titolare del trattamento è MA.R.S. Robotic Systems S.L., con sede legale in Calle José Burguera 37, 46400 Cullera (Valencia), Spagna, CIF B93254803.',
+          'Non è stato nominato un Responsabile della Protezione dei Dati (DPO): ai sensi dell\u2019art. 37 GDPR e dell\u2019art. 34 della LOPDGDD spagnola, la nostra attività non rientra tra i casi di nomina obbligatoria.',
+        ],
+      },
+      purposes: {
+        heading: 'Finalità e basi giuridiche',
+        intro: 'Trattiamo solo i dati strettamente necessari a rispondere alla tua richiesta. Nessun dato è utilizzato a fini pubblicitari o ceduto a terzi.',
+        table: { colPurpose: 'Finalità', colData: 'Dati', colBasis: 'Base giuridica' },
+        rows: [
+          { purpose: 'Rispondere a una richiesta di preventivo o contatto', data: 'Nome, email e/o telefono, azienda, messaggio', basis: 'Art. 6(1)(b) GDPR \u2014 misure precontrattuali su tua richiesta' },
+          { purpose: 'Gestire una candidatura', data: 'Nome, contatti, messaggio, file CV', basis: 'Art. 6(1)(b) GDPR se riferita a una posizione aperta; legittimo interesse (art. 6(1)(f)) per candidature spontanee' },
+          { purpose: 'Prevenire abusi sui moduli (rate limiting)', data: 'Indirizzo IP sottoposto a hash', basis: 'Art. 6(1)(f) GDPR \u2014 legittimo interesse alla sicurezza del servizio' },
+          { purpose: 'Amministrare il sito (area riservata)', data: 'Cookie di sessione firmato', basis: 'Art. 6(1)(f) GDPR \u2014 necessario per fornire il servizio richiesto (accesso)' },
+          { purpose: 'Analisi statistica del sito', data: 'Identificativo client, comportamento di navigazione', basis: 'Art. 6(1)(a) GDPR \u2014 consenso, prestato tramite il banner cookie' },
+        ],
+      },
+      sensitiveData: {
+        heading: 'Dati particolari nel tuo CV',
+        body: [
+          'Ti chiediamo di evitare di inserire nel CV o nel messaggio informazioni che rivelino origine razziale o etnica, stato di salute, convinzioni religiose, appartenenza sindacale o orientamento sessuale, a meno che non siano direttamente rilevanti per la posizione. Se decidi comunque di includerle, le tratteremo come dati forniti volontariamente ed esplicitamente da te, al solo fine di valutare la tua candidatura e per nessun altro scopo.',
+        ],
+      },
+      recipients: {
+        heading: 'Destinatari dei dati',
+        intro: 'Ci affidiamo a un numero limitato di fornitori, strettamente per il funzionamento del sito. Nessuno di essi può usare i tuoi dati per finalità proprie.',
+        items: [
+          { name: 'Vercel, Inc.', role: 'Hosting, funzioni serverless, storage dei file (Vercel Blob)', body: 'Fa girare il sito e conserva i file dei CV. È in essere un Data Processing Addendum con Clausole Contrattuali Standard per eventuali trasferimenti fuori dal SEE.' },
+          { name: 'Neon, Inc.', role: 'Database (dati di contatto e candidature)', body: 'Conserva i dati strutturati inviati tramite i moduli. Neon si basa sull\u2019EU-U.S. Data Privacy Framework e su Clausole Contrattuali Standard come garanzie di trasferimento.' },
+          { name: 'Sendinblue SAS (Brevo)', role: 'Notifiche email transazionali', body: 'Società francese che tratta e conserva questi dati all\u2019interno dell\u2019UE; per questa finalità non avviene alcun trasferimento fuori dal SEE.' },
+          { name: 'Google Workspace', role: 'Casella di posta aziendale (info@ e ciro@marsroboticsystems.com)', body: 'Il contenuto delle notifiche dei moduli è accessibile anche nella nostra casella di posta, ospitata su Google Workspace.' },
+          { name: 'Google Analytics (Google LLC)', role: 'Analisi statistica del sito, solo se presti il consenso', body: 'Google LLC è certificata nell\u2019ambito dell\u2019EU-U.S. Data Privacy Framework (Decisione di esecuzione (UE) 2023/1795 della Commissione).' },
+        ],
+      },
+      transfers: {
+        heading: 'Trasferimenti internazionali',
+        body: [
+          'Alcuni dei fornitori sopra indicati sono società con sede negli Stati Uniti (Vercel, Neon, Google), anche quando l\u2019infrastruttura sottostante gira su server fisicamente ubicati nell\u2019UE. Quando avviene un trasferimento di dati personali al di fuori dello Spazio Economico Europeo, ci affidiamo alle garanzie indicate sopra \u2014 Clausole Contrattuali Standard e/o EU-U.S. Data Privacy Framework \u2014 quali meccanismi di trasferimento riconosciuti dal Capo V del GDPR.',
+          'Sendinblue SAS (Brevo) tratta i dati interamente all\u2019interno dell\u2019UE per le finalità qui descritte, senza alcun trasferimento internazionale.',
+        ],
+      },
+      retention: {
+        heading: 'Periodi di conservazione',
+        body: [
+          'Richieste di contatto e candidature, compresi i file CV, sono conservate per 12 mesi dall\u2019invio e poi cancellate automaticamente e definitivamente tramite una procedura automatizzata.',
+          'I log di rate limiting (IP sottoposto a hash) sono conservati 24 ore. I cookie di sessione dell\u2019area admin scadono dopo 8 ore.',
+          'Puoi richiedere la cancellazione anticipata in qualsiasi momento \u2014 vedi \u201cI tuoi diritti\u201d qui sotto.',
+        ],
+      },
+      rights: {
+        heading: 'I tuoi diritti',
+        intro: 'Ai sensi del GDPR, puoi esercitare i seguenti diritti sui tuoi dati personali:',
+        list: [
+          'Accesso \u2014 ottenere conferma che trattiamo i tuoi dati, e una copia degli stessi',
+          'Rettifica \u2014 correggere dati inesatti o incompleti',
+          'Cancellazione \u2014 richiederne la rimozione quando non vi sia un motivo legittimo per conservarli',
+          'Limitazione \u2014 limitare l\u2019uso dei tuoi dati in circostanze specifiche',
+          'Portabilità \u2014 ricevere i dati forniti in un formato strutturato e di uso comune',
+          'Opposizione \u2014 opporti al trattamento basato sul nostro legittimo interesse',
+          'Revoca del consenso \u2014 per l\u2019analisi statistica, in ogni momento, senza effetto sul trattamento pregresso',
+        ],
+        contact: 'Per esercitare uno di questi diritti scrivi a info@marsroboticsystems.com, allegando prova d\u2019identità. Hai inoltre diritto di proporre reclamo all\u2019Agencia Española de Protección de Datos (aepd.es) o all\u2019autorità di controllo del tuo paese di residenza.',
+      },
+      security: {
+        heading: 'Misure di sicurezza',
+        intro: 'Applichiamo le seguenti misure tecniche per proteggere i tuoi dati:',
+        list: [
+          'Trasporto cifrato (HTTPS/TLS) su tutto il sito',
+          'File dei CV conservati in modo privato, mai accessibili pubblicamente',
+          'Validazione del contenuto reale dei file in fase di upload; i file con contenuto attivo o eseguibile vengono rifiutati',
+          'Gli indirizzi IP usati per i controlli anti-abuso sono sottoposti a hash crittografico, mai conservati in chiaro',
+          'Le sessioni di accesso dello staff usano cookie firmati HttpOnly con scadenza a 8 ore',
+          'Cancellazione automatica e programmata dei dati oltre il periodo di conservazione',
+        ],
+      },
+      minors: {
+        heading: 'Minori',
+        body: [
+          'Questo sito è uno spazio B2B rivolto a professionisti del settore e non è indirizzato a minori. Non raccogliamo consapevolmente dati da persone sotto i 18 anni. Se ritieni che un minore ci abbia fornito dati, contattaci: provvederemo a cancellarli tempestivamente.',
+        ],
+      },
+      automatedDecisions: {
+        heading: 'Processi decisionali automatizzati',
+        body: [
+          'Non effettuiamo processi decisionali automatizzati né profilazione che produca effetti giuridici o ti riguardi in modo analogamente significativo.',
+        ],
+      },
+      changes: {
+        heading: 'Modifiche alla presente informativa',
+        body: [
+          'Possiamo aggiornare questa informativa con l\u2019evolversi del servizio o della normativa. La data in cima a questa pagina riflette l\u2019ultima revisione; ti invitiamo a consultarla periodicamente.',
+        ],
+      },
+    },
   },
 
   de: {
@@ -460,6 +894,10 @@ export const ui = {
       notFoundTitle: 'Seite Nicht Gefunden',
       careersTitle: 'Karriere — Roboterprogrammierer gesucht',
       careersDescription: 'MA.R.S. Robotic Systems sucht Ingenieure für Roboterprogrammierung und Inbetriebnahme in ganz Europa. Senden Sie Ihren Lebenslauf — Erfahrung mit ABB, KUKA, FANUC, COMAU, Yaskawa von Vorteil.',
+      privacyTitle: 'Datenschutzerklärung — Wie wir Ihre Daten behandeln',
+      privacyDescription: 'Wie MA.R.S. Robotic Systems S.L. personenbezogene Daten, die über diese Website übermittelt werden, gemäß DSGVO erhebt, verwendet und schützt.',
+      cookiesTitle: 'Cookie-Richtlinie',
+      cookiesDescription: 'Welche Cookies und ähnliche Technologien diese Website verwendet, wozu, und wie Sie Ihre Einwilligung verwalten.',
     },
     hero: {
       eyebrow: 'Vor Ort seit ',
@@ -567,8 +1005,148 @@ export const ui = {
       rights: 'Alle Rechte vorbehalten.',
       privacy: 'Datenschutz', legal: 'Impressum',
       sections: 'Bereiche', company: 'Unternehmen',
+      cookies: 'Cookies', cookiePreferences: 'Cookie-Einstellungen',
     },
-    notFound: { heading: 'Seite nicht gefunden', body: 'Die gesuchte Seite existiert nicht oder wurde verschoben.', cta: 'Zur Startseite' }
+    notFound: { heading: 'Seite nicht gefunden', body: 'Die gesuchte Seite existiert nicht oder wurde verschoben.', cta: 'Zur Startseite' },
+    cookiePolicy: {
+      eyebrow: 'Cookies',
+      title: 'Cookie-Richtlinie',
+      intro: 'Diese Seite listet jedes Cookie und jede ähnliche Technologie (wie Local Storage) auf, die auf marsroboticsystems.com verwendet wird, wozu wir sie nutzen, wie lange sie gültig ist und ob Ihre Einwilligung erforderlich ist.',
+      updatedLabel: 'Letzte Aktualisierung',
+      privacyLinkText: 'unserer Datenschutzerklärung',
+      whatAreCookies: {
+        heading: 'Was Cookies (und ähnliche Technologien) sind',
+        body: [
+          'Cookies sind kleine Textdateien, die eine Website auf Ihrem Gerät speichert. Wir nutzen auch den lokalen Speicher (Local Storage) des Browsers zum gleichen Zweck \u2014 um Ihre Cookie-Präferenz zu speichern. Beide Technologien werden in dieser Richtlinie und nach den dafür geltenden ePrivacy-Vorschriften gleich behandelt.',
+        ],
+      },
+      legalBasis: {
+        heading: 'Rechtsgrundlage und Kategorien',
+        body: [
+          'Unbedingt erforderliche Technologien bedürfen keiner Einwilligung, da sie zur Erbringung eines von Ihnen ausdrücklich angeforderten Dienstes notwendig sind. Alles Übrige \u2014 in unserem Fall die Statistik \u2014 wird erst aktiv, nachdem Sie es im Cookie-Banner aktiv akzeptiert haben. Sie können jede Kategorie mit gleicher Leichtigkeit annehmen oder ablehnen; nichts ist zu Ihren Ungunsten vorausgewählt.',
+        ],
+      },
+      table: {
+        heading: 'Auf dieser Website verwendete Cookies und Technologien',
+        colName: 'Name', colType: 'Typ', colPurpose: 'Zweck', colDuration: 'Dauer', colConsent: 'Einwilligung',
+        rows: [
+          { name: 'mars_cookie_consent', type: 'Local Storage, Erstanbieter', purpose: 'Speichert Ihre Cookie-Auswahl', duration: '\u2248 24 Monate, danach erneute Abfrage', consent: 'Nicht erforderlich' },
+          { name: 'mars_admin_session', type: 'Cookie, Erstanbieter, HttpOnly', purpose: 'Authentifiziert den internen Admin-Bereich', duration: '8 Stunden', consent: 'Nicht erforderlich' },
+          { name: 'Vercel Web Analytics', type: 'Kein Cookie gesetzt', purpose: 'Aggregierte, anonyme Zugriffsstatistiken', duration: 'Nicht zutreffend', consent: 'Vorsorglich unter \u201eStatistik\u201c eingeordnet, obwohl keine personenbezogenen Daten oder Cookies betroffen sind' },
+          { name: '_ga', type: 'Cookie, Drittanbieter (Google)', purpose: 'Unterscheidet Besucher für die Statistik', duration: '\u2248 2 Jahre', consent: 'Erforderlich \u2014 Statistik' },
+          { name: '_ga_<container-id>', type: 'Cookie, Drittanbieter (Google)', purpose: 'Speichert den Statistik-Sitzungsstatus', duration: '\u2248 2 Jahre', consent: 'Erforderlich \u2014 Statistik' },
+        ],
+      },
+      manage: {
+        heading: 'Ihre Auswahl verwalten',
+        body: [
+          'Sie können Ihre Einwilligung jederzeit über die Schaltfläche unten ändern oder widerrufen, oder über Ihre Browsereinstellungen, mit denen Sie bestehende Cookies löschen und neue blockieren können. Das Blockieren unbedingt erforderlicher Cookies kann dazu führen, dass Teile der Website \u2014 etwa der Admin-Bereich \u2014 nicht funktionieren.',
+        ],
+        reopenCta: 'Cookie-Einstellungen verwalten',
+      },
+    },
+    privacyPage: {
+      eyebrow: 'Datenschutz',
+      title: 'Datenschutzerklärung',
+      intro: 'Diese Seite erklärt, welche personenbezogenen Daten MA.R.S. Robotic Systems S.L. über marsroboticsystems.com erhebt, zu welchem Zweck, wie lange und mit wem sie geteilt werden. Sie gilt für das Kontaktformular, das Bewerbungsformular und die technischen Protokolle der Website.',
+      updatedLabel: 'Letzte Aktualisierung',
+      cookieLinkText: 'unserer Cookie-Richtlinie',
+      controller: {
+        heading: 'Verantwortlicher',
+        body: [
+          'Verantwortlicher im Sinne der DSGVO ist MA.R.S. Robotic Systems S.L. mit Sitz in Calle José Burguera 37, 46400 Cullera (Valencia), Spanien, CIF B93254803.',
+          'Es wurde kein Datenschutzbeauftragter bestellt: Gemäß Art. 37 DSGVO und Art. 34 des spanischen LOPDGDD fällt unsere Tätigkeit nicht unter die Fälle einer verpflichtenden Bestellung.',
+        ],
+      },
+      purposes: {
+        heading: 'Zwecke und Rechtsgrundlagen',
+        intro: 'Wir verarbeiten nur die Daten, die zur Beantwortung Ihrer Anfrage unbedingt erforderlich sind. Keine Daten werden zu Werbezwecken genutzt oder an Dritte verkauft.',
+        table: { colPurpose: 'Zweck', colData: 'Daten', colBasis: 'Rechtsgrundlage' },
+        rows: [
+          { purpose: 'Beantwortung einer Angebots- oder Kontaktanfrage', data: 'Name, E-Mail und/oder Telefon, Unternehmen, Nachricht', basis: 'Art. 6 Abs. 1 lit. b DSGVO \u2014 vorvertragliche Maßnahmen auf Ihre Anfrage' },
+          { purpose: 'Bearbeitung einer Bewerbung', data: 'Name, Kontaktdaten, Nachricht, Lebenslauf-Datei', basis: 'Art. 6 Abs. 1 lit. b DSGVO bei konkreter Stelle; berechtigtes Interesse (Art. 6 Abs. 1 lit. f) bei Initiativbewerbungen' },
+          { purpose: 'Missbrauchsschutz bei den Formularen (Rate Limiting)', data: 'Gehashte IP-Adresse', basis: 'Art. 6 Abs. 1 lit. f DSGVO \u2014 berechtigtes Interesse an der Sicherheit des Dienstes' },
+          { purpose: 'Verwaltung der Website (interner Bereich)', data: 'Signiertes Sitzungscookie', basis: 'Art. 6 Abs. 1 lit. f DSGVO \u2014 erforderlich zur Bereitstellung des angeforderten Dienstes (Login)' },
+          { purpose: 'Website-Statistik', data: 'Client-Kennung, Nutzungsverhalten', basis: 'Art. 6 Abs. 1 lit. a DSGVO \u2014 Einwilligung über das Cookie-Banner' },
+        ],
+      },
+      sensitiveData: {
+        heading: 'Besondere Kategorien personenbezogener Daten in Ihrem Lebenslauf',
+        body: [
+          'Bitte vermeiden Sie es, in Ihrem Lebenslauf oder Ihrer Nachricht Angaben zu machen, die Rückschlüsse auf ethnische Herkunft, Gesundheit, religiöse Überzeugungen, Gewerkschaftszugehörigkeit oder sexuelle Orientierung zulassen, sofern diese nicht unmittelbar für die Stelle relevant sind. Falls Sie solche Angaben dennoch machen, behandeln wir sie als von Ihnen freiwillig und ausdrücklich bereitgestellte Daten, ausschließlich zur Bewertung Ihrer Bewerbung und für keinen anderen Zweck.',
+        ],
+      },
+      recipients: {
+        heading: 'Empfänger der Daten',
+        intro: 'Wir nutzen eine kleine Anzahl von Dienstleistern, ausschließlich zum Betrieb der Website. Keiner von ihnen darf Ihre Daten für eigene Zwecke verwenden.',
+        items: [
+          { name: 'Vercel, Inc.', role: 'Hosting, Serverless-Funktionen, Dateispeicher (Vercel Blob)', body: 'Betreibt die Website und speichert die Lebenslauf-Dateien. Für etwaige Übermittlungen außerhalb des EWR besteht eine Data Processing Addendum mit Standardvertragsklauseln.' },
+          { name: 'Neon, Inc.', role: 'Datenbank (Kontakt- und Bewerbungsdatensätze)', body: 'Speichert die über die Formulare übermittelten strukturierten Daten. Neon stützt sich auf das EU-U.S. Data Privacy Framework und Standardvertragsklauseln als Übermittlungsgarantien.' },
+          { name: 'Sendinblue SAS (Brevo)', role: 'Transaktionale E-Mail-Benachrichtigungen', body: 'Ein französisches Unternehmen, das diese Daten innerhalb der EU verarbeitet und speichert; für diesen Zweck findet keine Übermittlung außerhalb des EWR statt.' },
+          { name: 'Google Workspace', role: 'Geschäftliches Postfach (info@ und ciro@marsroboticsystems.com)', body: 'Der Inhalt der Formularbenachrichtigungen ist auch in unserem eigenen, bei Google Workspace gehosteten Postfach einsehbar.' },
+          { name: 'Google Analytics (Google LLC)', role: 'Website-Statistik, nur bei Einwilligung', body: 'Google LLC ist im Rahmen des EU-U.S. Data Privacy Framework zertifiziert (Durchführungsbeschluss (EU) 2023/1795 der Kommission).' },
+        ],
+      },
+      transfers: {
+        heading: 'Internationale Datenübermittlungen',
+        body: [
+          'Einige der oben genannten Anbieter sind in den USA ansässige Unternehmen (Vercel, Neon, Google), auch wenn die zugrunde liegende Infrastruktur auf Servern innerhalb der EU läuft. Findet eine Übermittlung personenbezogener Daten außerhalb des Europäischen Wirtschaftsraums statt, stützen wir uns auf die oben genannten Garantien \u2014 Standardvertragsklauseln und/oder das EU-U.S. Data Privacy Framework \u2014 als nach Kapitel V DSGVO anerkannte Übermittlungsmechanismen.',
+          'Sendinblue SAS (Brevo) verarbeitet die Daten für die hier beschriebenen Zwecke vollständig innerhalb der EU, ohne internationale Übermittlung.',
+        ],
+      },
+      retention: {
+        heading: 'Speicherfristen',
+        body: [
+          'Kontaktanfragen und Bewerbungen, einschließlich Lebenslauf-Dateien, werden 12 Monate ab Übermittlung gespeichert und danach automatisch und endgültig durch ein automatisiertes Verfahren gelöscht.',
+          'Rate-Limiting-Protokolle (gehashte IP-Adressen) werden 24 Stunden gespeichert. Admin-Sitzungscookies laufen nach 8 Stunden ab.',
+          'Sie können jederzeit eine vorzeitige Löschung verlangen \u2014 siehe \u201eIhre Rechte\u201c unten.',
+        ],
+      },
+      rights: {
+        heading: 'Ihre Rechte',
+        intro: 'Gemäß DSGVO können Sie folgende Rechte hinsichtlich Ihrer personenbezogenen Daten geltend machen:',
+        list: [
+          'Auskunft \u2014 Bestätigung, ob wir Ihre Daten verarbeiten, sowie eine Kopie davon',
+          'Berichtigung \u2014 Korrektur unrichtiger oder unvollständiger Daten',
+          'Löschung \u2014 Antrag auf Löschung, sofern kein berechtigter Grund zur weiteren Speicherung besteht',
+          'Einschränkung \u2014 Einschränkung der Verarbeitung Ihrer Daten unter bestimmten Umständen',
+          'Datenübertragbarkeit \u2014 Erhalt der von Ihnen bereitgestellten Daten in einem strukturierten, gängigen Format',
+          'Widerspruch \u2014 Widerspruch gegen eine auf unser berechtigtes Interesse gestützte Verarbeitung',
+          'Widerruf der Einwilligung \u2014 für die Statistik, jederzeit, ohne Auswirkung auf die bisherige Verarbeitung',
+        ],
+        contact: 'Zur Ausübung dieser Rechte schreiben Sie an info@marsroboticsystems.com und fügen Sie einen Identitätsnachweis bei. Sie haben zudem das Recht, sich bei der spanischen Datenschutzbehörde (aepd.es) oder bei der Aufsichtsbehörde Ihres Wohnsitzlandes zu beschweren.',
+      },
+      security: {
+        heading: 'Sicherheitsmaßnahmen',
+        intro: 'Wir wenden folgende technische Maßnahmen zum Schutz Ihrer Daten an:',
+        list: [
+          'Verschlüsselte Übertragung (HTTPS/TLS) auf der gesamten Website',
+          'Private Speicherung der Lebenslauf-Dateien, nie öffentlich zugänglich',
+          'Prüfung des tatsächlichen Dateiinhalts beim Upload; Dateien mit aktivem oder ausführbarem Inhalt werden abgelehnt',
+          'Für Missbrauchsschutz genutzte IP-Adressen werden kryptografisch gehasht, nie im Klartext gespeichert',
+          'Anmeldesitzungen des Personals nutzen signierte, HttpOnly-Cookies mit 8-stündiger Gültigkeit',
+          'Automatisierte, planmäßige Löschung von Daten nach Ablauf der Speicherfrist',
+        ],
+      },
+      minors: {
+        heading: 'Minderjährige',
+        body: [
+          'Diese Website richtet sich im B2B-Kontext an Fachleute der Branche und nicht an Minderjährige. Wir erheben wissentlich keine Daten von Personen unter 18 Jahren. Sollten Sie glauben, dass ein Minderjähriger uns Daten übermittelt hat, kontaktieren Sie uns \u2014 wir löschen diese umgehend.',
+        ],
+      },
+      automatedDecisions: {
+        heading: 'Automatisierte Entscheidungsfindung',
+        body: [
+          'Wir treffen keine automatisierten Entscheidungen und betreiben kein Profiling, das rechtliche Wirkung entfaltet oder Sie in ähnlicher Weise erheblich beeinträchtigt.',
+        ],
+      },
+      changes: {
+        heading: 'Änderungen dieser Erklärung',
+        body: [
+          'Wir können diese Erklärung im Zuge der Weiterentwicklung des Dienstes oder bei Rechtsänderungen aktualisieren. Das Datum oben auf dieser Seite spiegelt die letzte Überarbeitung wider; wir empfehlen, es regelmäßig zu prüfen.',
+        ],
+      },
+    },
   },
 } as const;
 
