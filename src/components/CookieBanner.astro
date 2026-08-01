@@ -43,7 +43,8 @@ import { GA_MEASUREMENT_ID } from "../config/site";
                     <a
                         href={cookiePolicyHref}
                         class="text-steel-200 underline hover:text-brand"
-                        >{c.linkText}</a>
+                        >{c.linkText}</a
+                    >
                 </p>
 
                 <div class="mt-4 space-y-3 border-t border-steel-800 pt-4">
@@ -86,14 +87,14 @@ import { GA_MEASUREMENT_ID } from "../config/site";
                     <button
                         type="button"
                         id="cookie-accept-all"
-                        class="flex-1 whitespace-nowrap bg-brand px-4 py-3 font-display text-sm font-bold uppercase tracking-wider text-brand-ink transition-colors hover:bg-brand-hover"
+                        class="flex-1 whitespace-nowrap border border-steel-500 bg-steel-900 px-4 py-3 font-display text-sm font-bold uppercase tracking-wider text-steel-50 transition-colors hover:border-steel-300"
                     >
                         {c.acceptAll}
                     </button>
                     <button
                         type="button"
                         id="cookie-reject-all"
-                        class="flex-1 whitespace-nowrap border border-steel-600 bg-steel-800 px-4 py-3 font-display text-sm font-bold uppercase tracking-wider text-steel-50 transition-colors hover:border-steel-400"
+                        class="flex-1 whitespace-nowrap border border-steel-500 bg-steel-900 px-4 py-3 font-display text-sm font-bold uppercase tracking-wider text-steel-50 transition-colors hover:border-steel-300"
                     >
                         {c.rejectAll}
                     </button>

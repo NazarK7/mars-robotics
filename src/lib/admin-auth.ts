@@ -1,4 +1,5 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
+const isDev = import.meta.env.DEV;
 
 const SESSION_COOKIE = 'mars_admin_session';
 const SESSION_DURATION_MS = 8 * 60 * 60 * 1000; // 8 ore
@@ -10,11 +11,13 @@ function sign(payload: string): string {
 export function createSessionCookie(): string {
   const expiresAt = Date.now() + SESSION_DURATION_MS;
   const value = `${expiresAt}.${sign(String(expiresAt))}`;
-  return `${SESSION_COOKIE}=${value}; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=${SESSION_DURATION_MS / 1000}`;
+  const secure = isDev ? '' : ' Secure;';
+  return `${SESSION_COOKIE}=${value}; HttpOnly;${secure} SameSite=Strict; Path=/; Max-Age=${SESSION_DURATION_MS / 1000}`;
 }
 
 export function clearSessionCookie(): string {
-  return `${SESSION_COOKIE}=; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=0`;
+  const secure = isDev ? '' : ' Secure;';
+  return `${SESSION_COOKIE}=; HttpOnly;${secure} SameSite=Strict; Path=/; Max-Age=0`;
 }
 
 export function checkPassword(password: string): boolean {
