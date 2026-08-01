@@ -1,4 +1,5 @@
 ---
+import ApplicationForm from '../../components/sections/careers/ApplicationForm.astro';
 // src/pages/[lang]/[slug].astro
 //
 // Shell di routing condiviso per le pagine di contenuto non-home. Copre
@@ -16,7 +17,7 @@ import ContactPage from '../../components/sections/contact/ContactPage.astro';
 import PrivacyPolicyPage from '../../components/sections/legal/PrivacyPolicyPage.astro';
 import CookiePolicyPage from '../../components/sections/legal/CookiePolicyPage.astro';
 
-export const SHELL_ROUTE_KEYS = ['contact', 'privacy', 'cookies'] as const;
+export const SHELL_ROUTE_KEYS = ['contact', 'privacy', 'cookies', 'careers'] as const;
 type ShellRouteKey = (typeof SHELL_ROUTE_KEYS)[number];
 
 export function getStaticPaths() {
@@ -38,6 +39,7 @@ const pageMeta: Record<ShellRouteKey, { title: string; description: string }> = 
   contact: { title: t.meta.contactTitle, description: t.meta.contactDescription },
   privacy: { title: t.meta.privacyTitle, description: t.meta.privacyDescription },
   cookies: { title: t.meta.cookiesTitle, description: t.meta.cookiesDescription },
+  careers: { title: t.meta.careersTitle, description: t.meta.careersDescription },
 };
 const { title, description } = pageMeta[routeKey];
 
@@ -84,6 +86,26 @@ const extraGraph = routeKey === 'contact' ? [breadcrumb, contactPageNode] : [bre
     {routeKey === 'contact' && <ContactPage locale={locale} />}
     {routeKey === 'privacy' && <PrivacyPolicyPage locale={locale} />}
     {routeKey === 'cookies' && <CookiePolicyPage locale={locale} />}
+        {
+      routeKey === "careers" && (
+        <section class="border-b border-steel-800 py-20 lg:py-28">
+          <div class="mx-auto max-w-[1400px] px-5 lg:px-10">
+            <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-brand">
+              {t.careers.eyebrow}
+            </p>
+            <h1 class="mt-3 max-w-[16ch] text-4xl font-extrabold leading-[1.05] sm:text-5xl lg:text-[3.75rem]">
+              {t.careers.title}
+            </h1>
+            <p class="mt-6 max-w-[58ch] text-base leading-relaxed text-steel-400">
+              {t.careers.body}
+            </p>
+            <div class="mt-12 max-w-2xl lg:mt-16">
+              <ApplicationForm locale={locale} />
+            </div>
+          </div>
+        </section>
+      )
+    }
   </main>
   <Footer locale={locale} />
 </BaseLayout>
