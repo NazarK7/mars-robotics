@@ -24,7 +24,7 @@ export default defineConfig({
     locales: ['en', 'es', 'it', 'de'],
     routing: {
       prefixDefaultLocale: true,
-      redirectToDefaultLocale: true,
+      redirectToDefaultLocale: false,
     },
   },
   integrations: [

@@ -22,7 +22,7 @@ find . -type f \
     rel_path="${file#./}"
 
     # 2. Sostituisce ogni "/" nel percorso con "_"
-    new_filename="${rel_path//\//_}"
+    new_filename="${rel_path//\//-}"
 
     # 3. Copia il file rinominato nella cartella target
     cp "$file" "$DEST_DIR/$new_filename"
