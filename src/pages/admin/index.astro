@@ -10,15 +10,21 @@ if (!checkSession(Astro.request)) {
 
 Astro.response.headers.set("X-Robots-Tag", "noindex, nofollow");
 
+const cvDeleteFailed =
+  Astro.url.searchParams.get("error") === "cv_delete_failed";
+
 const sql = getDb();
 const contacts = await sql`
-  SELECT id, locale, name, email, phone, company, message, created_at
-  FROM contact_submissions ORDER BY created_at DESC LIMIT 200
+  SELECT id, locale, name, email, phone, company, message, is_read, created_at
+  FROM contact_submissions ORDER BY is_read ASC, created_at DESC LIMIT 200
 `;
 const applications = await sql`
-  SELECT id, locale, name, email, phone, message, cv_original_filename, created_at
-  FROM job_applications ORDER BY created_at DESC LIMIT 200
+  SELECT id, locale, name, email, phone, message, cv_original_filename, is_read, created_at
+  FROM job_applications ORDER BY is_read ASC, created_at DESC LIMIT 200
 `;
+
+const unreadContacts = contacts.filter((c: any) => !c.is_read).length;
+const unreadApplications = applications.filter((a: any) => !a.is_read).length;
 ---
 
 <!doctype html>
@@ -43,66 +49,185 @@ const applications = await sql`
       </form>
     </div>
 
-    <h2 class="mb-3 text-xs uppercase tracking-widest text-brand">
-      Contatti / preventivi
-    </h2>
-    <table class="mb-12 w-full border-collapse">
-      <thead>
-        <tr class="border-b border-steel-800 text-left text-steel-400">
-          <th class="py-2 pr-4">Data</th><th class="py-2 pr-4">Nome</th><th
-            class="py-2 pr-4">Contatto</th
-          >
-          <th class="py-2 pr-4">Azienda</th><th class="py-2">Messaggio</th>
-        </tr>
-      </thead>
-      <tbody>
-        {
-          contacts.map((c: any) => (
-            <tr class="border-b border-steel-900">
-              <td class="whitespace-nowrap py-2 pr-4">
-                {new Date(c.created_at).toLocaleString("it-IT")}
-              </td>
-              <td class="py-2 pr-4">{c.name}</td>
-              <td class="py-2 pr-4">{c.email || c.phone}</td>
-              <td class="py-2 pr-4">{c.company || "-"}</td>
-              <td class="max-w-[40ch] py-2">{c.message}</td>
-            </tr>
-          ))
-        }
-      </tbody>
-    </table>
+    {
+      cvDeleteFailed && (
+        <p class="mb-8 border border-danger/40 bg-danger/10 p-3 text-xs text-steel-200">
+          Eliminazione del CV su storage fallita. La candidatura non è stata
+          rimossa: riprova.
+        </p>
+      )
+    }
 
-    <h2 class="mb-3 text-xs uppercase tracking-widest text-brand">
-      Candidature
+    <h2
+      class="mb-3 flex items-center gap-3 text-xs uppercase tracking-widest text-brand"
+    >
+      Contatti / preventivi
+      {
+        unreadContacts > 0 && (
+          <span class="border border-brand/50 px-2 py-0.5 text-[11px] text-brand">
+            {unreadContacts} non lett{unreadContacts === 1 ? "o" : "i"}
+          </span>
+        )
+      }
     </h2>
-    <table class="w-full border-collapse">
-      <thead>
-        <tr class="border-b border-steel-800 text-left text-steel-400">
-          <th class="py-2 pr-4">Data</th><th class="py-2 pr-4">Nome</th><th
-            class="py-2 pr-4">Contatto</th
-          >
-          <th class="py-2 pr-4">Messaggio</th><th class="py-2">CV</th>
-        </tr>
-      </thead>
-      <tbody>
-        {
-          applications.map((a: any) => (
-            <tr class="border-b border-steel-900">
-              <td class="whitespace-nowrap py-2 pr-4">
-                {new Date(a.created_at).toLocaleString("it-IT")}
-              </td>
-              <td class="py-2 pr-4">{a.name}</td>
-              <td class="py-2 pr-4">{a.email || a.phone}</td>
-              <td class="max-w-[30ch] py-2">{a.message || "-"}</td>
-              <td class="py-2">
-                <a href={`/api/admin/cv/${a.id}`} class="text-azure underline">
-                  {a.cv_original_filename}
-                </a>
-              </td>
+
+    {
+      contacts.length === 0 ? (
+        <p class="mb-12 text-steel-500">Nessun messaggio ricevuto.</p>
+      ) : (
+        <table class="mb-12 w-full border-collapse">
+          <thead>
+            <tr class="border-b border-steel-800 text-left text-steel-400">
+              <th class="py-2 pr-4">Stato</th>
+              <th class="py-2 pr-4">Data</th>
+              <th class="py-2 pr-4">Nome</th>
+              <th class="py-2 pr-4">Contatto</th>
+              <th class="py-2 pr-4">Azienda</th>
+              <th class="py-2 pr-4">Messaggio</th>
+              <th class="py-2">Azioni</th>
             </tr>
-          ))
-        }
-      </tbody>
-    </table>
+          </thead>
+          <tbody>
+            {contacts.map((c: any) => (
+              <tr
+                class={`border-b border-steel-900 ${c.is_read ? "" : "bg-brand/5"}`}
+              >
+                <td class="py-2 pr-4">
+                  {c.is_read ? (
+                    <span class="text-steel-600">letto</span>
+                  ) : (
+                    <span class="text-brand">● non letto</span>
+                  )}
+                </td>
+                <td class="whitespace-nowrap py-2 pr-4">
+                  {new Date(c.created_at).toLocaleString("it-IT")}
+                </td>
+                <td class="py-2 pr-4">{c.name}</td>
+                <td class="py-2 pr-4">{c.email || c.phone}</td>
+                <td class="py-2 pr-4">{c.company || "-"}</td>
+                <td class="max-w-[40ch] py-2 pr-4">{c.message}</td>
+                <td class="py-2">
+                  <div class="flex gap-2">
+                    <form method="POST" action={`/api/admin/contacts/${c.id}/`}>
+                      <input type="hidden" name="_action" value="toggle_read" />
+                      <button
+                        type="submit"
+                        class="border border-steel-700 px-2 py-1 text-[11px] uppercase tracking-wider text-steel-400 hover:border-azure hover:text-azure"
+                      >
+                        {c.is_read ? "Segna non letto" : "Segna letto"}
+                      </button>
+                    </form>
+                    <form
+                      method="POST"
+                      action={`/api/admin/contacts/${c.id}/`}
+                      onsubmit="return confirm('Eliminare definitivamente questo messaggio? Operazione non reversibile.')"
+                    >
+                      <input type="hidden" name="_action" value="delete" />
+                      <button
+                        type="submit"
+                        class="border border-danger/40 px-2 py-1 text-[11px] uppercase tracking-wider text-danger hover:bg-danger/10"
+                      >
+                        Elimina
+                      </button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )
+    }
+
+    <h2
+      class="mb-3 flex items-center gap-3 text-xs uppercase tracking-widest text-brand"
+    >
+      Candidature
+      {
+        unreadApplications > 0 && (
+          <span class="border border-brand/50 px-2 py-0.5 text-[11px] text-brand">
+            {unreadApplications} non lett{unreadApplications === 1 ? "a" : "e"}
+          </span>
+        )
+      }
+    </h2>
+
+    {
+      applications.length === 0 ? (
+        <p class="text-steel-500">Nessuna candidatura ricevuta.</p>
+      ) : (
+        <table class="w-full border-collapse">
+          <thead>
+            <tr class="border-b border-steel-800 text-left text-steel-400">
+              <th class="py-2 pr-4">Stato</th>
+              <th class="py-2 pr-4">Data</th>
+              <th class="py-2 pr-4">Nome</th>
+              <th class="py-2 pr-4">Contatto</th>
+              <th class="py-2 pr-4">Messaggio</th>
+              <th class="py-2 pr-4">CV</th>
+              <th class="py-2">Azioni</th>
+            </tr>
+          </thead>
+          <tbody>
+            {applications.map((a: any) => (
+              <tr
+                class={`border-b border-steel-900 ${a.is_read ? "" : "bg-brand/5"}`}
+              >
+                <td class="py-2 pr-4">
+                  {a.is_read ? (
+                    <span class="text-steel-600">letta</span>
+                  ) : (
+                    <span class="text-brand">● non letta</span>
+                  )}
+                </td>
+                <td class="whitespace-nowrap py-2 pr-4">
+                  {new Date(a.created_at).toLocaleString("it-IT")}
+                </td>
+                <td class="py-2 pr-4">{a.name}</td>
+                <td class="py-2 pr-4">{a.email || a.phone}</td>
+                <td class="max-w-[30ch] py-2 pr-4">{a.message || "-"}</td>
+                <td class="py-2 pr-4">
+                  <a
+                    href={`/api/admin/cv/${a.id}`}
+                    class="text-azure underline"
+                  >
+                    {a.cv_original_filename}
+                  </a>
+                </td>
+                <td class="py-2">
+                  <div class="flex gap-2">
+                    <form
+                      method="POST"
+                      action={`/api/admin/applications/${a.id}/`}
+                    >
+                      <input type="hidden" name="_action" value="toggle_read" />
+                      <button
+                        type="submit"
+                        class="border border-steel-700 px-2 py-1 text-[11px] uppercase tracking-wider text-steel-400 hover:border-azure hover:text-azure"
+                      >
+                        {a.is_read ? "Segna non letta" : "Segna letta"}
+                      </button>
+                    </form>
+                    <form
+                      method="POST"
+                      action={`/api/admin/applications/${a.id}/`}
+                      onsubmit="return confirm('Eliminare definitivamente questa candidatura e il CV allegato? Operazione non reversibile.')"
+                    >
+                      <input type="hidden" name="_action" value="delete" />
+                      <button
+                        type="submit"
+                        class="border border-danger/40 px-2 py-1 text-[11px] uppercase tracking-wider text-danger hover:bg-danger/10"
+                      >
+                        Elimina
+                      </button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )
+    }
   </body>
 </html>
