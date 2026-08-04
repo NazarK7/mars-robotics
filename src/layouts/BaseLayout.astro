@@ -1,5 +1,6 @@
 ---
 // src/layouts/BaseLayout.astro
+import Favicons from '../components/seo/Favicons.astro';
 import '../styles/global.css';
 import { LOCALE_META, type Locale } from '../i18n/ui';
 import { alternatesFor, absoluteUrl, pathFor } from '../i18n/utils';
@@ -55,6 +56,7 @@ const fullTitle = `${title} | ${SITE.shortName}`;
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#0a0c0f" />
+     <Favicons />
 
     <JsonLd locale={locale} pageUrl={canonical} pageTitle={fullTitle} pageDescription={description} extraGraph={extraGraph} />
   </head>
