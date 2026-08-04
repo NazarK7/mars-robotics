@@ -1,0 +1,49 @@
+# MA.R.S. Robotic Systems
+
+> Technical subcontractor for automotive line integrators across Europe: on-site industrial robot programming, PLC programming, machine vision integration, commissioning and cycle-time optimization. Based in Cullera (Valencia), Spain. In service since 2013.
+
+## What we do
+
+MA.R.S. Robotic Systems does not sell hardware and does not build production lines. It makes the equipment already installed on a customer's line run — sent on-site by automotive line integrators across Europe, arriving when a line is down and leaving when it runs at cycle time.
+
+## Services
+
+- **Robot programming** — ABB, KUKA, FANUC, COMAU, Yaskawa, Mitsubishi, Panasonic, Universal Robots. Native languages, customer standards, no shortcuts.
+- **Commissioning & start-up** — Power-on to production. Robots, PLCs and field devices configured to the standard the customer signed off on.
+- **Machine vision** — Cognex, ISRA, VMT, INOS. Part location, robot guidance and inline quality control that survives a real production shift.
+- **PLC programming** — Siemens and Allen-Bradley, to the customer's house standard or MA.R.S.'s own. Fieldbus and device configuration included.
+- **Offline programming & virtual commissioning** — Simulation before steel. Reach, cycle and collisions validated while the cell is still a CAD model.
+- **Cycle time optimization** — Motion and communication tuned together.
+
+## Applications / processes run in production
+
+Spot welding, MIG/MAG, laser welding, plasma, stud & nut welding, structural glue, anti-flutter, underbody coating, seam sealing, sound deadener, painting, roller hemming, riveting, 3D measurement, palletizing & handling, conveyor tracking, fieldbus configuration, cobot integration.
+
+## Deployment log
+
+Plant, application and period. Customer names available under NDA only — MA.R.S. does not publish end-customer (OEM) names without written authorization.
+
+| Plant | Country | Application | Period |
+|---|---|---|---|
+| Sant'Agata Bolognese | IT | Sealing / PVC | 2018 |
+| Brussels | BE | Sealing / PVC | 2018–2019 |
+| Liverpool | GB | Body-in-white welding | 2018–2021 |
+| Stuttgart | DE | Welding, roller hemming | 2021–2023 |
+| Rastatt | DE | Body-in-white welding | 2023–2025 |
+| Floby | SE | Electric motor assembly | 2025–2026 |
+
+## Company
+
+- Legal name: MA.R.S. Robotic Systems S.L.
+- Address: Calle José Burguera 37, 46400 Cullera (Valencia), Spain
+- Email: info@marsroboticsystems.com
+- Phone: +34 601 367 010
+- CIF: B93254803 / EU VAT: ESB93254803
+
+## Pages
+
+- [Home](https://marsroboticsystems.com/en/)
+- [Contact](https://marsroboticsystems.com/en/contact/)
+- [Careers](https://marsroboticsystems.com/en/careers/)
+- [Privacy Policy](https://marsroboticsystems.com/en/privacy/)
+- [Cookie Policy](https://marsroboticsystems.com/en/cookie-policy/)

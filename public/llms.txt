@@ -1,0 +1,22 @@
+# MA.R.S. Robotic Systems
+
+> Technical subcontractor for automotive line integrators across Europe: on-site industrial robot programming, PLC programming, machine vision integration, commissioning and cycle-time optimization. Based in Cullera (Valencia), Spain.
+
+MA.R.S. Robotic Systems S.L. does not sell hardware or build production lines. It works as an independent technical subcontractor, sent on-site by automotive line integrators to program and commission equipment already installed on the shop floor. In service since 2013.
+
+## Services
+- Industrial robot programming — ABB, KUKA, FANUC, COMAU, Yaskawa, Mitsubishi, Panasonic, Universal Robots
+- Commissioning and start-up — robots, PLCs and field devices from power-on to production
+- Machine vision integration — Cognex, ISRA, VMT, INOS: part location, robot guidance, in-line quality control
+- PLC programming — Siemens, Allen-Bradley, including fieldbus and field device configuration
+- Offline programming and virtual commissioning
+- Cycle time optimization
+
+## Pages
+- [Home](https://marsroboticsystems.com/en/): services, platforms, deployment history
+- [Contact](https://marsroboticsystems.com/en/contact/): request a quote — cell layout, application, target dates
+- [Careers](https://marsroboticsystems.com/en/careers/): open applications for on-site robot programming and commissioning engineers
+
+## Optional
+- [Privacy Policy](https://marsroboticsystems.com/en/privacy/)
+- [Cookie Policy](https://marsroboticsystems.com/en/cookie-policy/)
