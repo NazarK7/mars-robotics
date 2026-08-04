@@ -2,7 +2,7 @@
 
 
 export const FOUNDED_YEAR = 2013;
-export const GA_MEASUREMENT_ID = 'G-2290JT9ZR2';
+export const GA_MEASUREMENT_ID = 'G-BZNL3BLNEJ';
 export const POLICY_EFFECTIVE_DATE = '2026-08-01';
 export const SITE = {
   url: 'https://marsroboticsystems.com',

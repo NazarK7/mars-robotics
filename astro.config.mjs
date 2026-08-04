@@ -17,16 +17,7 @@ export default defineConfig({
     // webAnalytics rimosso: Vercel Analytics e Google Analytics ora si
     // caricano entrambi manualmente da CookieBanner.astro, solo dopo
     // consenso esplicito alla categoria "Statistiche".
-
   }),
-  i18n: {
-    defaultLocale: 'en',
-    locales: ['en', 'es', 'it', 'de'],
-    routing: {
-      prefixDefaultLocale: true,
-      redirectToDefaultLocale: true,
-    },
-  },
   integrations: [
     sitemap({
       i18n: {
