@@ -1,5 +1,6 @@
 ---
 export const prerender = false;
+import "../../styles/global.css";
 import { checkSession } from "../../lib/admin-auth";
 
 Astro.response.headers.set("X-Robots-Tag", "noindex, nofollow");
@@ -18,7 +19,6 @@ const hasError = Astro.url.searchParams.get("error") === "1";
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="robots" content="noindex, nofollow" />
         <title>Accesso admin — MA.R.S.</title>
-        <link rel="stylesheet" href="/styles/global.css" />
     </head>
     <body
         class="flex min-h-screen items-center justify-center bg-steel-950 px-5 text-steel-50"
