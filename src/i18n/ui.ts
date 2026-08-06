@@ -42,11 +42,12 @@ export const ui = {
       notFoundTitle: 'Page Not Found',
       careersTitle: 'Careers — Robot Programmers Wanted',
       careersDescription: 'MA.R.S. Robotic Systems is hiring on-site robot programming and commissioning engineers across Europe. Send your CV — ABB, KUKA, FANUC, COMAU, Yaskawa experience welcome.',
-
       privacyTitle: 'Privacy Policy — How We Handle Your Data',
       privacyDescription: 'How MA.R.S. Robotic Systems S.L. collects, uses and protects personal data submitted through this website, under the GDPR.',
       cookiesTitle: 'Cookie Policy',
       cookiesDescription: 'Which cookies and similar technologies this site uses, why, and how to manage your consent.',
+      servicesTitle: 'Robot Programming & Machine Vision Services',
+      servicesDescription: 'On-site robot programming, commissioning, PLC programming and machine vision integration for automotive lines across Europe. ABB, KUKA, FANUC, COMAU, Yaskawa.',
     },
     hero: {
       eyebrow: `On site since ${'\u200B'}`,
@@ -110,6 +111,58 @@ export const ui = {
         '3D measurement', 'Palletizing & handling', 'Conveyor tracking',
         'Fieldbus configuration', 'Cobot integration',
       ],
+    },
+    servicesPage: {
+      title: 'Everything we do on your line.',
+      lede: 'Six services, one job: making the automation you already have run at the standard your customer signed off on. No hardware sales, no line building — on-site engineering only.',
+      items: [
+        {
+          name: 'Robot programming',
+          question: 'Which robot brands does MA.R.S. program on-site?',
+          answer: 'MA.R.S. programs ABB, KUKA, FANUC, COMAU, Yaskawa, Mitsubishi, Panasonic and Universal Robots, each in its native language rather than a generic workaround. Programming happens on the physical robot on your line, built to the standard your customer has already approved, with no shortcuts on safety zones or I/O logic.',
+        },
+        {
+          name: 'Commissioning & start-up',
+          question: 'What does on-site commissioning include?',
+          answer: 'Commissioning takes a cell from power-on to production: robots, PLCs and field devices are configured, networked and tuned against the approved standard until the line runs its target cycle. It ends when the customer signs off, not when the equipment simply switches on.',
+        },
+        {
+          name: 'Machine vision',
+          question: 'Which machine vision systems does MA.R.S. integrate?',
+          answer: 'MA.R.S. integrates Cognex, ISRA, VMT and INOS systems for part location, robot guidance and in-line quality inspection. Vision jobs are built and tuned against the actual part variation on your line, not a lab sample, so they hold up across a full production shift.',
+        },
+        {
+          name: 'PLC programming',
+          question: 'Which PLC platforms does MA.R.S. support?',
+          answer: 'Siemens and Allen-Bradley, to your house standard or ours, including fieldbus and field device configuration. Logic is written to run alongside the robot cell it controls, not developed in isolation and integrated later.',
+        },
+        {
+          name: 'Offline programming & virtual commissioning',
+          question: 'What is offline programming and virtual commissioning?',
+          answer: 'It is robot and cell simulation done before any steel is cut: reach, cycle time and collisions are validated on a CAD model, while the cell still exists only as a design. Problems found this way cost a simulation re-run — the same problems found on-site cost line downtime.',
+        },
+        {
+          name: 'Cycle time optimisation',
+          question: 'How does cycle time optimization work on a running line?',
+          answer: 'Robot motion and PLC/field communication are tuned together, not one after the other, because most cycle time is lost at the handoff between them. The result is capacity gained on equipment you already own, without new hardware.',
+        },
+      ],
+      faqTitle: 'Frequently asked questions',
+      faq: [
+        {
+          q: 'Do you supply the robots or PLCs yourselves?',
+          a: 'No. MA.R.S. is a technical subcontractor, not a hardware vendor or system integrator — we program and commission equipment your integrator or plant has already installed.',
+        },
+        {
+          q: 'Do you work with every robot brand?',
+          a: 'We program ABB, KUKA, FANUC, COMAU, Yaskawa, Mitsubishi, Panasonic and Universal Robots. If your line runs a different platform, ask — coverage depends on the specific controller generation.',
+        },
+        {
+          q: 'Is the work carried out on-site or remotely?',
+          a: 'Programming and commissioning happen on-site, on the physical line, because reach, cycle time and safety validation need the real cell. Offline programming and virtual commissioning are prepared remotely beforehand, then validated on-site.',
+        },
+      ],
+      ctaTitle: 'Have a cell that needs to run?',
     },
     careers: {
       eyebrow: 'Careers',
@@ -332,6 +385,8 @@ export const ui = {
       privacyDescription: 'Cómo MA.R.S. Robotic Systems S.L. recoge, utiliza y protege los datos personales enviados a través de este sitio, conforme al RGPD.',
       cookiesTitle: 'Política de Cookies',
       cookiesDescription: 'Qué cookies y tecnologías similares utiliza este sitio, para qué, y cómo gestionar tu consentimiento.',
+      servicesTitle: 'Programación de Robots y Visión Artificial — Servicios',
+      servicesDescription: 'Programación de robots, puesta en marcha, programación de PLC y visión artificial en planta para líneas de automoción en toda Europa. ABB, KUKA, FANUC, COMAU.',
     },
     hero: {
       eyebrow: 'En planta desde ',
@@ -395,6 +450,58 @@ export const ui = {
         'Medición 3D', 'Paletizado y manipulación', 'Seguimiento de línea',
         'Configuración de bus de campo', 'Integración de cobots',
       ],
+    },
+    servicesPage: {
+      title: 'Todo lo que hacemos en tu línea.',
+      lede: 'Seis servicios, un solo objetivo: hacer funcionar la automatización que ya tienes, según el estándar aprobado por tu cliente. Sin venta de hardware, sin construcción de líneas — solo ingeniería en planta.',
+      items: [
+        {
+          name: 'Programación de robots',
+          question: '¿Con qué marcas de robots programa MA.R.S. en planta?',
+          answer: 'MA.R.S. programa ABB, KUKA, FANUC, COMAU, Yaskawa, Mitsubishi, Panasonic y Universal Robots, cada uno en su lenguaje nativo, sin soluciones genéricas. La programación se realiza sobre el robot físico, en tu línea, según el estándar ya aprobado por el cliente, sin atajos en zonas de seguridad ni en la lógica de E/S.',
+        },
+        {
+          name: 'Puesta en marcha',
+          question: '¿Qué incluye la puesta en marcha en planta?',
+          answer: 'La puesta en marcha lleva una célula del encendido a producción: robots, PLC y dispositivos de campo se configuran, conectan en red y ajustan según el estándar aprobado hasta alcanzar el tiempo de ciclo objetivo. Termina cuando el cliente da su aprobación, no cuando el equipo simplemente se enciende.',
+        },
+        {
+          name: 'Visión artificial',
+          question: '¿Qué sistemas de visión artificial integra MA.R.S.?',
+          answer: 'MA.R.S. integra sistemas Cognex, ISRA, VMT e INOS para localización de pieza, guiado de robot y control de calidad en línea. Los jobs de visión se ajustan a la variación real de las piezas de tu línea, no a una muestra de laboratorio, para aguantar un turno de producción real.',
+        },
+        {
+          name: 'Programación de PLC',
+          question: '¿Qué plataformas de PLC soporta MA.R.S.?',
+          answer: 'Siemens y Allen-Bradley, con tu estándar o con el nuestro, configuración de bus de campo y dispositivos incluida. La lógica se escribe para funcionar junto con la célula robotizada que controla, no se desarrolla aparte para integrarla después.',
+        },
+        {
+          name: 'Programación offline y virtual commissioning',
+          question: '¿Qué son la programación offline y el virtual commissioning?',
+          answer: 'Es la simulación de robot y célula antes de que se corte acero: alcance, tiempo de ciclo y colisiones se validan sobre un modelo CAD, cuando la célula todavía existe solo como proyecto. Un problema detectado así cuesta una nueva simulación — el mismo problema detectado en planta cuesta parada de línea.',
+        },
+        {
+          name: 'Optimización de tiempo de ciclo',
+          question: '¿Cómo funciona la optimización de tiempo de ciclo en una línea ya en producción?',
+          answer: 'Movimiento del robot y comunicación PLC/campo se ajustan juntos, no uno después del otro, porque la mayor parte del tiempo de ciclo se pierde precisamente en ese paso intermedio. El resultado es capacidad ganada en un equipo que ya tienes, sin hardware nuevo.',
+        },
+      ],
+      faqTitle: 'Preguntas frecuentes',
+      faq: [
+        {
+          q: '¿Suministráis vosotros los robots o los PLC?',
+          a: 'No. MA.R.S. es un subcontratista técnico, no un proveedor de hardware ni un system integrator — programamos y ponemos en marcha equipos que tu integrador o tu planta ya han instalado.',
+        },
+        {
+          q: '¿Trabajáis con todas las marcas de robots?',
+          a: 'Programamos ABB, KUKA, FANUC, COMAU, Yaskawa, Mitsubishi, Panasonic y Universal Robots. Si tu línea usa una plataforma distinta, pregunta — la cobertura depende de la generación concreta del controlador.',
+        },
+        {
+          q: '¿El trabajo se realiza en planta o en remoto?',
+          a: 'Programación y puesta en marcha se realizan en planta, sobre la línea física, porque alcance, tiempo de ciclo y validación de seguridad requieren la célula real. La programación offline y el virtual commissioning se preparan en remoto de antemano, y luego se validan en planta.',
+        },
+      ],
+      ctaTitle: '¿Tienes una célula que tiene que producir?',
     },
     careers: {
       eyebrow: 'Empleo',
@@ -615,6 +722,8 @@ export const ui = {
       cookiesDescription: 'Quali cookie e tecnologie simili utilizza questo sito, per quali finalità, e come gestire il consenso.',
       careersTitle: 'Lavora con noi — Cerchiamo programmatori robot',
       careersDescription: 'MA.R.S. Robotic Systems cerca ingegneri per programmazione robot e messa in servizio in tutta Europa. Invia il tuo CV — esperienza ABB, KUKA, FANUC, COMAU, Yaskawa gradita.',
+      servicesTitle: 'Programmazione Robot e Visione Artificiale — Servizi',
+      servicesDescription: 'Programmazione robot, messa in servizio, programmazione PLC e visione artificiale in stabilimento per linee automotive in tutta Europa. ABB, KUKA, FANUC, COMAU.',
     },
     hero: {
       eyebrow: 'In linea dal ',
@@ -678,6 +787,58 @@ export const ui = {
         'Misura 3D', 'Pallettizzazione e handling', 'Inseguimento linea',
         'Configurazione bus di campo', 'Integrazione cobot',
       ],
+    },
+    servicesPage: {
+      title: 'Tutto quello che facciamo sulla tua linea.',
+      lede: 'Sei servizi, un solo obiettivo: far funzionare l\u2019automazione che hai già, secondo lo standard approvato dal tuo cliente. Niente vendita di hardware, niente costruzione di linee — solo ingegneria in stabilimento.',
+      items: [
+        {
+          name: 'Programmazione robot',
+          question: 'Su quali marche di robot programma MA.R.S. in stabilimento?',
+          answer: 'MA.R.S. programma ABB, KUKA, FANUC, COMAU, Yaskawa, Mitsubishi, Panasonic e Universal Robots, ognuno nel proprio linguaggio nativo, senza soluzioni generiche. La programmazione avviene sul robot fisico, sulla tua linea, secondo lo standard già approvato dal cliente, senza scorciatoie su zone di sicurezza o logica I/O.',
+        },
+        {
+          name: 'Messa in servizio e avviamento',
+          question: 'Cosa comprende la messa in servizio in stabilimento?',
+          answer: 'La messa in servizio porta una cella dall\u2019accensione alla produzione: robot, PLC e dispositivi di campo vengono configurati, messi in rete e tarati sullo standard approvato finché la linea non raggiunge il tempo ciclo target. Finisce quando il cliente firma l\u2019accettazione, non quando l\u2019impianto si accende.',
+        },
+        {
+          name: 'Visione artificiale',
+          question: 'Quali sistemi di visione artificiale integra MA.R.S.?',
+          answer: 'MA.R.S. integra sistemi Cognex, ISRA, VMT e INOS per localizzazione pezzo, guida robot e controllo qualità in linea. I job di visione vengono tarati sulla variazione reale dei pezzi della tua linea, non su un campione da laboratorio, per reggere un turno di produzione vero.',
+        },
+        {
+          name: 'Programmazione PLC',
+          question: 'Quali piattaforme PLC supporta MA.R.S.?',
+          answer: 'Siemens e Allen-Bradley, con il tuo standard o con il nostro, configurazione bus di campo e dispositivi inclusa. La logica viene scritta per funzionare insieme alla cella robot che controlla, non sviluppata a parte e integrata dopo.',
+        },
+        {
+          name: 'Programmazione offline e virtual commissioning',
+          question: 'Cosa sono la programmazione offline e il virtual commissioning?',
+          answer: 'È la simulazione di robot e cella prima che si tagli l\u2019acciaio: raggiungibilità, tempo ciclo e collisioni vengono validati su un modello CAD, quando la cella esiste ancora solo come progetto. Un problema trovato così costa una nuova simulazione — lo stesso problema trovato in stabilimento costa fermo linea.',
+        },
+        {
+          name: 'Ottimizzazione tempo ciclo',
+          question: 'Come funziona l\u2019ottimizzazione del tempo ciclo su una linea già in produzione?',
+          answer: 'Movimento del robot e comunicazione PLC/campo vengono tarati insieme, non uno dopo l\u2019altro, perché la maggior parte del tempo ciclo si perde proprio nel passaggio tra i due. Il risultato è capacità guadagnata su un impianto che hai già, senza nuovo hardware.',
+        },
+      ],
+      faqTitle: 'Domande frequenti',
+      faq: [
+        {
+          q: 'Fornite voi i robot o i PLC?',
+          a: 'No. MA.R.S. è un subfornitore tecnico, non un venditore di hardware né un system integrator — programmiamo e mettiamo in servizio impianti che il tuo integratore o il tuo stabilimento hanno già installato.',
+        },
+        {
+          q: 'Lavorate con tutte le marche di robot?',
+          a: 'Programmiamo ABB, KUKA, FANUC, COMAU, Yaskawa, Mitsubishi, Panasonic e Universal Robots. Se la tua linea usa una piattaforma diversa, chiedi — la copertura dipende dalla generazione specifica del controllore.',
+        },
+        {
+          q: 'Il lavoro si svolge in stabilimento o da remoto?',
+          a: 'Programmazione e messa in servizio avvengono in stabilimento, sulla linea fisica, perché raggiungibilità, tempo ciclo e validazione di sicurezza richiedono la cella reale. Programmazione offline e virtual commissioning vengono preparati da remoto in anticipo, poi validati in stabilimento.',
+        },
+      ],
+      ctaTitle: 'Hai una cella che deve produrre?',
     },
     careers: {
       eyebrow: 'Lavora con noi',
@@ -898,6 +1059,8 @@ export const ui = {
       privacyDescription: 'Wie MA.R.S. Robotic Systems S.L. personenbezogene Daten, die über diese Website übermittelt werden, gemäß DSGVO erhebt, verwendet und schützt.',
       cookiesTitle: 'Cookie-Richtlinie',
       cookiesDescription: 'Welche Cookies und ähnliche Technologien diese Website verwendet, wozu, und wie Sie Ihre Einwilligung verwalten.',
+      servicesTitle: 'Roboterprogrammierung und Bildverarbeitung — Leistungen',
+      servicesDescription: 'Roboterprogrammierung, Inbetriebnahme, SPS-Programmierung und Bildverarbeitung vor Ort für Automotive-Linien in ganz Europa. ABB, KUKA, FANUC, COMAU, Yaskawa.',
     },
     hero: {
       eyebrow: 'Vor Ort seit ',
@@ -961,6 +1124,58 @@ export const ui = {
         '3D-Messtechnik', 'Palettieren und Handling', 'Conveyor-Tracking',
         'Feldbuskonfiguration', 'Cobot-Integration',
       ],
+    },
+    servicesPage: {
+      title: 'Alles, was wir an Ihrer Linie tun.',
+      lede: 'Sechs Leistungen, ein Ziel: die Automatisierung, die Sie bereits haben, nach dem von Ihrem Kunden freigegebenen Standard zum Laufen zu bringen. Kein Hardwareverkauf, kein Linienbau — nur Engineering vor Ort.',
+      items: [
+        {
+          name: 'Roboterprogrammierung',
+          question: 'Für welche Robotermarken programmiert MA.R.S. vor Ort?',
+          answer: 'MA.R.S. programmiert ABB, KUKA, FANUC, COMAU, Yaskawa, Mitsubishi, Panasonic und Universal Robots jeweils in der herstellereigenen Sprache, statt mit einer generischen Notlösung. Programmiert wird am physischen Roboter auf Ihrer Linie, nach dem vom Kunden bereits freigegebenen Standard, ohne Abstriche bei Schutzzonen oder E/A-Logik.',
+        },
+        {
+          name: 'Inbetriebnahme und Hochlauf',
+          question: 'Was umfasst die Inbetriebnahme vor Ort?',
+          answer: 'Die Inbetriebnahme bringt eine Zelle vom Einschalten bis zur Produktion: Roboter, SPS und Feldgeräte werden konfiguriert, vernetzt und abgestimmt, bis die Linie die Ziel-Taktzeit erreicht. Abgeschlossen ist sie erst mit der Freigabe durch den Kunden, nicht mit dem bloßen Einschalten der Anlage.',
+        },
+        {
+          name: 'Bildverarbeitung',
+          question: 'Welche Bildverarbeitungssysteme integriert MA.R.S.?',
+          answer: 'MA.R.S. integriert Cognex-, ISRA-, VMT- und INOS-Systeme für Bauteillokalisierung, Roboterführung und Inline-Qualitätskontrolle. Die Vision-Jobs werden auf die reale Bauteilstreuung Ihrer Linie abgestimmt, nicht auf ein Labormuster, damit sie eine echte Produktionsschicht überstehen.',
+        },
+        {
+          name: 'SPS-Programmierung',
+          question: 'Welche SPS-Plattformen unterstützt MA.R.S.?',
+          answer: 'Siemens und Allen-Bradley, nach Ihrem oder unserem Standard, Feldbus- und Gerätekonfiguration inklusive. Die Logik wird so geschrieben, dass sie mit der Roboterzelle zusammenspielt, die sie steuert, statt getrennt entwickelt und später integriert zu werden.',
+        },
+        {
+          name: 'Offline-Programmierung und virtuelle Inbetriebnahme',
+          question: 'Was sind Offline-Programmierung und virtuelle Inbetriebnahme?',
+          answer: 'Das ist Roboter- und Zellsimulation, bevor Stahl geschnitten wird: Reichweite, Taktzeit und Kollisionen werden an einem CAD-Modell validiert, während die Zelle noch reine Planung ist. Ein so gefundenes Problem kostet einen neuen Simulationslauf — dasselbe Problem vor Ort kostet Linienstillstand.',
+        },
+        {
+          name: 'Taktzeitoptimierung',
+          question: 'Wie funktioniert Taktzeitoptimierung an einer laufenden Linie?',
+          answer: 'Roboterbewegung und SPS-/Feldkommunikation werden gemeinsam abgestimmt, nicht nacheinander, denn gerade an dieser Schnittstelle geht der Großteil der Taktzeit verloren. Das Ergebnis ist Kapazitätsgewinn auf einer Anlage, die Sie bereits besitzen, ganz ohne neue Hardware.',
+        },
+      ],
+      faqTitle: 'Häufige Fragen',
+      faq: [
+        {
+          q: 'Liefern Sie die Roboter oder SPS selbst?',
+          a: 'Nein. MA.R.S. ist ein technischer Subunternehmer, kein Hardwarelieferant und kein Systemintegrator — wir programmieren und nehmen Anlagen in Betrieb, die Ihr Integrator oder Ihr Werk bereits installiert hat.',
+        },
+        {
+          q: 'Arbeiten Sie mit jeder Robotermarke?',
+          a: 'Wir programmieren ABB, KUKA, FANUC, COMAU, Yaskawa, Mitsubishi, Panasonic und Universal Robots. Läuft Ihre Linie auf einer anderen Plattform, fragen Sie nach — die Abdeckung hängt von der jeweiligen Steuerungsgeneration ab.',
+        },
+        {
+          q: 'Findet die Arbeit vor Ort oder remote statt?',
+          a: 'Programmierung und Inbetriebnahme finden vor Ort an der physischen Linie statt, weil Reichweite, Taktzeit und Sicherheitsvalidierung die reale Zelle brauchen. Offline-Programmierung und virtuelle Inbetriebnahme werden vorab remote vorbereitet und anschließend vor Ort validiert.',
+        },
+      ],
+      ctaTitle: 'Haben Sie eine Zelle, die produzieren muss?',
     },
     careers: {
       eyebrow: 'Karriere',

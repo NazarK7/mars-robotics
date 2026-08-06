@@ -1,23 +1,30 @@
 ---
-import ApplicationForm from '../../components/sections/careers/ApplicationForm.astro';
+import ApplicationForm from "../../components/sections/careers/ApplicationForm.astro";
 // src/pages/[lang]/[slug].astro
 //
 // Shell di routing condiviso per le pagine di contenuto non-home. Copre
 // contact, privacy, cookies: getStaticPaths fa il flatMap sui routeKey,
 // il routeKey risolto arriva già come prop (zero lookup a runtime), e la
 // sezione da montare è scelta con un semplice switch sul routeKey.
-import { LOCALES, type Locale } from '../../i18n/ui';
-import { ROUTES } from '../../i18n/routes';
-import { useTranslations, absoluteUrl, pathFor } from '../../i18n/utils';
-import { SITE } from '../../config/site';
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import Header from '../../components/layout/Header.astro';
-import Footer from '../../components/layout/Footer.astro';
-import ContactPage from '../../components/sections/contact/ContactPage.astro';
-import PrivacyPolicyPage from '../../components/sections/legal/PrivacyPolicyPage.astro';
-import CookiePolicyPage from '../../components/sections/legal/CookiePolicyPage.astro';
+import { LOCALES, type Locale } from "../../i18n/ui";
+import { ROUTES } from "../../i18n/routes";
+import { useTranslations, absoluteUrl, pathFor } from "../../i18n/utils";
+import { SITE } from "../../config/site";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Header from "../../components/layout/Header.astro";
+import Footer from "../../components/layout/Footer.astro";
+import ContactPage from "../../components/sections/contact/ContactPage.astro";
+import PrivacyPolicyPage from "../../components/sections/legal/PrivacyPolicyPage.astro";
+import CookiePolicyPage from "../../components/sections/legal/CookiePolicyPage.astro";
+import ServicesPage from "../../components/sections/ServicesPage.astro";
 
-export const SHELL_ROUTE_KEYS = ['contact', 'privacy', 'cookies', 'careers'] as const;
+export const SHELL_ROUTE_KEYS = [
+  "contact",
+  "privacy",
+  "cookies",
+  "careers",
+  "services",
+] as const;
 type ShellRouteKey = (typeof SHELL_ROUTE_KEYS)[number];
 
 export function getStaticPaths() {
@@ -25,7 +32,7 @@ export function getStaticPaths() {
     SHELL_ROUTE_KEYS.map((routeKey) => ({
       params: { lang, slug: ROUTES[routeKey][lang] },
       props: { routeKey },
-    }))
+    })),
   );
 }
 
@@ -35,39 +42,101 @@ const t = useTranslations(locale);
 
 const canonical = absoluteUrl(SITE.url, pathFor(locale, routeKey));
 
-const pageMeta: Record<ShellRouteKey, { title: string; description: string }> = {
-  contact: { title: t.meta.contactTitle, description: t.meta.contactDescription },
-  privacy: { title: t.meta.privacyTitle, description: t.meta.privacyDescription },
-  cookies: { title: t.meta.cookiesTitle, description: t.meta.cookiesDescription },
-  careers: { title: t.meta.careersTitle, description: t.meta.careersDescription },
-};
+const pageMeta: Record<ShellRouteKey, { title: string; description: string }> =
+  {
+    contact: {
+      title: t.meta.contactTitle,
+      description: t.meta.contactDescription,
+    },
+    privacy: {
+      title: t.meta.privacyTitle,
+      description: t.meta.privacyDescription,
+    },
+    cookies: {
+      title: t.meta.cookiesTitle,
+      description: t.meta.cookiesDescription,
+    },
+    careers: {
+      title: t.meta.careersTitle,
+      description: t.meta.careersDescription,
+    },
+    services: {
+      title: t.meta.servicesTitle,
+      description: t.meta.servicesDescription,
+    },
+  };
 const { title, description } = pageMeta[routeKey];
 
 const breadcrumb = {
-  '@type': 'BreadcrumbList',
-  '@id': `${canonical}#breadcrumb`,
+  "@type": "BreadcrumbList",
+  "@id": `${canonical}#breadcrumb`,
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: SITE.shortName, item: SITE.url },
-    { '@type': 'ListItem', position: 2, name: title, item: canonical },
+    { "@type": "ListItem", position: 1, name: SITE.shortName, item: SITE.url },
+    { "@type": "ListItem", position: 2, name: title, item: canonical },
   ],
 };
 
 const contactPageNode = {
-  '@type': 'ContactPage',
-  '@id': `${canonical}#contactpage`,
+  "@type": "ContactPage",
+  "@id": `${canonical}#contactpage`,
   url: canonical,
   name: title,
   description,
-  isPartOf: { '@id': `${SITE.url}/#website` },
-  about: { '@id': `${SITE.url}/#organization` },
+  isPartOf: { "@id": `${SITE.url}/#website` },
+  about: { "@id": `${SITE.url}/#organization` },
   inLanguage: locale,
 };
+
+const serviceNodes = t.servicesPage.items.map((item, i) => ({
+  "@type": "Service",
+  "@id": `${canonical}#service-${i}`,
+  name: item.name,
+  serviceType: item.name,
+  provider: { "@id": `${SITE.url}/#organization` },
+  areaServed: [
+    "ES",
+    "DE",
+    "IT",
+    "FR",
+    "GB",
+    "SE",
+    "BE",
+    "NL",
+    "PL",
+    "CZ",
+    "AT",
+    "PT",
+    "HU",
+    "SK",
+    "RO",
+  ],
+  description: item.answer,
+}));
+
+const faqNode = {
+  "@type": "FAQPage",
+  "@id": `${canonical}#faq`,
+  mainEntity: t.servicesPage.faq.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
+
+const extraGraph =
+  routeKey === "contact"
+    ? [breadcrumb, contactPageNode]
+    : routeKey === "services"
+      ? [breadcrumb, ...serviceNodes, faqNode]
+      : [breadcrumb];
 
 // Privacy/Cookie non hanno un tipo schema.org dedicato: WebPage (già generato
 // da BaseLayout/JsonLd) + BreadcrumbList bastano e non rischiano di
 // contraddire il markup visibile.
-const extraGraph = routeKey === 'contact' ? [breadcrumb, contactPageNode] : [breadcrumb];
+// const extraGraph =
+//   routeKey === "contact" ? [breadcrumb, contactPageNode] : [breadcrumb];
 ---
+
 <BaseLayout
   locale={locale}
   routeKey={routeKey}
@@ -83,10 +152,11 @@ const extraGraph = routeKey === 'contact' ? [breadcrumb, contactPageNode] : [bre
   </a>
   <Header locale={locale} routeKey={routeKey} />
   <main id="main">
-    {routeKey === 'contact' && <ContactPage locale={locale} />}
-    {routeKey === 'privacy' && <PrivacyPolicyPage locale={locale} />}
-    {routeKey === 'cookies' && <CookiePolicyPage locale={locale} />}
-        {
+    {routeKey === "contact" && <ContactPage locale={locale} />}
+    {routeKey === "privacy" && <PrivacyPolicyPage locale={locale} />}
+    {routeKey === "cookies" && <CookiePolicyPage locale={locale} />}
+    {routeKey === "services" && <ServicesPage locale={locale} />}
+    {
       routeKey === "careers" && (
         <section class="border-b border-steel-800 py-20 lg:py-28">
           <div class="mx-auto max-w-[1400px] px-5 lg:px-10">
