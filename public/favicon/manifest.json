@@ -1,0 +1,29 @@
+{
+  "name": "MA.R.S. Robotic Systems",
+  "short_name": "MA.R.S.",
+  "description": "On-site and offline robot, PLC and machine vision programming for automotive line integrators across Europe.",
+  "start_url": "/en/",
+  "scope": "/",
+  "id": "/",
+  "lang": "en",
+  "dir": "ltr",
+  "display": "standalone",
+  "orientation": "any",
+  "categories": ["business"],
+  "icons": [
+    {
+      "src": "/favicon/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/favicon/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "theme_color": "#0a0c0f",
+  "background_color": "#0a0c0f"
+}
