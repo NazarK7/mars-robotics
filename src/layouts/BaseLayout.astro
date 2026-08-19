@@ -1,13 +1,13 @@
 ---
 // src/layouts/BaseLayout.astro
-import Favicons from '../components/seo/Favicons.astro';
-import '../styles/global.css';
-import { LOCALE_META, type Locale } from '../i18n/ui';
-import { alternatesFor, absoluteUrl, pathFor } from '../i18n/utils';
-import type { RouteKey } from '../i18n/routes';
-import { SITE } from '../config/site';
-import JsonLd from '../components/seo/JsonLd.astro';
-import CookieBanner from '../components/CookieBanner.astro';
+import Favicons from "../components/seo/Favicons.astro";
+import "../styles/global.css";
+import { LOCALE_META, type Locale } from "../i18n/ui";
+import { alternatesFor, absoluteUrl, pathFor } from "../i18n/utils";
+import type { RouteKey } from "../i18n/routes";
+import { SITE, GA_MEASUREMENT_ID } from "../config/site";
+import JsonLd from "../components/seo/JsonLd.astro";
+import CookieBanner from "../components/CookieBanner.astro";
 
 interface Props {
   locale: Locale;
@@ -20,27 +20,80 @@ interface Props {
   extraGraph?: Record<string, unknown>[];
 }
 
-const { locale, routeKey, title, description, ogImage = '/og/default.jpg', noindex = false, extraGraph = [] } = Astro.props;
+const {
+  locale,
+  routeKey,
+  title,
+  description,
+  ogImage = "/og/default.jpg",
+  noindex = false,
+  extraGraph = [],
+} = Astro.props;
 
 const alternates = alternatesFor(routeKey);
 const canonical = absoluteUrl(SITE.url, pathFor(locale, routeKey));
 const meta = LOCALE_META[locale];
 const fullTitle = `${title} | ${SITE.shortName}`;
 ---
+
 <!doctype html>
 <html lang={meta.htmlLang} class="scroll-pt-24">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!--
+      Google Consent Mode v2 (Advanced). gtag.js si carica SEMPRE, su ogni
+      pagina: è quello che rende il tag rilevabile dagli strumenti di
+      verifica GA4 e permette il modeling via ping anonimi/cookieless per
+      chi non ha ancora deciso o ha rifiutato. Nessun cookie di Analytics
+      viene scritto finché l'utente non accetta: default "denied" su tutti
+      i segnali, aggiornato da CookieBanner.astro via gtag('consent','update').
+      Ordine non negoziabile: questo blocco resta sopra il tag async
+      sottostante, il default va dichiarato prima che gtag.js processi la coda.
+    -->
+    <script is:inline define:vars={{ gaId: GA_MEASUREMENT_ID }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        window.dataLayer.push(arguments);
+      }
+      window.gtag = gtag;
+
+      gtag("consent", "default", {
+        ad_storage: "denied",
+        ad_user_data: "denied",
+        ad_personalization: "denied",
+        analytics_storage: "denied",
+      });
+
+      gtag("js", new Date());
+      gtag("config", gaId);
+    </script>
+    <script
+      is:inline
+      async
+      src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+    ></script>
+
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
 
-    {alternates.map(({ locale: l, path }) => (
-      <link rel="alternate" hreflang={LOCALE_META[l].htmlLang} href={absoluteUrl(SITE.url, path)} />
-    ))}
-    <link rel="alternate" hreflang="x-default" href={absoluteUrl(SITE.url, pathFor('en', routeKey))} />
+    {
+      alternates.map(({ locale: l, path }) => (
+        <link
+          rel="alternate"
+          hreflang={LOCALE_META[l].htmlLang}
+          href={absoluteUrl(SITE.url, path)}
+        />
+      ))
+    }
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href={absoluteUrl(SITE.url, pathFor("en", routeKey))}
+    />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE.shortName} />
@@ -49,19 +102,32 @@ const fullTitle = `${title} | ${SITE.shortName}`;
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={absoluteUrl(SITE.url, ogImage)} />
     <meta property="og:locale" content={meta.ogLocale} />
-    {alternates.filter((a) => a.locale !== locale).map(({ locale: l }) => (
-      <meta property="og:locale:alternate" content={LOCALE_META[l].ogLocale} />
-    ))}
+    {
+      alternates
+        .filter((a) => a.locale !== locale)
+        .map(({ locale: l }) => (
+          <meta
+            property="og:locale:alternate"
+            content={LOCALE_META[l].ogLocale}
+          />
+        ))
+    }
     <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#0a0c0f" />
-     <Favicons />
+    <Favicons />
 
-    <JsonLd locale={locale} pageUrl={canonical} pageTitle={fullTitle} pageDescription={description} extraGraph={extraGraph} />
+    <JsonLd
+      locale={locale}
+      pageUrl={canonical}
+      pageTitle={fullTitle}
+      pageDescription={description}
+      extraGraph={extraGraph}
+    />
   </head>
   <body class="bg-steel-950 text-steel-50 antialiased">
     <slot />
-     <CookieBanner locale={locale} />
+    <CookieBanner locale={locale} />
   </body>
 </html>
