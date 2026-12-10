@@ -14,9 +14,12 @@ MA.R.S. Robotic Systems S.L. does not sell hardware or build production lines. I
 
 ## Pages
 - [Home](https://marsroboticsystems.com/en/): services, platforms, deployment history
+- [Services](https://marsroboticsystems.com/en/services/): service descriptions and FAQ
+- [About](https://marsroboticsystems.com/en/about/): company facts, certified training, management
 - [Contact](https://marsroboticsystems.com/en/contact/): request a quote — cell layout, application, target dates
 - [Careers](https://marsroboticsystems.com/en/careers/): open applications for on-site robot programming and commissioning engineers
 
 ## Optional
 - [Privacy Policy](https://marsroboticsystems.com/en/privacy/)
 - [Cookie Policy](https://marsroboticsystems.com/en/cookie-policy/)
+- [Legal Notice](https://marsroboticsystems.com/en/legal-notice/)

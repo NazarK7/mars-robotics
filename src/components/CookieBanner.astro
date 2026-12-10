@@ -1,14 +1,19 @@
 ---
 // src/components/CookieBanner.astro
 //
-// GA4 (gtag.js) si carica SEMPRE da BaseLayout.astro con Consent Mode v2:
-// il tag è presente su ogni pagina fin dal primo caricamento, con consenso
-// di default "denied" su tutti i segnali — nessun cookie di Analytics
-// viene scritto finché l'utente non clicca "Accetta" qui sotto. Questo
-// componente si limita ad aggiornare lo stato via gtag('consent','update').
-// Vercel Analytics non ha una propria modalità di consenso: resta quindi
-// caricato via import() dinamico SOLO dopo consenso esplicito, invariato
-// rispetto a prima.
+// Banner a due livelli (impostazione raccomandata dalla Guía AEPD sull'uso
+// dei cookie, 2024):
+//   1° livello: testo + "Accetta tutto" / "Rifiuta" (stesso stile, stessa
+//               evidenza) + "Personalizza".
+//   2° livello: le categorie, NESSUNA pre-spuntata (CGUE C-673/17 Planet49).
+//
+// Niente di opzionale parte prima del consenso:
+// - Google Analytics: BaseLayout definisce solo lo stub gtag() con consenso
+//   "denied"; gtag.js viene scaricato da qui solo dopo il consenso a
+//   "Statistiche" (nessuna richiesta a Google, nessun cookie _ga prima).
+// - Vercel Analytics: import() dinamico solo dopo consenso a "Statistiche".
+// - Trustpilot: lo script del widget si carica solo dopo il consenso a
+//   "Contenuti esterni"; senza consenso nel footer resta il semplice link.
 import { type Locale } from "../i18n/ui";
 import { useTranslations, pathFor } from "../i18n/utils";
 
@@ -19,96 +24,117 @@ const { locale } = Astro.props;
 const t = useTranslations(locale);
 const c = t.cookieBanner;
 const cookiePolicyHref = pathFor(locale, "cookies");
+
+// "Accetta" e "Rifiuta" devono avere la stessa evidenza: stessa classe.
+// Niente whitespace-nowrap: .font-display (global.css, fuori dai layer) imposta
+// text-wrap: balance e prevarrebbe comunque; su mobile il testo va a capo.
+const choiceBtn =
+    "flex-1 border border-steel-400 bg-steel-900 px-5 py-3 font-display text-sm font-bold uppercase tracking-wider text-steel-50 transition-colors hover:border-steel-200 sm:flex-none";
+const secondaryBtn =
+    "flex-1 border border-steel-700 px-5 py-3 font-display text-sm font-bold uppercase tracking-wider text-steel-200 transition-colors hover:border-brand hover:text-brand sm:flex-none";
+const checkboxClass =
+    "mt-0.5 h-4 w-4 shrink-0 rounded-sm border-steel-700 bg-steel-900 accent-brand";
 ---
 
 <div
     id="cookie-banner"
-    class="fixed inset-x-0 bottom-0 z-[90] hidden border-t border-steel-800 bg-steel-950/97 backdrop-blur-sm"
+    class="fixed inset-x-0 bottom-0 z-[90] hidden max-h-[85vh] overflow-y-auto border-t border-steel-800 bg-steel-950/97 backdrop-blur-sm"
     role="dialog"
     aria-modal="false"
     aria-labelledby="cookie-banner-title"
+    aria-describedby="cookie-banner-body"
 >
-    <div class="mx-auto max-w-[1400px] px-5 py-6 lg:px-10">
-        <div
-            class="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-start lg:gap-10"
+    <div class="mx-auto max-w-[1000px] px-5 py-5 lg:px-8">
+        <h2 id="cookie-banner-title" class="font-display text-base font-bold">
+            {c.title}
+        </h2>
+        <p
+            id="cookie-banner-body"
+            class="mt-2 text-sm leading-relaxed text-steel-400"
         >
-            <div>
-                <h2
-                    id="cookie-banner-title"
-                    class="font-display text-base font-bold"
-                >
-                    {c.title}
-                </h2>
-                <p
-                    class="mt-2 max-w-[70ch] text-sm leading-relaxed text-steel-400"
-                >
-                    {c.body}{" "}
-                    <a
-                        href={cookiePolicyHref}
-                        class="text-steel-200 underline hover:text-brand"
-                    >
-                        {c.linkText}
-                    </a>
-                </p>
-            </div>
+            {c.body}{" "}
+            <a
+                href={cookiePolicyHref}
+                class="text-steel-200 underline hover:text-brand"
+            >
+                {c.linkText}
+            </a>
+        </p>
 
-            <div class="mt-4 space-y-3 border-t border-steel-800 pt-4">
-                <label class="flex items-start gap-3 text-sm">
-                    <input
-                        type="checkbox"
-                        checked
-                        disabled
-                        class="mt-0.5 h-4 w-4 shrink-0 rounded-sm border-steel-700 bg-steel-800 accent-steel-700"
-                    />
-                    <span>
-                        <span class="block font-medium text-steel-200"
-                            >{c.necessaryLabel}</span
-                        >
-                        <span class="block text-xs text-steel-400"
-                            >{c.necessaryDescription}</span
-                        >
-                    </span>
-                </label>
-                <label class="flex items-start gap-3 text-sm">
-                    <input
-                        type="checkbox"
-                        checked
-                        id="cookie-analytics-toggle"
-                        class="mt-0.5 h-4 w-4 shrink-0 rounded-sm border-steel-700 bg-steel-900 accent-brand"
-                    />
-                    <span>
-                        <span class="block font-medium text-steel-200"
-                            >{c.analyticsLabel}</span
-                        >
-                        <span class="block text-xs text-steel-400"
-                            >{c.analyticsDescription}</span
-                        >
-                    </span>
-                </label>
-            </div>
+        <div
+            id="cookie-preferences"
+            hidden
+            class="mt-4 grid gap-4 border-t border-steel-800 pt-4 md:grid-cols-3"
+        >
+            <label class="flex items-start gap-3 text-sm">
+                <input
+                    type="checkbox"
+                    checked
+                    disabled
+                    class="mt-0.5 h-4 w-4 shrink-0 rounded-sm border-steel-700 bg-steel-800 accent-steel-700"
+                />
+                <span>
+                    <span class="block font-medium text-steel-200"
+                        >{c.necessaryLabel}</span
+                    >
+                    <span class="mt-0.5 block text-xs leading-relaxed text-steel-400"
+                        >{c.necessaryDescription}</span
+                    >
+                </span>
+            </label>
+            <label class="flex items-start gap-3 text-sm">
+                <input
+                    type="checkbox"
+                    id="cookie-analytics-toggle"
+                    class={checkboxClass}
+                />
+                <span>
+                    <span class="block font-medium text-steel-200"
+                        >{c.analyticsLabel}</span
+                    >
+                    <span class="mt-0.5 block text-xs leading-relaxed text-steel-400"
+                        >{c.analyticsDescription}</span
+                    >
+                </span>
+            </label>
+            <label class="flex items-start gap-3 text-sm">
+                <input
+                    type="checkbox"
+                    id="cookie-external-toggle"
+                    class={checkboxClass}
+                />
+                <span>
+                    <span class="block font-medium text-steel-200"
+                        >{c.externalLabel}</span
+                    >
+                    <span class="mt-0.5 block text-xs leading-relaxed text-steel-400"
+                        >{c.externalDescription}</span
+                    >
+                </span>
+            </label>
         </div>
 
-        <div class="flex shrink-0 flex-col gap-2.5 lg:w-64">
-            <div class="flex gap-2.5">
-                <button
-                    type="button"
-                    id="cookie-accept-all"
-                    class="flex-1 whitespace-nowrap border border-steel-500 bg-steel-900 px-4 py-3 font-display text-sm font-bold uppercase tracking-wider text-steel-50 transition-colors hover:border-steel-300"
-                >
-                    {c.acceptAll}
-                </button>
-                <button
-                    type="button"
-                    id="cookie-reject-all"
-                    class="flex-1 whitespace-nowrap border border-steel-500 bg-steel-900 px-4 py-3 font-display text-sm font-bold uppercase tracking-wider text-steel-50 transition-colors hover:border-steel-300"
-                >
-                    {c.rejectAll}
-                </button>
-            </div>
+        <div class="mt-4 flex flex-wrap gap-2.5">
+            <button type="button" id="cookie-accept-all" class={choiceBtn}>
+                {c.acceptAll}
+            </button>
+            <button type="button" id="cookie-reject-all" class={choiceBtn}>
+                {c.rejectAll}
+            </button>
+            <button
+                type="button"
+                id="cookie-customize"
+                aria-expanded="false"
+                aria-controls="cookie-preferences"
+                class={secondaryBtn}
+            >
+                {c.customize}
+            </button>
             <button
                 type="button"
                 id="cookie-save"
-                class="whitespace-nowrap border border-steel-700 px-6 py-3 font-display text-sm font-bold uppercase tracking-wider text-steel-200 transition-colors hover:border-brand hover:text-brand"
+                hidden
+                class={secondaryBtn}
             >
                 {c.savePreferences}
             </button>
@@ -117,16 +143,25 @@ const cookiePolicyHref = pathFor(locale, "cookies");
 </div>
 
 <script>
+    import { GA_MEASUREMENT_ID } from "../config/site";
+
     const STORAGE_KEY = "mars_cookie_consent";
-    const CONSENT_VERSION = 1;
+    // v2 (dic 2026): con la v1 "Statistiche" era pre-spuntata, quindi quei
+    // consensi non sono validi e vanno richiesti di nuovo. Aggiunta anche la
+    // categoria "Contenuti esterni" (Trustpilot).
+    const CONSENT_VERSION = 2;
     // La Guida AEPD sull'uso dei cookie (maggio 2024) raccomanda di far
     // ripetere la scelta all'utente al massimo ogni 24 mesi.
     const CONSENT_MAX_AGE_MS = 24 * 30 * 24 * 60 * 60 * 1000;
+    const GA_SRC = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
+    const TRUSTPILOT_SRC =
+        "https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js";
 
     interface Consent {
         version: number;
         necessary: true;
         analytics: boolean;
+        external: boolean;
         ts: number;
     }
 
@@ -143,11 +178,12 @@ const cookiePolicyHref = pathFor(locale, "cookies");
         }
     }
 
-    function writeConsent(analytics: boolean): Consent {
+    function writeConsent(analytics: boolean, external: boolean): Consent {
         const consent: Consent = {
             version: CONSENT_VERSION,
             necessary: true,
             analytics,
+            external,
             ts: Date.now(),
         };
         try {
@@ -159,85 +195,192 @@ const cookiePolicyHref = pathFor(locale, "cookies");
         return consent;
     }
 
-    function updateGaConsent(analytics: boolean) {
-        const gtag = (window as any).gtag;
-        if (typeof gtag !== "function") return;
-        gtag("consent", "update", {
-            analytics_storage: analytics ? "granted" : "denied",
-        });
+    function loadScript(src: string, onload?: () => void) {
+        if (document.querySelector(`script[src="${src}"]`)) return;
+        const script = document.createElement("script");
+        script.async = true;
+        script.src = src;
+        if (onload) script.addEventListener("load", onload, { once: true });
+        document.head.appendChild(script);
     }
 
-    async function applyConsent(consent: Consent) {
-        updateGaConsent(consent.analytics);
+    // --- Google Analytics + Vercel Analytics (categoria "Statistiche") ---
 
-        if (!consent.analytics) return;
+    let gaConfigured = false;
+    let vercelInjected = false;
 
-        try {
-            const { inject } = await import("@vercel/analytics");
-            inject();
-        } catch {
-            // Vercel Analytics irraggiungibile (rete, blocco lato client):
-            // non deve impedire il resto dell'inizializzazione.
+    function grantAnalytics() {
+        const gtag = (window as any).gtag;
+        if (typeof gtag === "function") {
+            // Ordine in coda: default "denied" (BaseLayout) → update "granted"
+            // → js/config. Quando gtag.js arriva, il primo page_view parte
+            // già con il consenso concesso.
+            gtag("consent", "update", { analytics_storage: "granted" });
+            if (!gaConfigured) {
+                gaConfigured = true;
+                gtag("js", new Date());
+                gtag("config", GA_MEASUREMENT_ID);
+                loadScript(GA_SRC);
+            }
+        }
+
+        if (!vercelInjected) {
+            vercelInjected = true;
+            import("@vercel/analytics")
+                .then(({ inject }) => inject())
+                .catch(() => {
+                    // Vercel Analytics irraggiungibile (rete, blocco lato
+                    // client): non deve impedire il resto.
+                });
         }
     }
 
-    function showBanner(banner: HTMLElement) {
-        banner.classList.remove("hidden");
+    /** Cancella i cookie _ga / _ga_* rimasti da un consenso revocato. GA li
+     *  scrive sul dominio di primo livello, quindi si prova ogni livello. */
+    function deleteGaCookies() {
+        const names = document.cookie
+            .split(";")
+            .map((part) => part.split("=")[0].trim())
+            .filter((name) => name === "_ga" || name.startsWith("_ga_"));
+        if (names.length === 0) return;
+
+        const labels = location.hostname.split(".");
+        const domains = [""];
+        for (let i = 0; i < labels.length - 1; i++) {
+            domains.push(`; domain=.${labels.slice(i).join(".")}`);
+        }
+        for (const name of names) {
+            for (const domain of domains) {
+                document.cookie = `${name}=; Max-Age=0; path=/${domain}`;
+            }
+        }
     }
 
-    function hideBanner(banner: HTMLElement) {
-        banner.classList.add("hidden");
+    function denyAnalytics() {
+        (window as any).gtag?.("consent", "update", {
+            analytics_storage: "denied",
+        });
+        deleteGaCookies();
     }
+
+    // --- Trustpilot (categoria "Contenuti esterni") ---
+
+    // Markup originale dei widget (il link di fallback), per ripristinarlo
+    // se il consenso viene revocato senza ricaricare la pagina.
+    const trustpilotFallback = new Map<HTMLElement, string>();
+
+    function grantExternal() {
+        const widgets =
+            document.querySelectorAll<HTMLElement>(".trustpilot-widget");
+        if (widgets.length === 0) return;
+
+        const trustpilot = (window as any).Trustpilot;
+        if (trustpilot?.loadFromElement) {
+            // Script già caricato (consenso ri-concesso nella stessa pagina).
+            widgets.forEach((el) => trustpilot.loadFromElement(el, true));
+        } else {
+            // Lo script arriva a DOM già pronto: se il bootstrap non ha già
+            // inizializzato il widget, lo si fa con l'API documentata.
+            loadScript(TRUSTPILOT_SRC, () => {
+                const tp = (window as any).Trustpilot;
+                widgets.forEach((el) => {
+                    if (!el.querySelector("iframe")) tp?.loadFromElement?.(el);
+                });
+            });
+        }
+    }
+
+    function denyExternal() {
+        trustpilotFallback.forEach((html, el) => {
+            el.innerHTML = html;
+        });
+    }
+
+    function applyConsent(consent: Consent) {
+        if (consent.analytics) grantAnalytics();
+        else denyAnalytics();
+
+        if (consent.external) grantExternal();
+        else denyExternal();
+    }
+
+    // --- UI ---
 
     function initCookieBanner() {
         const banner = document.getElementById("cookie-banner");
         if (!banner) return;
 
-        const existing = readConsent();
-        if (existing) {
-            void applyConsent(existing);
-        } else {
-            showBanner(banner);
-        }
+        document
+            .querySelectorAll<HTMLElement>(".trustpilot-widget")
+            .forEach((el) => trustpilotFallback.set(el, el.innerHTML));
 
+        const preferences = document.getElementById("cookie-preferences");
+        const customizeBtn = document.getElementById("cookie-customize");
+        const saveBtn = document.getElementById("cookie-save");
         const analyticsToggle = document.getElementById(
             "cookie-analytics-toggle",
         ) as HTMLInputElement | null;
+        const externalToggle = document.getElementById(
+            "cookie-external-toggle",
+        ) as HTMLInputElement | null;
+
+        function setPreferencesOpen(open: boolean) {
+            if (preferences) preferences.hidden = !open;
+            if (customizeBtn) {
+                customizeBtn.hidden = open;
+                customizeBtn.setAttribute("aria-expanded", String(open));
+            }
+            if (saveBtn) saveBtn.hidden = !open;
+        }
+
+        function showBanner(openPreferences: boolean) {
+            // Le caselle riflettono la scelta già espressa; altrimenti restano
+            // vuote: nessuna categoria opzionale è attiva di default.
+            const current = readConsent();
+            if (analyticsToggle) analyticsToggle.checked = current?.analytics ?? false;
+            if (externalToggle) externalToggle.checked = current?.external ?? false;
+            setPreferencesOpen(openPreferences);
+            banner!.classList.remove("hidden");
+        }
+
+        function decide(analytics: boolean, external: boolean) {
+            const consent = writeConsent(analytics, external);
+            banner!.classList.add("hidden");
+            applyConsent(consent);
+        }
+
+        const existing = readConsent();
+        if (existing) {
+            applyConsent(existing);
+        } else {
+            // Ripulisce eventuali cookie _ga di un consenso v1 non più valido.
+            deleteGaCookies();
+            showBanner(false);
+        }
 
         document
             .getElementById("cookie-accept-all")
-            ?.addEventListener("click", () => {
-                const consent = writeConsent(true);
-                hideBanner(banner);
-                void applyConsent(consent);
-            });
+            ?.addEventListener("click", () => decide(true, true));
 
         document
             .getElementById("cookie-reject-all")
-            ?.addEventListener("click", () => {
-                const consent = writeConsent(false);
-                hideBanner(banner);
-                void applyConsent(consent);
-            });
+            ?.addEventListener("click", () => decide(false, false));
 
-        document
-            .getElementById("cookie-save")
-            ?.addEventListener("click", () => {
-                const consent = writeConsent(Boolean(analyticsToggle?.checked));
-                hideBanner(banner);
-                void applyConsent(consent);
-            });
+        customizeBtn?.addEventListener("click", () => {
+            setPreferencesOpen(true);
+            analyticsToggle?.focus();
+        });
+
+        saveBtn?.addEventListener("click", () =>
+            decide(
+                Boolean(analyticsToggle?.checked),
+                Boolean(externalToggle?.checked),
+            ),
+        );
 
         // Usata dal link "Preferenze cookie" nel footer e dal pulsante nella
-        // pagina Cookie Policy: riapre il banner senza reload di pagina,
-        // pre-selezionando lo stato attuale se già espresso.
-        (window as any).marsReopenCookiePreferences = () => {
-            const current = readConsent();
-            if (analyticsToggle) {
-                analyticsToggle.checked = current?.analytics ?? false;
-            }
-            showBanner(banner);
-        };
+        // pagina Cookie Policy: riapre il banner direttamente sulle categorie.
+        (window as any).marsReopenCookiePreferences = () => showBanner(true);
     }
 
     if (document.readyState === "loading") {

@@ -1,0 +1,124 @@
+---
+// src/components/sections/legal/LegalNoticePage.astro
+//
+// Aviso Legal / Legal notice / Note legali / Impressum (art. 10 LSSI-CE).
+// I dati identificativi arrivano tutti da SITE: un solo punto da aggiornare.
+// La riga del Registro Mercantil compare solo quando SITE.registry è compilato.
+import { LOCALE_META, type Locale } from "../../../i18n/ui";
+import { useTranslations, pathFor } from "../../../i18n/utils";
+import { SITE, CEO, POLICY_EFFECTIVE_DATE } from "../../../config/site";
+
+interface Props {
+    locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const l = t.legalNotice;
+
+const countryName =
+    new Intl.DisplayNames([LOCALE_META[locale].htmlLang], {
+        type: "region",
+    }).of(SITE.country) ?? SITE.country;
+
+type Row = { label: string; value: string; href?: string };
+const rows: Row[] = [
+    { label: l.labels.name, value: SITE.legalName },
+    {
+        label: l.labels.address,
+        value: `${SITE.street}, ${SITE.postalCode} ${SITE.city} (${SITE.region}), ${countryName}`,
+    },
+    { label: l.labels.taxId, value: SITE.vatId },
+    { label: l.labels.vatId, value: SITE.vatIdEU },
+    ...(SITE.registry
+        ? [{ label: l.labels.registry, value: SITE.registry }]
+        : []),
+    {
+        label: l.labels.representative,
+        value: `${SITE.legalRepresentative} (${CEO.jobTitle})`,
+    },
+    { label: l.labels.email, value: SITE.email, href: `mailto:${SITE.email}` },
+    // Numero della carta intestata.
+    {
+        label: l.labels.phone,
+        value: SITE.phoneSecondaryDisplay,
+        href: `tel:${SITE.phoneSecondary}`,
+    },
+];
+---
+
+<section class="border-b border-steel-800 py-20 lg:py-28">
+    <div class="mx-auto max-w-[1400px] px-5 lg:px-10">
+        <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-brand">
+            {l.eyebrow}
+        </p>
+        <h1
+            class="mt-3 max-w-[20ch] text-4xl font-extrabold leading-[1.05] sm:text-5xl lg:text-[3.75rem]"
+        >
+            {l.title}
+        </h1>
+        <p class="mt-6 max-w-[70ch] text-base leading-relaxed text-steel-400">
+            {l.intro}
+        </p>
+        <p class="mt-4 font-mono text-[11px] text-steel-500">
+            {l.updatedLabel}: {POLICY_EFFECTIVE_DATE}
+        </p>
+
+        <div class="mt-14 max-w-[75ch] space-y-14">
+            <div>
+                <h2 class="text-xl font-bold text-steel-50">
+                    {l.ownerHeading}
+                </h2>
+                <dl class="mt-5 divide-y divide-steel-900 border border-steel-800">
+                    {
+                        rows.map((row) => (
+                            <div class="grid gap-1 px-4 py-3 sm:grid-cols-[13rem_1fr] sm:gap-6">
+                                <dt class="font-mono text-[10px] uppercase tracking-widest text-steel-500 sm:pt-1">
+                                    {row.label}
+                                </dt>
+                                <dd class="text-sm text-steel-200">
+                                    {row.href ? (
+                                        <a
+                                            href={row.href}
+                                            class="transition-colors hover:text-brand"
+                                        >
+                                            {row.value}
+                                        </a>
+                                    ) : (
+                                        row.value
+                                    )}
+                                </dd>
+                            </div>
+                        ))
+                    }
+                </dl>
+            </div>
+
+            {
+                l.sections.map((section) => (
+                    <div>
+                        <h2 class="text-xl font-bold text-steel-50">
+                            {section.heading}
+                        </h2>
+                        <div class="mt-3 space-y-3 text-sm leading-relaxed text-steel-400">
+                            {section.body.map((para) => (
+                                <p>{para}</p>
+                            ))}
+                        </div>
+                    </div>
+                ))
+            }
+
+            <p class="border-t border-steel-800 pt-6 text-sm text-steel-400">
+                {l.dataProtectionPre}<a
+                    href={pathFor(locale, "privacy")}
+                    class="text-steel-200 underline hover:text-brand"
+                    >{l.privacyLinkText}</a
+                >{l.dataProtectionMid}<a
+                    href={pathFor(locale, "cookies")}
+                    class="text-steel-200 underline hover:text-brand"
+                    >{l.cookiesLinkText}</a
+                >{l.dataProtectionPost}
+            </p>
+        </div>
+    </div>
+</section>

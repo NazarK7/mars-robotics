@@ -25,25 +25,30 @@ Plant, application and period. Customer names available under NDA only — MA.R.
 
 | Plant | Country | Application | Period |
 |---|---|---|---|
-| Sant'Agata Bolognese | IT | Sealing / PVC | 2018 |
-| Brussels | BE | Sealing / PVC | 2018–2019 |
-| Liverpool | GB | Body-in-white welding | 2018–2021 |
-| Stuttgart | DE | Welding, roller hemming | 2021–2023 |
-| Rastatt | DE | Body-in-white welding | 2023–2025 |
 | Floby | SE | Electric motor assembly | 2025–2026 |
+| Stuttgart | DE | Welding, roller hemming | 2022–2023 |
+| Zwickau | DE | Body-in-white welding | 2021–2022 |
+| Liverpool | GB | Body-in-white welding | 2018–2019 |
+| Sant'Agata Bolognese | IT | Sealing / PVC | 2018 |
+| Brussels | BE | Sealing / PVC | 2017–2019 |
 
 ## Company
 
 - Legal name: MA.R.S. Robotic Systems S.L.
-- Address: Calle José Burguera 37, 46400 Cullera (Valencia), Spain
+- Address: Calle José Burguera 37, P. 1-1, 46400 Cullera (Valencia), Spain
 - Email: info@marsroboticsystems.com
 - Phone: +34 601 367 010
 - CIF: B93254803 / EU VAT: ESB93254803
+- Management: Ciro Capelletta (CEO), in industrial automation since 1997, on-site projects in 9 countries
+- Certified training: ABB, FANUC, KUKA, Cognex
 
 ## Pages
 
 - [Home](https://marsroboticsystems.com/en/)
+- [Services](https://marsroboticsystems.com/en/services/)
+- [About](https://marsroboticsystems.com/en/about/)
 - [Contact](https://marsroboticsystems.com/en/contact/)
 - [Careers](https://marsroboticsystems.com/en/careers/)
 - [Privacy Policy](https://marsroboticsystems.com/en/privacy/)
 - [Cookie Policy](https://marsroboticsystems.com/en/cookie-policy/)
+- [Legal Notice](https://marsroboticsystems.com/en/legal-notice/)

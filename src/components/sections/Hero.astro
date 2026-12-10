@@ -2,7 +2,7 @@
 // src/components/sections/Hero.astro
 import { type Locale } from '../../i18n/ui';
 import { useTranslations, pathFor } from '../../i18n/utils';
-import { DEPLOYMENTS, FOUNDED_YEAR } from '../../config/site';
+import { DEPLOYMENTS, FOUNDED_YEAR, CERTIFIED_TRAINING, cityName } from '../../config/site';
 
 interface Props { locale: Locale; }
 const { locale } = Astro.props;
@@ -26,7 +26,7 @@ const rows = [...DEPLOYMENTS].reverse(); // più recente in cima
 
     <div class="flex flex-col justify-center">
       <p class="mb-6 font-mono text-[11px] uppercase tracking-[0.2em] text-brand">
-        {t.hero.eyebrow}{FOUNDED_YEAR} <span class="text-steel-700">/</span> {t.hero.eyebrowTail}
+        {t.hero.eyebrow}{FOUNDED_YEAR} <span class="text-steel-500">/</span> {t.hero.eyebrowTail}
       </p>
 
       <h1 class="max-w-[16ch] text-4xl font-extrabold leading-[1.05] sm:text-5xl lg:text-[3.75rem]">
@@ -35,6 +35,9 @@ const rows = [...DEPLOYMENTS].reverse(); // più recente in cima
 
       <p class="mt-7 max-w-[58ch] text-base leading-relaxed text-steel-400 sm:text-lg">
         {t.hero.lede}
+      </p>
+      <p class="mt-4 font-mono text-[11px] uppercase tracking-[0.18em] text-steel-500">
+        {t.hero.certifiedTraining}: <span class="text-steel-200">{CERTIFIED_TRAINING.join(' · ')}</span>
       </p>
 
       <div class="mt-10 flex flex-wrap gap-3">
@@ -56,15 +59,15 @@ const rows = [...DEPLOYMENTS].reverse(); // più recente in cima
       <div class="border border-steel-800 bg-steel-900/50 backdrop-blur-sm">
         <div class="flex items-baseline justify-between border-b border-steel-800 px-5 py-3.5">
           <h2 class="font-mono text-[11px] uppercase tracking-[0.18em] text-steel-50">{t.hero.logTitle}</h2>
-          <span class="font-mono text-[11px] text-steel-700">EU</span>
+          <span class="font-mono text-[11px] text-steel-500">EU</span>
         </div>
 
         <table class="w-full border-collapse text-left">
           <thead>
             <tr class="border-b border-steel-800">
-              <th scope="col" class="px-5 py-2 font-mono text-[10px] font-normal uppercase tracking-widest text-steel-700">{t.hero.colPlant}</th>
-              <th scope="col" class="hidden px-3 py-2 font-mono text-[10px] font-normal uppercase tracking-widest text-steel-700 sm:table-cell">{t.hero.colApplication}</th>
-              <th scope="col" class="px-5 py-2 text-right font-mono text-[10px] font-normal uppercase tracking-widest text-steel-700">{t.hero.colPeriod}</th>
+              <th scope="col" class="px-5 py-2 font-mono text-[10px] font-normal uppercase tracking-widest text-steel-500">{t.hero.colPlant}</th>
+              <th scope="col" class="hidden px-3 py-2 font-mono text-[10px] font-normal uppercase tracking-widest text-steel-500 sm:table-cell">{t.hero.colApplication}</th>
+              <th scope="col" class="px-5 py-2 text-right font-mono text-[10px] font-normal uppercase tracking-widest text-steel-500">{t.hero.colPeriod}</th>
             </tr>
           </thead>
           <tbody>
@@ -72,7 +75,7 @@ const rows = [...DEPLOYMENTS].reverse(); // più recente in cima
               <tr class="log-row group border-b border-steel-900 last:border-0 transition-colors hover:bg-steel-800/40"
                   style={`animation-delay:${i * 70}ms`}>
                 <td class="px-5 py-3">
-                  <span class="block text-sm text-steel-50">{d.city}</span>
+                  <span class="block text-sm text-steel-50">{cityName(d.city, locale)}</span>
                   <span class="font-mono text-[10px] tracking-widest text-azure">{d.country}</span>
                   <span class="mt-1 block text-xs text-steel-400 sm:hidden">{t.apps[d.app]}</span>
                 </td>
@@ -85,7 +88,7 @@ const rows = [...DEPLOYMENTS].reverse(); // più recente in cima
           </tbody>
         </table>
       </div>
-      <p class="mt-3 text-xs leading-relaxed text-steel-700">{t.hero.logNote}</p>
+      <p class="mt-3 text-xs leading-relaxed text-steel-500">{t.hero.logNote}</p>
     </div>
   </div>
 </section>

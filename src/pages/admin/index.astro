@@ -2,7 +2,7 @@
 export const prerender = false;
 import "../../styles/global.css";
 import { getDb } from "../../lib/db";
-import { checkSession, unauthorizedRedirect } from "../../lib/admin-auth";
+import { checkSession } from "../../lib/admin-auth";
 
 if (!checkSession(Astro.request)) {
   return unauthorizedRedirect();
@@ -120,7 +120,7 @@ const unreadApplications = applications.filter((a: any) => !a.is_read).length;
                     <form
                       method="POST"
                       action={`/api/admin/contacts/${c.id}/`}
-                      onsubmit="return confirm('Eliminare definitivamente questo messaggio? Operazione non reversibile.')"
+                      data-confirm="Eliminare definitivamente questo messaggio? Operazione non reversibile."
                     >
                       <input type="hidden" name="_action" value="delete" />
                       <button
@@ -211,7 +211,7 @@ const unreadApplications = applications.filter((a: any) => !a.is_read).length;
                     <form
                       method="POST"
                       action={`/api/admin/applications/${a.id}/`}
-                      onsubmit="return confirm('Eliminare definitivamente questa candidatura e il CV allegato? Operazione non reversibile.')"
+                      data-confirm="Eliminare definitivamente questa candidatura e il CV allegato? Operazione non reversibile."
                     >
                       <input type="hidden" name="_action" value="delete" />
                       <button
@@ -229,5 +229,18 @@ const unreadApplications = applications.filter((a: any) => !a.is_read).length;
         </table>
       )
     }
+
+    <script>
+      document
+        .querySelectorAll<HTMLFormElement>("form[data-confirm]")
+        .forEach((form) => {
+          form.addEventListener("submit", (e) => {
+            const message = form.dataset.confirm;
+            if (message && !confirm(message)) {
+              e.preventDefault();
+            }
+          });
+        });
+    </script>
   </body>
 </html>

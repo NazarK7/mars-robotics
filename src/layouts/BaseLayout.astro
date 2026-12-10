@@ -5,7 +5,7 @@ import "../styles/global.css";
 import { LOCALE_META, type Locale } from "../i18n/ui";
 import { alternatesFor, absoluteUrl, pathFor } from "../i18n/utils";
 import type { RouteKey } from "../i18n/routes";
-import { SITE, GA_MEASUREMENT_ID } from "../config/site";
+import { SITE } from "../config/site";
 import JsonLd from "../components/seo/JsonLd.astro";
 import CookieBanner from "../components/CookieBanner.astro";
 
@@ -43,16 +43,14 @@ const fullTitle = `${title} | ${SITE.shortName}`;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <!--
-      Google Consent Mode v2 (Advanced). gtag.js si carica SEMPRE, su ogni
-      pagina: è quello che rende il tag rilevabile dagli strumenti di
-      verifica GA4 e permette il modeling via ping anonimi/cookieless per
-      chi non ha ancora deciso o ha rifiutato. Nessun cookie di Analytics
-      viene scritto finché l'utente non accetta: default "denied" su tutti
-      i segnali, aggiornato da CookieBanner.astro via gtag('consent','update').
-      Ordine non negoziabile: questo blocco resta sopra il tag async
-      sottostante, il default va dichiarato prima che gtag.js processi la coda.
+      Google Consent Mode v2 (Basic). Qui c'è solo lo stub gtag() con tutti
+      i segnali "denied": nessuna richiesta a Google. gtag.js viene scaricato
+      da CookieBanner.astro SOLO dopo il consenso a "Statistiche", insieme a
+      js/config. Lo script Trustpilot segue la stessa logica (categoria
+      "Contenuti esterni"). Il default va dichiarato prima di ogni altro
+      comando gtag: questo blocco resta in cima a <head>.
     -->
-    <script is:inline define:vars={{ gaId: GA_MEASUREMENT_ID }}>
+    <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag() {
         window.dataLayer.push(arguments);
@@ -65,22 +63,7 @@ const fullTitle = `${title} | ${SITE.shortName}`;
         ad_personalization: "denied",
         analytics_storage: "denied",
       });
-
-      gtag("js", new Date());
-      gtag("config", gaId);
     </script>
-    <script
-      is:inline
-      async
-      src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
-    ></script>
-
-    <!-- TrustBox script -->
-    <script
-      type="text/javascript"
-      src="//widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js"
-      async></script>
-    <!-- End TrustBox script -->
 
     <title>{fullTitle}</title>
     <meta name="description" content={description} />

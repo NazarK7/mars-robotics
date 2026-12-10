@@ -3,13 +3,13 @@ import ApplicationForm from "../../components/sections/careers/ApplicationForm.a
 // src/pages/[lang]/[slug].astro
 //
 // Shell di routing condiviso per le pagine di contenuto non-home. Copre
-// contact, privacy, cookies: getStaticPaths fa il flatMap sui routeKey,
+// contact, privacy, cookies, legal, about, careers, services: getStaticPaths fa il flatMap sui routeKey,
 // il routeKey risolto arriva già come prop (zero lookup a runtime), e la
 // sezione da montare è scelta con un semplice switch sul routeKey.
 import { LOCALES, type Locale } from "../../i18n/ui";
 import { ROUTES } from "../../i18n/routes";
 import { useTranslations, absoluteUrl, pathFor } from "../../i18n/utils";
-import { SITE } from "../../config/site";
+import { SITE, CEO } from "../../config/site";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import Header from "../../components/layout/Header.astro";
 import Footer from "../../components/layout/Footer.astro";
@@ -17,6 +17,8 @@ import ContactPage from "../../components/sections/contact/ContactPage.astro";
 import PrivacyPolicyPage from "../../components/sections/legal/PrivacyPolicyPage.astro";
 import CookiePolicyPage from "../../components/sections/legal/CookiePolicyPage.astro";
 import ServicesPage from "../../components/sections/ServicesPage.astro";
+import LegalNoticePage from "../../components/sections/legal/LegalNoticePage.astro";
+import AboutPage from "../../components/sections/AboutPage.astro";
 
 export const SHELL_ROUTE_KEYS = [
   "contact",
@@ -24,6 +26,8 @@ export const SHELL_ROUTE_KEYS = [
   "cookies",
   "careers",
   "services",
+  "legal",
+  "about",
 ] as const;
 type ShellRouteKey = (typeof SHELL_ROUTE_KEYS)[number];
 
@@ -64,6 +68,14 @@ const pageMeta: Record<ShellRouteKey, { title: string; description: string }> =
       title: t.meta.servicesTitle,
       description: t.meta.servicesDescription,
     },
+    legal: {
+      title: t.meta.legalTitle,
+      description: t.meta.legalDescription,
+    },
+    about: {
+      title: t.meta.aboutTitle,
+      description: t.meta.aboutDescription,
+    },
   };
 const { title, description } = pageMeta[routeKey];
 
@@ -85,6 +97,27 @@ const contactPageNode = {
   isPartOf: { "@id": `${SITE.url}/#website` },
   about: { "@id": `${SITE.url}/#organization` },
   inLanguage: locale,
+};
+
+const aboutPageNode = {
+  "@type": "AboutPage",
+  "@id": `${canonical}#aboutpage`,
+  url: canonical,
+  name: title,
+  description,
+  isPartOf: { "@id": `${SITE.url}/#website` },
+  about: { "@id": `${SITE.url}/#organization` },
+  inLanguage: locale,
+};
+
+const ceoNode = {
+  "@type": "Person",
+  "@id": `${SITE.url}/#ceo`,
+  name: CEO.name,
+  jobTitle: CEO.jobTitle,
+  worksFor: { "@id": `${SITE.url}/#organization` },
+  sameAs: [SITE.linkedin],
+  ...(CEO.photo ? { image: `${SITE.url}${CEO.photo}` } : {}),
 };
 
 const serviceNodes = t.servicesPage.items.map((item, i) => ({
@@ -128,7 +161,9 @@ const extraGraph =
     ? [breadcrumb, contactPageNode]
     : routeKey === "services"
       ? [breadcrumb, ...serviceNodes, faqNode]
-      : [breadcrumb];
+      : routeKey === "about"
+        ? [breadcrumb, aboutPageNode, ceoNode]
+        : [breadcrumb];
 
 // Privacy/Cookie non hanno un tipo schema.org dedicato: WebPage (già generato
 // da BaseLayout/JsonLd) + BreadcrumbList bastano e non rischiano di
@@ -156,6 +191,8 @@ const extraGraph =
     {routeKey === "privacy" && <PrivacyPolicyPage locale={locale} />}
     {routeKey === "cookies" && <CookiePolicyPage locale={locale} />}
     {routeKey === "services" && <ServicesPage locale={locale} />}
+    {routeKey === "legal" && <LegalNoticePage locale={locale} />}
+    {routeKey === "about" && <AboutPage locale={locale} />}
     {
       routeKey === "careers" && (
         <section class="border-b border-steel-800 py-20 lg:py-28">

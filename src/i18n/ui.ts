@@ -24,7 +24,10 @@ export const ui = {
       rejectAll: 'Reject non-essential',
       savePreferences: 'Save preferences',
       managePreferences: 'Cookie preferences',
-      body: 'We use only the cookies required to run this site, plus optional traffic statistics. Statistics only activate if you accept them below.',
+      body: 'We use only the cookies required to run this site, plus two optional extras: traffic statistics and the Trustpilot review widget. Neither is activated unless you accept it.',
+      externalLabel: 'External content (Trustpilot)',
+      externalDescription: 'Shows the Trustpilot review widget in the footer. It is loaded from trustpilot.com, which receives your IP address and may set its own cookies.',
+      customize: 'Customise',
       analyticsLabel: 'Statistics (Vercel Analytics & Google Analytics)',
       analyticsDescription: 'Vercel Analytics collects anonymous, aggregated page views with no cookies. Google Analytics sets its own cookies (_ga, _ga_*) to measure visits and traffic sources; this data is processed by Google.',
     },
@@ -48,12 +51,17 @@ export const ui = {
       cookiesDescription: 'Which cookies and similar technologies this site uses, why, and how to manage your consent.',
       servicesTitle: 'Robot Programming & Machine Vision Services',
       servicesDescription: 'On-site robot programming, commissioning, PLC programming and machine vision integration for automotive lines across Europe. ABB, KUKA, FANUC, COMAU, Yaskawa.',
+      aboutTitle: 'About Us \u2014 Robot Programming and Commissioning Specialists',
+      aboutDescription: 'MA.R.S. Robotic Systems S.L.: on-site robot programming and commissioning for automotive manufacturers and Tier-1 suppliers. Experience in industrial automation since 1997, projects in 9 countries.',
+      legalTitle: 'Legal Notice',
+      legalDescription: 'Legal notice of marsroboticsystems.com: company details of MA.R.S. Robotic Systems S.L., intellectual property and terms of use.',
     },
     hero: {
       eyebrow: `On site since ${'\u200B'}`,
       eyebrowTail: 'Cullera (ES) \u2192 Europe',
       title: 'Robot programming and commissioning, on your line.',
-      lede: 'MA.R.S. Robotic Systems sends certified engineers into your plant \u2014 ABB, KUKA, FANUC, COMAU, Yaskawa \u2014 for welding, dispensing, machine vision and PLC integration. We arrive when the line is down and leave when it runs at cycle time.',
+      lede: 'MA.R.S. Robotic Systems brings on-site robot engineering into your plant \u2014 ABB, KUKA, FANUC, COMAU, Yaskawa \u2014 for welding, dispensing, machine vision and PLC integration. We arrive when the line is down and leave when it runs at cycle time.',
+      certifiedTraining: 'Certified training',
       ctaPrimary: 'Request a quote',
       ctaSecondary: 'Work with us',
       logTitle: 'Deployment log',
@@ -210,6 +218,86 @@ export const ui = {
       cookies: 'Cookies', cookiePreferences: 'Cookie preferences',
     },
     notFound: { heading: 'Page not found', body: 'The page you\u2019re looking for doesn\u2019t exist or has moved.', cta: 'Back to homepage' },
+    legalNotice: {
+      eyebrow: 'Legal',
+      title: 'Legal notice',
+      intro: 'In accordance with Article 10 of Spanish Law 34/2002 on Information Society Services and Electronic Commerce (LSSI-CE), the details of the owner of this website are set out below.',
+      updatedLabel: 'Last updated',
+      ownerHeading: 'Website owner',
+      labels: {
+        name: 'Company name',
+        address: 'Registered office',
+        taxId: 'Tax ID (CIF)',
+        vatId: 'EU VAT number',
+        registry: 'Commercial Registry',
+        representative: 'Legal representative',
+        email: 'Email',
+        phone: 'Phone',
+      },
+      sections: [
+        {
+          heading: 'Purpose of this website',
+          body: [
+            'This website presents the technical services of MA.R.S. Robotic Systems S.L. \u2014 on-site robot programming, commissioning, machine vision and PLC programming \u2014 and lets visitors send quote requests and job applications. Using the website is free of charge and does not require registration.',
+          ],
+        },
+        {
+          heading: 'Intellectual and industrial property',
+          body: [
+            'The texts, graphic design, logo and source code of this website belong to MA.R.S. Robotic Systems S.L. or are used under licence. They may not be reproduced, distributed or publicly communicated without prior written permission.',
+            'Names of robot, PLC and machine vision manufacturers are trademarks of their respective owners and are used for descriptive purposes only. MA.R.S. Robotic Systems is an independent service provider and is not affiliated with these manufacturers.',
+          ],
+        },
+        {
+          heading: 'Liability',
+          body: [
+            'We take care to keep the content of this website accurate and up to date, but it is provided for general information and is not a binding offer: the scope, price and timing of each service are agreed in writing for each job. We are not responsible for the content of external websites linked from this site.',
+          ],
+        },
+        {
+          heading: 'Applicable law',
+          body: [
+            'This legal notice is governed by Spanish law.',
+          ],
+        },
+      ],
+      dataProtectionPre: 'Personal data collected through this website is processed as described in ',
+      privacyLinkText: 'our Privacy Policy',
+      dataProtectionMid: ' and ',
+      cookiesLinkText: 'our Cookie Policy',
+      dataProtectionPost: '.',
+    },
+    aboutPage: {
+      title: 'Shop-floor automation, since 1997.',
+      lede: 'MA.R.S. Robotic Systems S.L. is a technical subcontractor based in Cullera, Spain. Automotive manufacturers, Tier-1 suppliers and line integrators bring us in to program, commission and optimise robot cells that are already installed \u2014 on site, across Europe.',
+      facts: {
+        automationSince: 'In industrial automation since',
+        countries: 'Countries with on-site projects',
+        onSiteSince: 'On site as MA.R.S. since',
+        sectors: 'Sectors',
+        sectorsValue: 'Automotive \u00b7 Tier-1',
+      },
+      certifiedTitle: 'Certified training',
+      certifiedBody: 'Manufacturer-certified training on these systems:',
+      ceoEyebrow: 'Management',
+      ceoBio: 'In industrial automation since 1997, with robot programming and commissioning projects for automotive manufacturers and Tier-1 suppliers in nine countries.',
+      ceoLinkedIn: 'LinkedIn profile',
+      principlesTitle: 'How we work',
+      principles: [
+        {
+          name: 'Subcontractor, not vendor',
+          body: 'We do not sell hardware or build lines. We program and commission the equipment your integrator or plant has already installed.',
+        },
+        {
+          name: 'On site, on your line',
+          body: 'Reach, cycle time and safety are validated on the real cell. Offline work is prepared beforehand, then proven on the shop floor.',
+        },
+        {
+          name: 'Discretion by default',
+          body: 'Customer names stay out of our marketing. References are available under NDA.',
+        },
+      ],
+    },
     cookiePolicy: {
       eyebrow: 'Cookies',
       title: 'Cookie Policy',
@@ -225,7 +313,7 @@ export const ui = {
       legalBasis: {
         heading: 'Legal basis and categories',
         body: [
-          'Strictly necessary technologies do not require consent, as they are essential to provide a service you explicitly requested. Everything else \u2014 in our case, analytics \u2014 is only activated after you actively accept it in the cookie banner. You can accept or reject each category with equal ease; nothing is pre-checked in your favour.',
+          'Strictly necessary technologies do not require consent, as they are essential to provide a service you explicitly requested. Everything else \u2014 in our case, analytics and the Trustpilot review widget \u2014 is only activated after you actively accept it in the cookie banner. You can accept or reject each category with equal ease; nothing is pre-checked in your favour.',
         ],
       },
       table: {
@@ -237,6 +325,7 @@ export const ui = {
           { name: 'Vercel Web Analytics', type: 'No cookie set', purpose: 'Aggregated, anonymous traffic statistics', duration: 'Not applicable', consent: 'Grouped under \u201cStatistics\u201d as a precaution, though no personal data or cookie is involved' },
           { name: '_ga', type: 'Cookie, third-party (Google)', purpose: 'Distinguishes visitors for analytics', duration: '\u2248 2 years', consent: 'Required \u2014 Statistics' },
           { name: '_ga_<container-id>', type: 'Cookie, third-party (Google)', purpose: 'Persists analytics session state', duration: '\u2248 2 years', consent: 'Required \u2014 Statistics' },
+          { name: 'Trustpilot widget', type: 'Third-party content (Trustpilot A/S)', purpose: 'Shows the Trustpilot review widget in the footer', duration: 'Set by Trustpilot \u2014 see the Trustpilot cookie policy', consent: 'Required \u2014 External content' },
         ],
       },
       manage: {
@@ -256,7 +345,7 @@ export const ui = {
       controller: {
         heading: 'Data controller',
         body: [
-          'The data controller is MA.R.S. Robotic Systems S.L., with registered office at Calle Jos\u00e9 Burguera 37, 46400 Cullera (Valencia), Spain, CIF B93254803.',
+          'The data controller is MA.R.S. Robotic Systems S.L., with registered office at Calle José Burguera 37, P. 1-1, 46400 Cullera (Valencia), Spain, CIF B93254803.',
           'No Data Protection Officer has been appointed: under Article 37 GDPR and Article 34 of Spanish Organic Law 3/2018 (LOPDGDD), our activity does not fall within the categories for which a DPO is mandatory.',
         ],
       },
@@ -272,6 +361,7 @@ export const ui = {
           { purpose: 'Preventing abuse of the forms (rate limiting)', data: 'Hashed IP address', basis: 'Art. 6(1)(f) GDPR \u2014 legitimate interest in service security' },
           { purpose: 'Administering the site (staff-only area)', data: 'Signed session cookie', basis: 'Art. 6(1)(f) GDPR \u2014 necessary to provide the service you requested (login)' },
           { purpose: 'Website analytics', data: 'Client identifier, browsing behaviour', basis: 'Art. 6(1)(a) GDPR \u2014 consent, given through the cookie banner' },
+          { purpose: 'Showing the Trustpilot review widget', data: 'IP address, browser data', basis: 'Art. 6(1)(a) GDPR \u2014 consent, given through the cookie banner' },
         ],
       },
       sensitiveData: {
@@ -289,6 +379,7 @@ export const ui = {
           { name: 'Sendinblue SAS (Brevo)', role: 'Transactional email notifications', body: 'A French company that processes and stores this data within the EU; no transfer outside the EEA takes place for this purpose.' },
           { name: 'Google Workspace', role: 'Business mailbox (info@ and ciro@marsroboticsystems.com)', body: 'The content of form notifications is also accessible in our own mailbox, hosted on Google Workspace.' },
           { name: 'Google Analytics (Google LLC)', role: 'Website analytics, only if you consent', body: 'Google LLC is certified under the EU-U.S. Data Privacy Framework (Commission Implementing Decision (EU) 2023/1795).' },
+          { name: 'Trustpilot A/S', role: 'Review widget, only if you consent', body: 'A Danish company (Copenhagen). The widget is loaded from trustpilot.com only after you consent to \u201cExternal content\u201d.' },
         ],
       },
       transfers: {
@@ -316,7 +407,7 @@ export const ui = {
           'Restriction \u2014 limit how we use your data in specific circumstances',
           'Portability \u2014 receive data you provided in a structured, commonly used format',
           'Objection \u2014 object to processing based on our legitimate interest',
-          'Withdraw consent \u2014 for analytics, at any time, without affecting past processing',
+          'Withdraw consent \u2014 for analytics and the Trustpilot widget, at any time, without affecting past processing',
         ],
         contact: 'To exercise any of these rights, write to info@marsroboticsystems.com, including proof of identity. You also have the right to lodge a complaint with the Spanish Data Protection Agency (aepd.es) or with the supervisory authority of your own country of residence.',
       },
@@ -363,7 +454,10 @@ export const ui = {
       rejectAll: 'Rechazar no necesarias',
       savePreferences: 'Guardar preferencias',
       managePreferences: 'Preferencias de cookies',
-      body: 'Usamos solo las cookies necesarias para el funcionamiento del sitio, más estadísticas de tráfico opcionales. Las estadísticas solo se activan si las aceptas a continuación.',
+      body: 'Usamos solo las cookies necesarias para el funcionamiento del sitio, más dos extras opcionales: estadísticas de tráfico y el widget de opiniones de Trustpilot. Ninguno se activa si no lo aceptas.',
+      externalLabel: 'Contenido externo (Trustpilot)',
+      externalDescription: 'Muestra el widget de opiniones de Trustpilot en el pie de página. Se carga desde trustpilot.com, que recibe tu dirección IP y puede instalar sus propias cookies.',
+      customize: 'Configurar',
       analyticsLabel: 'Estadísticas (Vercel Analytics y Google Analytics)',
       analyticsDescription: 'Vercel Analytics recoge visitas anónimas y agregadas, sin cookies. Google Analytics instala cookies propias (_ga, _ga_*) para medir visitas y origen del tráfico; estos datos los procesa Google.',
     },
@@ -387,12 +481,17 @@ export const ui = {
       cookiesDescription: 'Qué cookies y tecnologías similares utiliza este sitio, para qué, y cómo gestionar tu consentimiento.',
       servicesTitle: 'Programación de Robots y Visión Artificial — Servicios',
       servicesDescription: 'Programación de robots, puesta en marcha, programación de PLC y visión artificial en planta para líneas de automoción en toda Europa. ABB, KUKA, FANUC, COMAU.',
+      aboutTitle: 'Empresa \u2014 Especialistas en programación y puesta en marcha de robots',
+      aboutDescription: 'MA.R.S. Robotic Systems S.L.: programación y puesta en marcha de robots en planta para fabricantes de automoción y proveedores Tier-1. Experiencia en automatización industrial desde 1997, proyectos en 9 países.',
+      legalTitle: 'Aviso Legal',
+      legalDescription: 'Aviso legal de marsroboticsystems.com: datos identificativos de MA.R.S. Robotic Systems S.L., propiedad intelectual y condiciones de uso.',
     },
     hero: {
       eyebrow: 'En planta desde ',
       eyebrowTail: 'Cullera (ES) \u2192 Europa',
       title: 'Programación y puesta en marcha de robots, en tu línea.',
-      lede: 'MA.R.S. Robotic Systems envía ingenieros certificados a tu planta \u2014 ABB, KUKA, FANUC, COMAU, Yaskawa \u2014 para soldadura, dispensación, visión artificial e integración de PLC. Llegamos con la línea parada y nos vamos cuando produce a tiempo de ciclo.',
+      lede: 'MA.R.S. Robotic Systems lleva la ingeniería robótica a tu planta \u2014 ABB, KUKA, FANUC, COMAU, Yaskawa \u2014 para soldadura, dispensación, visión artificial e integración de PLC. Llegamos con la línea parada y nos vamos cuando produce a tiempo de ciclo.',
+      certifiedTraining: 'Formación certificada',
       ctaPrimary: 'Solicitar presupuesto',
       ctaSecondary: 'Trabaja con nosotros',
       logTitle: 'Registro de intervenciones',
@@ -549,6 +648,86 @@ export const ui = {
       cookies: 'Cookies', cookiePreferences: 'Preferencias de cookies',
     },
     notFound: { heading: 'Página no encontrada', body: 'La página que buscas no existe o se ha movido.', cta: 'Volver al inicio' },
+    legalNotice: {
+      eyebrow: 'Legal',
+      title: 'Aviso legal',
+      intro: 'En cumplimiento del artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE), se facilitan a continuación los datos del titular de este sitio web.',
+      updatedLabel: 'Última actualización',
+      ownerHeading: 'Titular del sitio web',
+      labels: {
+        name: 'Denominación social',
+        address: 'Domicilio social',
+        taxId: 'CIF',
+        vatId: 'NIF-IVA',
+        registry: 'Datos registrales',
+        representative: 'Representante legal',
+        email: 'Correo electrónico',
+        phone: 'Teléfono',
+      },
+      sections: [
+        {
+          heading: 'Objeto del sitio web',
+          body: [
+            'Este sitio web presenta los servicios técnicos de MA.R.S. Robotic Systems S.L. \u2014 programación de robots en planta, puesta en marcha, visión artificial y programación de PLC \u2014 y permite enviar solicitudes de presupuesto y candidaturas. El uso del sitio es gratuito y no requiere registro.',
+          ],
+        },
+        {
+          heading: 'Propiedad intelectual e industrial',
+          body: [
+            'Los textos, el diseño gráfico, el logotipo y el código fuente de este sitio web pertenecen a MA.R.S. Robotic Systems S.L. o se utilizan bajo licencia. No está permitida su reproducción, distribución o comunicación pública sin autorización previa por escrito.',
+            'Los nombres de fabricantes de robots, PLC y visión artificial son marcas de sus respectivos titulares y se citan solo con fines descriptivos. MA.R.S. Robotic Systems es un proveedor de servicios independiente y no está afiliado a estos fabricantes.',
+          ],
+        },
+        {
+          heading: 'Responsabilidad',
+          body: [
+            'Procuramos que el contenido de este sitio sea correcto y esté actualizado, pero tiene carácter meramente informativo y no constituye una oferta vinculante: el alcance, el precio y los plazos de cada servicio se acuerdan por escrito para cada trabajo. No nos hacemos responsables del contenido de los sitios web externos enlazados desde este sitio.',
+          ],
+        },
+        {
+          heading: 'Legislación aplicable',
+          body: [
+            'Este aviso legal se rige por la legislación española.',
+          ],
+        },
+      ],
+      dataProtectionPre: 'Los datos personales recogidos a través de este sitio se tratan según lo descrito en ',
+      privacyLinkText: 'nuestra Política de Privacidad',
+      dataProtectionMid: ' y en ',
+      cookiesLinkText: 'nuestra Política de Cookies',
+      dataProtectionPost: '.',
+    },
+    aboutPage: {
+      title: 'Automatización a pie de línea, desde 1997.',
+      lede: 'MA.R.S. Robotic Systems S.L. es un subcontratista técnico con sede en Cullera (Valencia). Fabricantes de automoción, proveedores Tier-1 e integradores de líneas cuentan con nosotros para programar, poner en marcha y optimizar células robotizadas ya instaladas \u2014 en planta, en toda Europa.',
+      facts: {
+        automationSince: 'En la automatización industrial desde',
+        countries: 'Países con proyectos en planta',
+        onSiteSince: 'En planta como MA.R.S. desde',
+        sectors: 'Sectores',
+        sectorsValue: 'Automoción \u00b7 Tier-1',
+      },
+      certifiedTitle: 'Formación certificada',
+      certifiedBody: 'Formación certificada por el fabricante en estos sistemas:',
+      ceoEyebrow: 'Dirección',
+      ceoBio: 'En la automatización industrial desde 1997, con proyectos de programación y puesta en marcha de robots para fabricantes de automoción y proveedores Tier-1 en nueve países.',
+      ceoLinkedIn: 'Perfil de LinkedIn',
+      principlesTitle: 'Cómo trabajamos',
+      principles: [
+        {
+          name: 'Subcontratista, no vendedor',
+          body: 'No vendemos hardware ni construimos líneas. Programamos y ponemos en marcha los equipos que tu integrador o tu planta ya han instalado.',
+        },
+        {
+          name: 'En planta, en tu línea',
+          body: 'Alcance, tiempo de ciclo y seguridad se validan en la célula real. El trabajo offline se prepara antes y se comprueba a pie de línea.',
+        },
+        {
+          name: 'Discreción por defecto',
+          body: 'Los nombres de nuestros clientes no aparecen en nuestra comunicación. Referencias disponibles bajo NDA.',
+        },
+      ],
+    },
     cookiePolicy: {
       eyebrow: 'Cookies',
       title: 'Política de Cookies',
@@ -564,7 +743,7 @@ export const ui = {
       legalBasis: {
         heading: 'Base jurídica y categorías',
         body: [
-          'Las tecnologías estrictamente necesarias no requieren consentimiento, ya que son imprescindibles para prestar un servicio que has solicitado expresamente. El resto \u2014 en nuestro caso, la analítica \u2014 solo se activa cuando la aceptas de forma activa en el banner de cookies. Puedes aceptar o rechazar cada categoría con la misma facilidad; nada aparece premarcado a tu favor.',
+          'Las tecnologías estrictamente necesarias no requieren consentimiento, ya que son imprescindibles para prestar un servicio que has solicitado expresamente. El resto \u2014 en nuestro caso, la analítica y el widget de opiniones de Trustpilot \u2014 solo se activa cuando la aceptas de forma activa en el banner de cookies. Puedes aceptar o rechazar cada categoría con la misma facilidad; nada aparece premarcado a tu favor.',
         ],
       },
       table: {
@@ -576,6 +755,7 @@ export const ui = {
           { name: 'Vercel Web Analytics', type: 'No instala cookie', purpose: 'Estadísticas de tráfico agregadas y anónimas', duration: 'No aplica', consent: 'Agrupada en \u201cEstadísticas\u201d por precaución, aunque no implica datos personales ni cookies' },
           { name: '_ga', type: 'Cookie, de terceros (Google)', purpose: 'Distingue a los visitantes con fines analíticos', duration: '\u2248 2 años', consent: 'Requerido \u2014 Estadísticas' },
           { name: '_ga_<container-id>', type: 'Cookie, de terceros (Google)', purpose: 'Mantiene el estado de la sesión de analítica', duration: '\u2248 2 años', consent: 'Requerido \u2014 Estadísticas' },
+          { name: 'Widget de Trustpilot', type: 'Contenido de terceros (Trustpilot A/S)', purpose: 'Muestra el widget de opiniones de Trustpilot en el pie de página', duration: 'Definida por Trustpilot \u2014 ver su política de cookies', consent: 'Requerido \u2014 Contenido externo' },
         ],
       },
       manage: {
@@ -595,7 +775,7 @@ export const ui = {
       controller: {
         heading: 'Responsable del tratamiento',
         body: [
-          'El responsable del tratamiento es MA.R.S. Robotic Systems S.L., con domicilio social en Calle José Burguera 37, 46400 Cullera (Valencia), CIF B93254803.',
+          'El responsable del tratamiento es MA.R.S. Robotic Systems S.L., con domicilio social en Calle José Burguera 37, P. 1-1, 46400 Cullera (Valencia), CIF B93254803.',
           'No se ha designado un Delegado de Protección de Datos (DPD): conforme al artículo 37 del RGPD y al artículo 34 de la LOPDGDD, nuestra actividad no se encuentra entre los supuestos de designación obligatoria.',
         ],
       },
@@ -609,6 +789,7 @@ export const ui = {
           { purpose: 'Prevenir abusos en los formularios (rate limiting)', data: 'Dirección IP cifrada (hash)', basis: 'Art. 6.1.f RGPD \u2014 interés legítimo en la seguridad del servicio' },
           { purpose: 'Administrar el sitio (área reservada)', data: 'Cookie de sesión firmada', basis: 'Art. 6.1.f RGPD \u2014 necesario para prestar el servicio solicitado (acceso)' },
           { purpose: 'Analítica del sitio web', data: 'Identificador de cliente, comportamiento de navegación', basis: 'Art. 6.1.a RGPD \u2014 consentimiento, otorgado mediante el banner de cookies' },
+          { purpose: 'Mostrar el widget de opiniones de Trustpilot', data: 'Dirección IP, datos del navegador', basis: 'Art. 6.1.a RGPD \u2014 consentimiento, otorgado mediante el banner de cookies' },
         ],
       },
       sensitiveData: {
@@ -626,6 +807,7 @@ export const ui = {
           { name: 'Sendinblue SAS (Brevo)', role: 'Notificaciones de correo transaccional', body: 'Empresa francesa que procesa y almacena estos datos dentro de la UE; para esta finalidad no existe transferencia fuera del EEE.' },
           { name: 'Google Workspace', role: 'Buzón de correo corporativo (info@ y ciro@marsroboticsystems.com)', body: 'El contenido de las notificaciones de los formularios también es accesible en nuestro propio buzón, alojado en Google Workspace.' },
           { name: 'Google Analytics (Google LLC)', role: 'Analítica del sitio, solo si das tu consentimiento', body: 'Google LLC está certificada bajo el Marco de Privacidad de Datos UE-EE.UU. (Decisión de Ejecución (UE) 2023/1795 de la Comisión).' },
+          { name: 'Trustpilot A/S', role: 'Widget de opiniones, solo si das tu consentimiento', body: 'Empresa danesa (Copenhague). El widget se carga desde trustpilot.com solo después de que aceptes \u201cContenido externo\u201d.' },
         ],
       },
       transfers: {
@@ -653,7 +835,7 @@ export const ui = {
           'Limitación \u2014 restringir el uso de tus datos en circunstancias concretas',
           'Portabilidad \u2014 recibir los datos que nos facilitaste en un formato estructurado y de uso común',
           'Oposición \u2014 oponerte al tratamiento basado en nuestro interés legítimo',
-          'Retirar el consentimiento \u2014 para analítica, en cualquier momento, sin afectar al tratamiento anterior',
+          'Retirar el consentimiento \u2014 para la analítica y el widget de Trustpilot, en cualquier momento, sin afectar al tratamiento anterior',
         ],
         contact: 'Para ejercer cualquiera de estos derechos, escribe a info@marsroboticsystems.com, adjuntando prueba de identidad. También tienes derecho a presentar una reclamación ante la Agencia Española de Protección de Datos (aepd.es) o ante la autoridad de control de tu país de residencia.',
       },
@@ -700,7 +882,10 @@ export const ui = {
       rejectAll: 'Rifiuta non necessari',
       savePreferences: 'Salva preferenze',
       managePreferences: 'Preferenze cookie',
-      body: 'Usiamo solo i cookie necessari al funzionamento del sito, più statistiche di traffico facoltative. Le statistiche si attivano solo se le accetti qui sotto.',
+      body: 'Usiamo solo i cookie necessari al funzionamento del sito, più due extra facoltativi: statistiche di traffico e il widget recensioni di Trustpilot. Nessuno dei due si attiva senza il tuo consenso.',
+      externalLabel: 'Contenuti esterni (Trustpilot)',
+      externalDescription: 'Mostra il widget recensioni di Trustpilot nel footer. Viene caricato da trustpilot.com, che riceve il tuo indirizzo IP e può installare cookie propri.',
+      customize: 'Personalizza',
       analyticsLabel: 'Statistiche (Vercel Analytics e Google Analytics)',
       analyticsDescription: 'Vercel Analytics raccoglie visite anonime e aggregate, senza cookie. Google Analytics installa cookie propri (_ga, _ga_*) per misurare visite e provenienza del traffico; questi dati sono trattati da Google.',
     },
@@ -724,12 +909,17 @@ export const ui = {
       careersDescription: 'MA.R.S. Robotic Systems cerca ingegneri per programmazione robot e messa in servizio in tutta Europa. Invia il tuo CV — esperienza ABB, KUKA, FANUC, COMAU, Yaskawa gradita.',
       servicesTitle: 'Programmazione Robot e Visione Artificiale — Servizi',
       servicesDescription: 'Programmazione robot, messa in servizio, programmazione PLC e visione artificiale in stabilimento per linee automotive in tutta Europa. ABB, KUKA, FANUC, COMAU.',
+      aboutTitle: 'Azienda \u2014 Specialisti in programmazione e messa in servizio robot',
+      aboutDescription: 'MA.R.S. Robotic Systems S.L.: programmazione e messa in servizio robot in stabilimento per costruttori automotive e fornitori Tier-1. Esperienza nell\u2019automazione industriale dal 1997, progetti in 9 paesi.',
+      legalTitle: 'Note Legali',
+      legalDescription: 'Note legali di marsroboticsystems.com: dati identificativi di MA.R.S. Robotic Systems S.L., proprietà intellettuale e condizioni d\u2019uso.',
     },
     hero: {
       eyebrow: 'In linea dal ',
       eyebrowTail: 'Cullera (ES) \u2192 Europa',
       title: 'Programmazione robot e messa in servizio, sulla tua linea.',
-      lede: 'MA.R.S. Robotic Systems porta in stabilimento tecnici certificati \u2014 ABB, KUKA, FANUC, COMAU, Yaskawa \u2014 per saldatura, dispensing, visione artificiale e integrazione PLC. Arriviamo a linea ferma e ripartiamo quando produce a tempo ciclo.',
+      lede: 'MA.R.S. Robotic Systems porta l\u2019ingegneria robotica nel tuo stabilimento \u2014 ABB, KUKA, FANUC, COMAU, Yaskawa \u2014 per saldatura, dispensing, visione artificiale e integrazione PLC. Arriviamo a linea ferma e ripartiamo quando produce a tempo ciclo.',
+      certifiedTraining: 'Formazione certificata',
       ctaPrimary: 'Richiedi un preventivo',
       ctaSecondary: 'Lavora con noi',
       logTitle: 'Registro interventi',
@@ -886,6 +1076,86 @@ export const ui = {
       cookies: 'Cookie', cookiePreferences: 'Preferenze cookie',
     },
     notFound: { heading: 'Pagina non trovata', body: 'La pagina che cerchi non esiste o è stata spostata.', cta: 'Torna alla home' },
+    legalNotice: {
+      eyebrow: 'Note legali',
+      title: 'Note legali',
+      intro: 'Ai sensi dell\u2019articolo 10 della legge spagnola 34/2002 sui servizi della società dell\u2019informazione e il commercio elettronico (LSSI-CE), di seguito sono riportati i dati del titolare di questo sito web.',
+      updatedLabel: 'Ultimo aggiornamento',
+      ownerHeading: 'Titolare del sito',
+      labels: {
+        name: 'Ragione sociale',
+        address: 'Sede legale',
+        taxId: 'CIF (codice fiscale spagnolo)',
+        vatId: 'Partita IVA UE',
+        registry: 'Iscrizione al Registro Mercantil',
+        representative: 'Rappresentante legale',
+        email: 'Email',
+        phone: 'Telefono',
+      },
+      sections: [
+        {
+          heading: 'Finalità del sito',
+          body: [
+            'Questo sito presenta i servizi tecnici di MA.R.S. Robotic Systems S.L. \u2014 programmazione robot in stabilimento, messa in servizio, visione artificiale e programmazione PLC \u2014 e permette di inviare richieste di preventivo e candidature. L\u2019uso del sito è gratuito e non richiede registrazione.',
+          ],
+        },
+        {
+          heading: 'Proprietà intellettuale e industriale',
+          body: [
+            'I testi, la grafica, il logo e il codice sorgente di questo sito appartengono a MA.R.S. Robotic Systems S.L. o sono utilizzati su licenza. Non ne è consentita la riproduzione, distribuzione o comunicazione al pubblico senza autorizzazione scritta preventiva.',
+            'I nomi dei costruttori di robot, PLC e sistemi di visione sono marchi dei rispettivi titolari e sono citati solo a scopo descrittivo. MA.R.S. Robotic Systems è un fornitore di servizi indipendente e non è affiliato a questi costruttori.',
+          ],
+        },
+        {
+          heading: 'Responsabilità',
+          body: [
+            'Ci impegniamo a mantenere i contenuti di questo sito corretti e aggiornati, ma hanno carattere puramente informativo e non costituiscono un\u2019offerta vincolante: perimetro, prezzo e tempi di ogni servizio vengono concordati per iscritto per ciascun lavoro. Non siamo responsabili dei contenuti dei siti esterni collegati da questo sito.',
+          ],
+        },
+        {
+          heading: 'Legge applicabile',
+          body: [
+            'Queste note legali sono regolate dalla legge spagnola.',
+          ],
+        },
+      ],
+      dataProtectionPre: 'I dati personali raccolti tramite questo sito sono trattati come descritto nell\u2019',
+      privacyLinkText: 'Informativa Privacy',
+      dataProtectionMid: ' e nella ',
+      cookiesLinkText: 'Cookie Policy',
+      dataProtectionPost: '.',
+    },
+    aboutPage: {
+      title: 'Automazione a bordo linea, dal 1997.',
+      lede: 'MA.R.S. Robotic Systems S.L. è un subfornitore tecnico con sede a Cullera (Valencia). Costruttori automotive, fornitori Tier-1 e integratori di linea ci chiamano per programmare, mettere in servizio e ottimizzare celle robot già installate \u2014 in stabilimento, in tutta Europa.',
+      facts: {
+        automationSince: 'Nell\u2019automazione industriale dal',
+        countries: 'Paesi con progetti in stabilimento',
+        onSiteSince: 'In stabilimento come MA.R.S. dal',
+        sectors: 'Settori',
+        sectorsValue: 'Automotive \u00b7 Tier-1',
+      },
+      certifiedTitle: 'Formazione certificata',
+      certifiedBody: 'Formazione certificata dal costruttore su questi sistemi:',
+      ceoEyebrow: 'Direzione',
+      ceoBio: 'Nell\u2019automazione industriale dal 1997, con progetti di programmazione e messa in servizio robot per costruttori automotive e fornitori Tier-1 in nove paesi.',
+      ceoLinkedIn: 'Profilo LinkedIn',
+      principlesTitle: 'Come lavoriamo',
+      principles: [
+        {
+          name: 'Subfornitore, non venditore',
+          body: 'Non vendiamo hardware e non costruiamo linee. Programmiamo e mettiamo in servizio gli impianti che il tuo integratore o il tuo stabilimento hanno già installato.',
+        },
+        {
+          name: 'In stabilimento, sulla tua linea',
+          body: 'Raggiungibilità, tempo ciclo e sicurezza si validano sulla cella reale. Il lavoro offline si prepara prima e si verifica a bordo linea.',
+        },
+        {
+          name: 'Riservatezza di default',
+          body: 'I nomi dei clienti restano fuori dalla nostra comunicazione. Referenze disponibili sotto NDA.',
+        },
+      ],
+    },
     cookiePolicy: {
       eyebrow: 'Cookie',
       title: 'Cookie Policy',
@@ -901,7 +1171,7 @@ export const ui = {
       legalBasis: {
         heading: 'Base giuridica e categorie',
         body: [
-          'Le tecnologie strettamente necessarie non richiedono consenso, perché indispensabili per fornire un servizio da te esplicitamente richiesto. Tutto il resto \u2014 nel nostro caso, l\u2019analisi statistica \u2014 si attiva solo quando lo accetti attivamente nel banner cookie. Puoi accettare o rifiutare ciascuna categoria con la stessa facilità; nulla è pre-selezionato a tuo sfavore.',
+          'Le tecnologie strettamente necessarie non richiedono consenso, perché indispensabili per fornire un servizio da te esplicitamente richiesto. Tutto il resto \u2014 nel nostro caso, l\u2019analisi statistica e il widget recensioni di Trustpilot \u2014 si attiva solo quando lo accetti attivamente nel banner cookie. Puoi accettare o rifiutare ciascuna categoria con la stessa facilità; nulla è pre-selezionato a tuo sfavore.',
         ],
       },
       table: {
@@ -913,6 +1183,7 @@ export const ui = {
           { name: 'Vercel Web Analytics', type: 'Nessun cookie installato', purpose: 'Statistiche di traffico aggregate e anonime', duration: 'Non applicabile', consent: 'Raggruppata sotto \u201cStatistiche\u201d per prudenza, pur non comportando dati personali né cookie' },
           { name: '_ga', type: 'Cookie, terze parti (Google)', purpose: 'Distingue i visitatori a fini statistici', duration: '\u2248 2 anni', consent: 'Richiesto \u2014 Statistiche' },
           { name: '_ga_<container-id>', type: 'Cookie, terze parti (Google)', purpose: 'Mantiene lo stato della sessione di analisi', duration: '\u2248 2 anni', consent: 'Richiesto \u2014 Statistiche' },
+          { name: 'Widget Trustpilot', type: 'Contenuto di terze parti (Trustpilot A/S)', purpose: 'Mostra il widget recensioni di Trustpilot nel footer', duration: 'Stabilita da Trustpilot \u2014 vedi la sua cookie policy', consent: 'Richiesto \u2014 Contenuti esterni' },
         ],
       },
       manage: {
@@ -932,7 +1203,7 @@ export const ui = {
       controller: {
         heading: 'Titolare del trattamento',
         body: [
-          'Il Titolare del trattamento è MA.R.S. Robotic Systems S.L., con sede legale in Calle José Burguera 37, 46400 Cullera (Valencia), Spagna, CIF B93254803.',
+          'Il Titolare del trattamento è MA.R.S. Robotic Systems S.L., con sede legale in Calle José Burguera 37, P. 1-1, 46400 Cullera (Valencia), Spagna, CIF B93254803.',
           'Non è stato nominato un Responsabile della Protezione dei Dati (DPO): ai sensi dell\u2019art. 37 GDPR e dell\u2019art. 34 della LOPDGDD spagnola, la nostra attività non rientra tra i casi di nomina obbligatoria.',
         ],
       },
@@ -946,6 +1217,7 @@ export const ui = {
           { purpose: 'Prevenire abusi sui moduli (rate limiting)', data: 'Indirizzo IP sottoposto a hash', basis: 'Art. 6(1)(f) GDPR \u2014 legittimo interesse alla sicurezza del servizio' },
           { purpose: 'Amministrare il sito (area riservata)', data: 'Cookie di sessione firmato', basis: 'Art. 6(1)(f) GDPR \u2014 necessario per fornire il servizio richiesto (accesso)' },
           { purpose: 'Analisi statistica del sito', data: 'Identificativo client, comportamento di navigazione', basis: 'Art. 6(1)(a) GDPR \u2014 consenso, prestato tramite il banner cookie' },
+          { purpose: 'Visualizzazione del widget recensioni Trustpilot', data: 'Indirizzo IP, dati del browser', basis: 'Art. 6(1)(a) GDPR \u2014 consenso, prestato tramite il banner cookie' },
         ],
       },
       sensitiveData: {
@@ -963,6 +1235,7 @@ export const ui = {
           { name: 'Sendinblue SAS (Brevo)', role: 'Notifiche email transazionali', body: 'Società francese che tratta e conserva questi dati all\u2019interno dell\u2019UE; per questa finalità non avviene alcun trasferimento fuori dal SEE.' },
           { name: 'Google Workspace', role: 'Casella di posta aziendale (info@ e ciro@marsroboticsystems.com)', body: 'Il contenuto delle notifiche dei moduli è accessibile anche nella nostra casella di posta, ospitata su Google Workspace.' },
           { name: 'Google Analytics (Google LLC)', role: 'Analisi statistica del sito, solo se presti il consenso', body: 'Google LLC è certificata nell\u2019ambito dell\u2019EU-U.S. Data Privacy Framework (Decisione di esecuzione (UE) 2023/1795 della Commissione).' },
+          { name: 'Trustpilot A/S', role: 'Widget recensioni, solo se presti il consenso', body: 'Società danese (Copenaghen). Il widget viene caricato da trustpilot.com solo dopo il tuo consenso a \u201cContenuti esterni\u201d.' },
         ],
       },
       transfers: {
@@ -990,7 +1263,7 @@ export const ui = {
           'Limitazione \u2014 limitare l\u2019uso dei tuoi dati in circostanze specifiche',
           'Portabilità \u2014 ricevere i dati forniti in un formato strutturato e di uso comune',
           'Opposizione \u2014 opporti al trattamento basato sul nostro legittimo interesse',
-          'Revoca del consenso \u2014 per l\u2019analisi statistica, in ogni momento, senza effetto sul trattamento pregresso',
+          'Revoca del consenso \u2014 per l\u2019analisi statistica e il widget Trustpilot, in ogni momento, senza effetto sul trattamento pregresso',
         ],
         contact: 'Per esercitare uno di questi diritti scrivi a info@marsroboticsystems.com, allegando prova d\u2019identità. Hai inoltre diritto di proporre reclamo all\u2019Agencia Española de Protección de Datos (aepd.es) o all\u2019autorità di controllo del tuo paese di residenza.',
       },
@@ -1037,7 +1310,10 @@ export const ui = {
       rejectAll: 'Nicht notwendige ablehnen',
       savePreferences: 'Einstellungen speichern',
       managePreferences: 'Cookie-Einstellungen',
-      body: 'Wir verwenden nur die für den Betrieb der Website notwendigen Cookies sowie optionale Besucherstatistiken. Die Statistiken werden nur aktiv, wenn Sie ihnen unten zustimmen.',
+      body: 'Wir verwenden nur die für den Betrieb der Website notwendigen Cookies sowie zwei optionale Extras: Besucherstatistiken und das Trustpilot-Bewertungswidget. Beides wird nur aktiv, wenn Sie zustimmen.',
+      externalLabel: 'Externe Inhalte (Trustpilot)',
+      externalDescription: 'Zeigt das Trustpilot-Bewertungswidget in der Fußzeile. Es wird von trustpilot.com geladen; dabei wird Ihre IP-Adresse übermittelt, und Trustpilot kann eigene Cookies setzen.',
+      customize: 'Einstellungen',
       analyticsLabel: 'Statistiken (Vercel Analytics und Google Analytics)',
       analyticsDescription: 'Vercel Analytics erfasst anonyme, aggregierte Seitenaufrufe ohne Cookies. Google Analytics setzt eigene Cookies (_ga, _ga_*), um Besuche und Zugriffsquellen zu messen; diese Daten werden von Google verarbeitet.',
     },
@@ -1061,12 +1337,17 @@ export const ui = {
       cookiesDescription: 'Welche Cookies und ähnliche Technologien diese Website verwendet, wozu, und wie Sie Ihre Einwilligung verwalten.',
       servicesTitle: 'Roboterprogrammierung und Bildverarbeitung — Leistungen',
       servicesDescription: 'Roboterprogrammierung, Inbetriebnahme, SPS-Programmierung und Bildverarbeitung vor Ort für Automotive-Linien in ganz Europa. ABB, KUKA, FANUC, COMAU, Yaskawa.',
+      aboutTitle: 'Unternehmen \u2014 Spezialisten für Roboterprogrammierung und Inbetriebnahme',
+      aboutDescription: 'MA.R.S. Robotic Systems S.L.: Roboterprogrammierung und Inbetriebnahme vor Ort für Automobilhersteller und Tier-1-Zulieferer. Erfahrung in der Industrieautomation seit 1997, Projekte in 9 Ländern.',
+      legalTitle: 'Impressum',
+      legalDescription: 'Impressum von marsroboticsystems.com: Anbieterangaben der MA.R.S. Robotic Systems S.L., Urheberrecht und Nutzungsbedingungen.',
     },
     hero: {
       eyebrow: 'Vor Ort seit ',
       eyebrowTail: 'Cullera (ES) \u2192 Europa',
       title: 'Roboterprogrammierung und Inbetriebnahme \u2013 an Ihrer Linie.',
-      lede: 'MA.R.S. Robotic Systems bringt zertifizierte Ingenieure in Ihr Werk \u2014 ABB, KUKA, FANUC, COMAU, Yaskawa \u2014 für Schweißen, Dosiertechnik, Bildverarbeitung und SPS-Integration. Wir kommen, wenn die Linie steht, und gehen, wenn sie in Taktzeit produziert.',
+      lede: 'MA.R.S. Robotic Systems bringt Robotik-Engineering direkt in Ihr Werk \u2014 ABB, KUKA, FANUC, COMAU, Yaskawa \u2014 für Schweißen, Dosiertechnik, Bildverarbeitung und SPS-Integration. Wir kommen, wenn die Linie steht, und gehen, wenn sie in Taktzeit produziert.',
+      certifiedTraining: 'Zertifizierte Schulungen',
       ctaPrimary: 'Angebot anfordern',
       ctaSecondary: 'Mit uns arbeiten',
       logTitle: 'Einsatzprotokoll',
@@ -1223,6 +1504,86 @@ export const ui = {
       cookies: 'Cookies', cookiePreferences: 'Cookie-Einstellungen',
     },
     notFound: { heading: 'Seite nicht gefunden', body: 'Die gesuchte Seite existiert nicht oder wurde verschoben.', cta: 'Zur Startseite' },
+    legalNotice: {
+      eyebrow: 'Rechtliches',
+      title: 'Impressum',
+      intro: 'Anbieterkennzeichnung für marsroboticsystems.com. Der Anbieter hat seinen Sitz in Spanien; die folgenden Angaben entsprechen Art. 10 des spanischen Gesetzes 34/2002 (LSSI-CE).',
+      updatedLabel: 'Letzte Aktualisierung',
+      ownerHeading: 'Anbieter',
+      labels: {
+        name: 'Firma',
+        address: 'Sitz',
+        taxId: 'Steuernummer (CIF)',
+        vatId: 'USt-IdNr.',
+        registry: 'Registereintrag',
+        representative: 'Vertreten durch',
+        email: 'E-Mail',
+        phone: 'Telefon',
+      },
+      sections: [
+        {
+          heading: 'Zweck dieser Website',
+          body: [
+            'Diese Website stellt die technischen Dienstleistungen der MA.R.S. Robotic Systems S.L. vor \u2014 Roboterprogrammierung vor Ort, Inbetriebnahme, Bildverarbeitung und SPS-Programmierung \u2014 und ermöglicht Angebotsanfragen und Bewerbungen. Die Nutzung ist kostenlos und erfordert keine Registrierung.',
+          ],
+        },
+        {
+          heading: 'Urheber- und Markenrechte',
+          body: [
+            'Texte, Gestaltung, Logo und Quellcode dieser Website gehören der MA.R.S. Robotic Systems S.L. oder werden unter Lizenz genutzt. Vervielfältigung, Verbreitung oder öffentliche Wiedergabe ohne vorherige schriftliche Zustimmung sind nicht gestattet.',
+            'Namen von Roboter-, SPS- und Bildverarbeitungsherstellern sind Marken ihrer jeweiligen Inhaber und werden nur beschreibend verwendet. MA.R.S. Robotic Systems ist ein unabhängiger Dienstleister und mit diesen Herstellern nicht verbunden.',
+          ],
+        },
+        {
+          heading: 'Haftung',
+          body: [
+            'Wir achten darauf, dass die Inhalte dieser Website korrekt und aktuell sind; sie dienen jedoch nur der allgemeinen Information und sind kein verbindliches Angebot: Umfang, Preis und Termine jeder Leistung werden für jeden Auftrag schriftlich vereinbart. Für die Inhalte verlinkter externer Websites übernehmen wir keine Verantwortung.',
+          ],
+        },
+        {
+          heading: 'Anwendbares Recht',
+          body: [
+            'Für dieses Impressum gilt spanisches Recht.',
+          ],
+        },
+      ],
+      dataProtectionPre: 'Personenbezogene Daten, die über diese Website erhoben werden, verarbeiten wir wie in ',
+      privacyLinkText: 'unserer Datenschutzerklärung',
+      dataProtectionMid: ' und ',
+      cookiesLinkText: 'unserer Cookie-Richtlinie',
+      dataProtectionPost: ' beschrieben.',
+    },
+    aboutPage: {
+      title: 'Automatisierung an der Linie, seit 1997.',
+      lede: 'MA.R.S. Robotic Systems S.L. ist ein technischer Subunternehmer mit Sitz in Cullera (Valencia, Spanien). Automobilhersteller, Tier-1-Zulieferer und Linienintegratoren holen uns, um bereits installierte Roboterzellen zu programmieren, in Betrieb zu nehmen und zu optimieren \u2014 vor Ort, in ganz Europa.',
+      facts: {
+        automationSince: 'In der Industrieautomation seit',
+        countries: 'Länder mit Projekten vor Ort',
+        onSiteSince: 'Als MA.R.S. vor Ort seit',
+        sectors: 'Branchen',
+        sectorsValue: 'Automotive \u00b7 Tier-1',
+      },
+      certifiedTitle: 'Zertifizierte Schulungen',
+      certifiedBody: 'Vom Hersteller zertifizierte Schulungen für diese Systeme:',
+      ceoEyebrow: 'Geschäftsführung',
+      ceoBio: 'Seit 1997 in der Industrieautomation, mit Projekten zur Roboterprogrammierung und Inbetriebnahme für Automobilhersteller und Tier-1-Zulieferer in neun Ländern.',
+      ceoLinkedIn: 'LinkedIn-Profil',
+      principlesTitle: 'Wie wir arbeiten',
+      principles: [
+        {
+          name: 'Subunternehmer, kein Verkäufer',
+          body: 'Wir verkaufen keine Hardware und bauen keine Linien. Wir programmieren die Anlagen, die Ihr Integrator oder Ihr Werk bereits installiert hat, und nehmen sie in Betrieb.',
+        },
+        {
+          name: 'Vor Ort, an Ihrer Linie',
+          body: 'Reichweite, Taktzeit und Sicherheit werden an der realen Zelle validiert. Offline-Arbeit wird vorab vorbereitet und an der Linie bestätigt.',
+        },
+        {
+          name: 'Diskretion als Standard',
+          body: 'Kundennamen bleiben aus unserer Kommunikation heraus. Referenzen auf Anfrage unter NDA.',
+        },
+      ],
+    },
     cookiePolicy: {
       eyebrow: 'Cookies',
       title: 'Cookie-Richtlinie',
@@ -1238,7 +1599,7 @@ export const ui = {
       legalBasis: {
         heading: 'Rechtsgrundlage und Kategorien',
         body: [
-          'Unbedingt erforderliche Technologien bedürfen keiner Einwilligung, da sie zur Erbringung eines von Ihnen ausdrücklich angeforderten Dienstes notwendig sind. Alles Übrige \u2014 in unserem Fall die Statistik \u2014 wird erst aktiv, nachdem Sie es im Cookie-Banner aktiv akzeptiert haben. Sie können jede Kategorie mit gleicher Leichtigkeit annehmen oder ablehnen; nichts ist zu Ihren Ungunsten vorausgewählt.',
+          'Unbedingt erforderliche Technologien bedürfen keiner Einwilligung, da sie zur Erbringung eines von Ihnen ausdrücklich angeforderten Dienstes notwendig sind. Alles Übrige \u2014 in unserem Fall die Statistik und das Trustpilot-Bewertungswidget \u2014 wird erst aktiv, nachdem Sie es im Cookie-Banner aktiv akzeptiert haben. Sie können jede Kategorie mit gleicher Leichtigkeit annehmen oder ablehnen; nichts ist zu Ihren Ungunsten vorausgewählt.',
         ],
       },
       table: {
@@ -1250,6 +1611,7 @@ export const ui = {
           { name: 'Vercel Web Analytics', type: 'Kein Cookie gesetzt', purpose: 'Aggregierte, anonyme Zugriffsstatistiken', duration: 'Nicht zutreffend', consent: 'Vorsorglich unter \u201eStatistik\u201c eingeordnet, obwohl keine personenbezogenen Daten oder Cookies betroffen sind' },
           { name: '_ga', type: 'Cookie, Drittanbieter (Google)', purpose: 'Unterscheidet Besucher für die Statistik', duration: '\u2248 2 Jahre', consent: 'Erforderlich \u2014 Statistik' },
           { name: '_ga_<container-id>', type: 'Cookie, Drittanbieter (Google)', purpose: 'Speichert den Statistik-Sitzungsstatus', duration: '\u2248 2 Jahre', consent: 'Erforderlich \u2014 Statistik' },
+          { name: 'Trustpilot-Widget', type: 'Inhalt eines Drittanbieters (Trustpilot A/S)', purpose: 'Zeigt das Trustpilot-Bewertungswidget in der Fußzeile', duration: 'Von Trustpilot festgelegt \u2014 siehe deren Cookie-Richtlinie', consent: 'Erforderlich \u2014 Externe Inhalte' },
         ],
       },
       manage: {
@@ -1269,7 +1631,7 @@ export const ui = {
       controller: {
         heading: 'Verantwortlicher',
         body: [
-          'Verantwortlicher im Sinne der DSGVO ist MA.R.S. Robotic Systems S.L. mit Sitz in Calle José Burguera 37, 46400 Cullera (Valencia), Spanien, CIF B93254803.',
+          'Verantwortlicher im Sinne der DSGVO ist MA.R.S. Robotic Systems S.L. mit Sitz in Calle José Burguera 37, P. 1-1, 46400 Cullera (Valencia), Spanien, CIF B93254803.',
           'Es wurde kein Datenschutzbeauftragter bestellt: Gemäß Art. 37 DSGVO und Art. 34 des spanischen LOPDGDD fällt unsere Tätigkeit nicht unter die Fälle einer verpflichtenden Bestellung.',
         ],
       },
@@ -1283,6 +1645,7 @@ export const ui = {
           { purpose: 'Missbrauchsschutz bei den Formularen (Rate Limiting)', data: 'Gehashte IP-Adresse', basis: 'Art. 6 Abs. 1 lit. f DSGVO \u2014 berechtigtes Interesse an der Sicherheit des Dienstes' },
           { purpose: 'Verwaltung der Website (interner Bereich)', data: 'Signiertes Sitzungscookie', basis: 'Art. 6 Abs. 1 lit. f DSGVO \u2014 erforderlich zur Bereitstellung des angeforderten Dienstes (Login)' },
           { purpose: 'Website-Statistik', data: 'Client-Kennung, Nutzungsverhalten', basis: 'Art. 6 Abs. 1 lit. a DSGVO \u2014 Einwilligung über das Cookie-Banner' },
+          { purpose: 'Anzeige des Trustpilot-Bewertungswidgets', data: 'IP-Adresse, Browserdaten', basis: 'Art. 6 Abs. 1 lit. a DSGVO \u2014 Einwilligung über das Cookie-Banner' },
         ],
       },
       sensitiveData: {
@@ -1300,6 +1663,7 @@ export const ui = {
           { name: 'Sendinblue SAS (Brevo)', role: 'Transaktionale E-Mail-Benachrichtigungen', body: 'Ein französisches Unternehmen, das diese Daten innerhalb der EU verarbeitet und speichert; für diesen Zweck findet keine Übermittlung außerhalb des EWR statt.' },
           { name: 'Google Workspace', role: 'Geschäftliches Postfach (info@ und ciro@marsroboticsystems.com)', body: 'Der Inhalt der Formularbenachrichtigungen ist auch in unserem eigenen, bei Google Workspace gehosteten Postfach einsehbar.' },
           { name: 'Google Analytics (Google LLC)', role: 'Website-Statistik, nur bei Einwilligung', body: 'Google LLC ist im Rahmen des EU-U.S. Data Privacy Framework zertifiziert (Durchführungsbeschluss (EU) 2023/1795 der Kommission).' },
+          { name: 'Trustpilot A/S', role: 'Bewertungswidget, nur bei Einwilligung', body: 'Ein dänisches Unternehmen (Kopenhagen). Das Widget wird erst nach Ihrer Einwilligung in \u201eExterne Inhalte\u201c von trustpilot.com geladen.' },
         ],
       },
       transfers: {
@@ -1327,7 +1691,7 @@ export const ui = {
           'Einschränkung \u2014 Einschränkung der Verarbeitung Ihrer Daten unter bestimmten Umständen',
           'Datenübertragbarkeit \u2014 Erhalt der von Ihnen bereitgestellten Daten in einem strukturierten, gängigen Format',
           'Widerspruch \u2014 Widerspruch gegen eine auf unser berechtigtes Interesse gestützte Verarbeitung',
-          'Widerruf der Einwilligung \u2014 für die Statistik, jederzeit, ohne Auswirkung auf die bisherige Verarbeitung',
+          'Widerruf der Einwilligung \u2014 für die Statistik und das Trustpilot-Widget, jederzeit, ohne Auswirkung auf die bisherige Verarbeitung',
         ],
         contact: 'Zur Ausübung dieser Rechte schreiben Sie an info@marsroboticsystems.com und fügen Sie einen Identitätsnachweis bei. Sie haben zudem das Recht, sich bei der spanischen Datenschutzbehörde (aepd.es) oder bei der Aufsichtsbehörde Ihres Wohnsitzlandes zu beschweren.',
       },

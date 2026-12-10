@@ -35,7 +35,9 @@ const graph = {
         addressRegion: SITE.region,
         addressCountry: SITE.country,
       },
-      sameAs: [SITE.linkedin],
+      // sameAs = stessa entità: solo la pagina aziendale. Il profilo personale
+      // del CEO sta nel nodo Person della pagina About.
+      ...(SITE.linkedinCompany ? { sameAs: [SITE.linkedinCompany] } : {}),
       areaServed: ['ES', 'DE', 'IT', 'FR', 'GB', 'SE', 'BE', 'NL', 'PL', 'CZ', 'AT', 'PT', 'HU', 'SK', 'RO'],
       knowsAbout: [
         'Industrial robot programming', 'Robot commissioning', 'Machine vision',

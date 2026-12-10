@@ -1,6 +1,6 @@
 ---
 // src/components/layout/Footer.astro
-import { type Locale } from "../../i18n/ui";
+import { LOCALE_META, type Locale } from "../../i18n/ui";
 import { useTranslations, pathFor } from "../../i18n/utils";
 import { SLUG_ROUTE_KEYS } from "../../i18n/routes";
 import { SITE } from "../../config/site";
@@ -11,6 +11,10 @@ interface Props {
 const { locale } = Astro.props;
 const t = useTranslations(locale);
 const year = new Date().getFullYear();
+// Pagina aziendale se esiste, altrimenti il profilo del CEO.
+const linkedinHref = SITE.linkedinCompany ?? SITE.linkedin;
+// Trustpilot vuole il formato xx-XX.
+const trustpilotLocale = LOCALE_META[locale].ogLocale.replace("_", "-");
 ---
 
 <footer class="border-t border-steel-800 bg-steel-950">
@@ -42,7 +46,7 @@ const year = new Date().getFullYear();
 
       <nav aria-label={t.footer.sections}>
         <h2
-          class="mb-4 font-mono text-[11px] uppercase tracking-[0.2em] text-steel-700"
+          class="mb-4 font-mono text-[11px] uppercase tracking-[0.2em] text-steel-500"
         >
           {t.footer.sections}
         </h2>
@@ -64,7 +68,7 @@ const year = new Date().getFullYear();
 
       <div>
         <h2
-          class="mb-4 font-mono text-[11px] uppercase tracking-[0.2em] text-steel-700"
+          class="mb-4 font-mono text-[11px] uppercase tracking-[0.2em] text-steel-500"
         >
           {t.contact.eyebrow}
         </h2>
@@ -85,7 +89,7 @@ const year = new Date().getFullYear();
                 >
                   {SITE.phoneDisplay}
                 </a>
-                <span class="ml-1 text-xs text-steel-700"
+                <span class="ml-1 text-xs text-steel-500"
                   >({SITE.phoneOwner})</span
                 >
               </span>
@@ -96,7 +100,7 @@ const year = new Date().getFullYear();
                 >
                   {SITE.phoneSecondaryDisplay}
                 </a>
-                <span class="ml-1 text-xs text-steel-700"
+                <span class="ml-1 text-xs text-steel-500"
                   >({SITE.phoneSecondaryOwner})</span
                 >
               </span>
@@ -104,7 +108,7 @@ const year = new Date().getFullYear();
           </li>
           <li>
             <a
-              href={SITE.linkedin}
+              href={linkedinHref}
               rel="noopener me"
               target="_blank"
               class="text-steel-400 transition-colors hover:text-brand"
@@ -154,10 +158,14 @@ const year = new Date().getFullYear();
           >
         </li>
       </ul>
-      <!-- TrustBox widget - Review Collector -->
+      <!--
+        TrustBox widget - Review Collector. Lo script Trustpilot lo carica
+        CookieBanner.astro solo con il consenso a "Contenuti esterni";
+        senza consenso resta visibile solo il link qui dentro.
+      -->
       <div
         class="trustpilot-widget"
-        data-locale="en-US"
+        data-locale={trustpilotLocale}
         data-template-id="56278e9abfbbba0bdcd568bc"
         data-businessunit-id="6a85b3a1fbe2cbb67cff4253"
         data-style-height="52px"
@@ -167,7 +175,9 @@ const year = new Date().getFullYear();
         <a
           href="https://www.trustpilot.com/review/marsroboticsystems.com"
           target="_blank"
-          rel="noopener">Trustpilot</a
+          rel="noopener"
+          class="font-mono text-[11px] text-steel-400 hover:text-brand"
+          >Trustpilot</a
         >
       </div>
       <!-- End TrustBox widget -->
