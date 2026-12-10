@@ -3,6 +3,7 @@ import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 import vercel from '@astrojs/vercel';
+import securityHeaders from './src/integrations/security-headers.mjs';
 
 export default defineConfig({
   site: 'https://marsroboticsystems.com',
@@ -26,6 +27,8 @@ export default defineConfig({
       },
       filter: (page) => !page.includes('/admin') && !page.includes('/thank-you'),
     }),
+    // Dopo l'adapter: scrive gli header di sicurezza nel config.json di Vercel.
+    securityHeaders(),
   ],
   vite: {
     plugins: [tailwindcss()],

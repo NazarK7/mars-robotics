@@ -5,8 +5,11 @@ import { del } from '@vercel/blob';
 import { getDb } from '../../../lib/db';
 
 export const GET: APIRoute = async ({ request }) => {
+  // Senza CRON_SECRET il confronto sarebbe con "Bearer undefined": chiunque
+  // potrebbe avviare la pulizia. Variabile mancante = sempre rifiutato.
+  const secret = process.env.CRON_SECRET;
   const authHeader = request.headers.get('authorization');
-  if (authHeader !== `Bearer ${process.env.CRON_SECRET}`) {
+  if (!secret || authHeader !== `Bearer ${secret}`) {
     return new Response('Unauthorized', { status: 401 });
   }
 

@@ -1,6 +1,7 @@
 import JSZip from 'jszip';
+import { CV_MAX_MB } from '../config/forms';
 
-const MAX_SIZE_BYTES = 5 * 1024 * 1024;
+const MAX_SIZE_BYTES = CV_MAX_MB * 1024 * 1024;
 const SUSPICIOUS_PDF_TOKENS = ['/JavaScript', '/JS', '/OpenAction', '/Launch', '/AA'];
 
 export interface ValidatedFile {

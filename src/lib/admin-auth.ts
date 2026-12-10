@@ -14,12 +14,32 @@ const SESSION_COOKIE = 'mars_admin_session';
 const SESSION_DURATION_MS = 8 * 60 * 60 * 1000; // 8 ore
 const REQUIRED_ENV = ['ADMIN_PASSWORD', 'SESSION_SECRET', 'DATABASE_URL', 'IP_HASH_SECRET'] as const;
 
+/** CSP dell'area admin: solo risorse del sito stesso, nessuna connessione
+ *  esterna (un eventuale script iniettato non potrebbe inviare dati altrove),
+ *  niente framing. Solo in produzione: in dev Vite usa websocket e script propri. */
+const ADMIN_CSP = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data:",
+  "font-src 'self'",
+  "connect-src 'self'",
+  "frame-ancestors 'none'",
+  "form-action 'self'",
+  "base-uri 'none'",
+  "object-src 'none'",
+].join('; ');
+
 /** Header di ogni risposta dell'area admin: contiene dati personali, quindi
- *  niente cache (browser, CDN) e niente indicizzazione. */
-export const ADMIN_HEADERS = {
+ *  niente cache (browser, CDN), niente indicizzazione, niente framing e
+ *  nessun Referer verso altri siti. */
+export const ADMIN_HEADERS: Record<string, string> = {
   'Cache-Control': 'no-store',
   'X-Robots-Tag': 'noindex, nofollow',
-} as const;
+  'X-Frame-Options': 'DENY',
+  'Referrer-Policy': 'no-referrer',
+  ...(isDev ? {} : { 'Content-Security-Policy': ADMIN_CSP }),
+};
 
 /** false se manca una variabile d'ambiente: il login mostra un errore chiaro
  *  invece di un 500. I nomi mancanti finiscono nei log di Vercel, non in pagina. */
