@@ -3,7 +3,6 @@
 //
 // Aviso Legal / Legal notice / Note legali / Impressum (art. 10 LSSI-CE).
 // I dati identificativi arrivano tutti da SITE: un solo punto da aggiornare.
-// La riga del Registro Mercantil compare solo quando SITE.registry è compilato.
 import { LOCALE_META, type Locale } from "../../../i18n/ui";
 import { useTranslations, pathFor } from "../../../i18n/utils";
 import { SITE, CEO, POLICY_EFFECTIVE_DATE } from "../../../config/site";
@@ -29,19 +28,16 @@ const rows: Row[] = [
     },
     { label: l.labels.taxId, value: SITE.vatId },
     { label: l.labels.vatId, value: SITE.vatIdEU },
-    ...(SITE.registry
-        ? [{ label: l.labels.registry, value: SITE.registry }]
-        : []),
     {
         label: l.labels.representative,
         value: `${SITE.legalRepresentative} (${CEO.jobTitle})`,
     },
     { label: l.labels.email, value: SITE.email, href: `mailto:${SITE.email}` },
-    // Numero della carta intestata.
+    // Numero diretto di Ciro (contatto principale).
     {
         label: l.labels.phone,
-        value: SITE.phoneSecondaryDisplay,
-        href: `tel:${SITE.phoneSecondary}`,
+        value: SITE.phoneDisplay,
+        href: `tel:${SITE.phone}`,
     },
 ];
 ---

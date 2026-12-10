@@ -1,24 +1,42 @@
+// src/pages/api/admin/login.ts
 export const prerender = false;
 
 import type { APIRoute } from 'astro';
 import { getDb } from '../../../lib/db';
-import { checkRateLimit, getClientIp, hashIp } from '../../../lib/rate-limit';
-import { checkPassword, createSessionCookie } from '../../../lib/admin-auth';
+import { getClientIp, hashIp, isRateLimited, recordAttempt } from '../../../lib/rate-limit';
+import {
+  adminRedirect,
+  checkPassword,
+  createSessionCookie,
+  isAdminConfigured,
+} from '../../../lib/admin-auth';
+
+const ENDPOINT = 'admin_login';
 
 export const POST: APIRoute = async ({ request }) => {
-    const formData = await request.formData();
-    const password = String(formData.get('password') ?? '');
+  if (!isAdminConfigured()) return adminRedirect('/admin/login/?error=config');
 
-    const sql = getDb();
-    const ipHash = hashIp(getClientIp(request));
-    const allowed = await checkRateLimit(sql, ipHash, 'admin_login');
+  const formData = await request.formData();
+  const password = String(formData.get('password') ?? '');
 
-    if (!allowed || !checkPassword(password)) {
-        return new Response(null, { status: 302, headers: { Location: '/admin/login/?error=1' } });
+  const sql = getDb();
+  const ipHash = hashIp(getClientIp(request));
+
+  // Contano solo i tentativi falliti: un login riuscito non deve consumare
+  // il limite (prima Ciro si bloccava da solo dopo 5 accessi in un'ora).
+  // Senza database il limite non è verificabile: accesso negato.
+  try {
+    if (await isRateLimited(sql, ipHash, ENDPOINT)) {
+      return adminRedirect('/admin/login/?error=rate');
     }
+    if (!checkPassword(password)) {
+      await recordAttempt(sql, ipHash, ENDPOINT);
+      return adminRedirect('/admin/login/?error=password');
+    }
+  } catch (err) {
+    console.error('Login admin: database non raggiungibile', err);
+    return adminRedirect('/admin/login/?error=db');
+  }
 
-    return new Response(null, {
-        status: 302,
-        headers: { Location: '/admin/', 'Set-Cookie': createSessionCookie() },
-    });
+  return adminRedirect('/admin/', { 'Set-Cookie': createSessionCookie() });
 };

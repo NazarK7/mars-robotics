@@ -1,246 +1,371 @@
 ---
+// src/pages/admin/index.astro
+// Pannello di Ciro: richieste di contatto e candidature (con CV) arrivate dai
+// form del sito. Accesso con password, sessione di 8 ore (lib/admin-auth.ts).
 export const prerender = false;
 import "../../styles/global.css";
+import Favicons from "../../components/seo/Favicons.astro";
+import SubmissionCard from "../../components/admin/SubmissionCard.astro";
+import { SITE } from "../../config/site";
 import { getDb } from "../../lib/db";
-import { checkSession } from "../../lib/admin-auth";
+import { ADMIN_HEADERS, checkSession, unauthorizedRedirect } from "../../lib/admin-auth";
 
 if (!checkSession(Astro.request)) {
-  return unauthorizedRedirect();
+    return unauthorizedRedirect();
 }
 
-Astro.response.headers.set("X-Robots-Tag", "noindex, nofollow");
+for (const [name, value] of Object.entries(ADMIN_HEADERS)) {
+    Astro.response.headers.set(name, value);
+}
 
-const cvDeleteFailed =
-  Astro.url.searchParams.get("error") === "cv_delete_failed";
+interface ContactRow {
+    id: string | number;
+    locale: string;
+    name: string;
+    email: string | null;
+    phone: string | null;
+    company: string | null;
+    message: string;
+    is_read: boolean;
+    created_at: string | Date;
+}
 
-const sql = getDb();
-const contacts = await sql`
-  SELECT id, locale, name, email, phone, company, message, is_read, created_at
-  FROM contact_submissions ORDER BY is_read ASC, created_at DESC LIMIT 200
-`;
-const applications = await sql`
-  SELECT id, locale, name, email, phone, message, cv_original_filename, is_read, created_at
-  FROM job_applications ORDER BY is_read ASC, created_at DESC LIMIT 200
-`;
+interface ApplicationRow {
+    id: string | number;
+    locale: string;
+    name: string;
+    email: string | null;
+    phone: string | null;
+    message: string | null;
+    cv_original_filename: string;
+    cv_size_bytes: number | string | null;
+    is_read: boolean;
+    created_at: string | Date;
+}
 
-const unreadContacts = contacts.filter((c: any) => !c.is_read).length;
-const unreadApplications = applications.filter((a: any) => !a.is_read).length;
+interface Counts {
+    contacts_total: number;
+    contacts_unread: number;
+    applications_total: number;
+    applications_unread: number;
+}
+
+const LIST_LIMIT = 200;
+// Deve corrispondere a api/cron/cleanup.ts e alla privacy policy.
+const RETENTION_MONTHS = 12;
+
+const onlyUnread = Astro.url.searchParams.get("filtro") === "non-letti";
+const returnTo = `${Astro.url.pathname}${Astro.url.search}`;
+
+const FLASH: Record<string, { tone: "ok" | "error"; text: string }> = {
+    contact_deleted: { tone: "ok", text: "Messaggio eliminato." },
+    application_deleted: { tone: "ok", text: "Candidatura e CV eliminati." },
+    cv_delete_failed: {
+        tone: "error",
+        text: "Eliminazione del CV dallo storage non riuscita: la candidatura non è stata rimossa. Riprova tra qualche minuto.",
+    },
+};
+const flash = FLASH[Astro.url.searchParams.get("done") ?? ""];
+
+let contacts: ContactRow[] = [];
+let applications: ApplicationRow[] = [];
+let counts: Counts = {
+    contacts_total: 0,
+    contacts_unread: 0,
+    applications_total: 0,
+    applications_unread: 0,
+};
+let dbError = false;
+
+try {
+    const sql = getDb();
+    const [contactRows, applicationRows, countRows] = await Promise.all([
+        sql`
+            SELECT id, locale, name, email, phone, company, message, is_read, created_at
+            FROM contact_submissions
+            WHERE (NOT ${onlyUnread}::boolean OR NOT is_read)
+            ORDER BY created_at DESC
+            LIMIT ${LIST_LIMIT}
+        `,
+        sql`
+            SELECT id, locale, name, email, phone, message, cv_original_filename,
+                   cv_size_bytes, is_read, created_at
+            FROM job_applications
+            WHERE (NOT ${onlyUnread}::boolean OR NOT is_read)
+            ORDER BY created_at DESC
+            LIMIT ${LIST_LIMIT}
+        `,
+        sql`
+            SELECT
+                (SELECT count(*) FROM contact_submissions)::int AS contacts_total,
+                (SELECT count(*) FROM contact_submissions WHERE NOT is_read)::int AS contacts_unread,
+                (SELECT count(*) FROM job_applications)::int AS applications_total,
+                (SELECT count(*) FROM job_applications WHERE NOT is_read)::int AS applications_unread
+        `,
+    ]);
+    contacts = contactRows as ContactRow[];
+    applications = applicationRows as ApplicationRow[];
+    counts = countRows[0] as Counts;
+} catch (err) {
+    console.error("Pannello admin: lettura dal database fallita", err);
+    dbError = true;
+}
+
+const totalUnread = counts.contacts_unread + counts.applications_unread;
+
+function formatSize(bytes: ApplicationRow["cv_size_bytes"]): string {
+    const n = Number(bytes);
+    if (!Number.isFinite(n) || n <= 0) return "";
+    return n < 1024 * 1024 ? `${Math.max(1, Math.round(n / 1024))} KB` : `${(n / 1024 / 1024).toFixed(1)} MB`;
+}
+
+function fileType(filename: string): string {
+    return filename.split(".").pop()?.toUpperCase() ?? "";
+}
+
+const sections = [
+    {
+        id: "contacts",
+        title: "Contatti e preventivi",
+        total: counts.contacts_total,
+        unread: counts.contacts_unread,
+        unreadLabel: (n: number) => (n === 1 ? "1 nuovo" : `${n} nuovi`),
+        empty: onlyUnread ? "Nessun messaggio da leggere." : "Nessun messaggio ricevuto.",
+        shown: contacts.length,
+    },
+    {
+        id: "applications",
+        title: "Candidature",
+        total: counts.applications_total,
+        unread: counts.applications_unread,
+        unreadLabel: (n: number) => (n === 1 ? "1 nuova" : `${n} nuove`),
+        empty: onlyUnread ? "Nessuna candidatura da leggere." : "Nessuna candidatura ricevuta.",
+        shown: applications.length,
+    },
+] as const;
+
+const pill =
+    "inline-flex items-center gap-2 border px-3 py-1.5 font-mono text-[11px] uppercase tracking-wider transition-colors";
 ---
 
 <!doctype html>
 <html lang="it">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex, nofollow" />
-    <title>Admin — MA.R.S.</title>
-    <link rel="stylesheet" href="/styles/global.css" />
-  </head>
-  <body class="bg-steel-950 p-8 font-mono text-sm text-steel-50">
-    <div class="mb-8 flex items-center justify-between">
-      <h1 class="font-display text-2xl">Pannello richieste</h1>
-      <form method="POST" action="/api/admin/logout/">
-        <button
-          type="submit"
-          class="border border-steel-700 px-4 py-2 text-xs uppercase tracking-wider text-steel-400 hover:border-brand hover:text-brand"
-        >
-          Esci
-        </button>
-      </form>
-    </div>
-
-    {
-      cvDeleteFailed && (
-        <p class="mb-8 border border-danger/40 bg-danger/10 p-3 text-xs text-steel-200">
-          Eliminazione del CV su storage fallita. La candidatura non è stata
-          rimossa: riprova.
-        </p>
-      )
-    }
-
-    <h2
-      class="mb-3 flex items-center gap-3 text-xs uppercase tracking-widest text-brand"
-    >
-      Contatti / preventivi
-      {
-        unreadContacts > 0 && (
-          <span class="border border-brand/50 px-2 py-0.5 text-[11px] text-brand">
-            {unreadContacts} non lett{unreadContacts === 1 ? "o" : "i"}
-          </span>
-        )
-      }
-    </h2>
-
-    {
-      contacts.length === 0 ? (
-        <p class="mb-12 text-steel-500">Nessun messaggio ricevuto.</p>
-      ) : (
-        <table class="mb-12 w-full border-collapse">
-          <thead>
-            <tr class="border-b border-steel-800 text-left text-steel-400">
-              <th class="py-2 pr-4">Stato</th>
-              <th class="py-2 pr-4">Data</th>
-              <th class="py-2 pr-4">Nome</th>
-              <th class="py-2 pr-4">Contatto</th>
-              <th class="py-2 pr-4">Azienda</th>
-              <th class="py-2 pr-4">Messaggio</th>
-              <th class="py-2">Azioni</th>
-            </tr>
-          </thead>
-          <tbody>
-            {contacts.map((c: any) => (
-              <tr
-                class={`border-b border-steel-900 ${c.is_read ? "" : "bg-brand/5"}`}
-              >
-                <td class="py-2 pr-4">
-                  {c.is_read ? (
-                    <span class="text-steel-600">letto</span>
-                  ) : (
-                    <span class="text-brand">● non letto</span>
-                  )}
-                </td>
-                <td class="whitespace-nowrap py-2 pr-4">
-                  {new Date(c.created_at).toLocaleString("it-IT")}
-                </td>
-                <td class="py-2 pr-4">{c.name}</td>
-                <td class="py-2 pr-4">{c.email || c.phone}</td>
-                <td class="py-2 pr-4">{c.company || "-"}</td>
-                <td class="max-w-[40ch] py-2 pr-4">{c.message}</td>
-                <td class="py-2">
-                  <div class="flex gap-2">
-                    <form method="POST" action={`/api/admin/contacts/${c.id}/`}>
-                      <input type="hidden" name="_action" value="toggle_read" />
-                      <button
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="robots" content="noindex, nofollow" />
+        <title>
+            {totalUnread > 0 ? `(${totalUnread}) ` : ""}Pannello richieste — {SITE.shortName}
+        </title>
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <Favicons />
+    </head>
+    <body class="min-h-screen bg-steel-950 text-steel-50 antialiased">
+        <header class="z-10 border-b border-steel-800 bg-steel-950/95 backdrop-blur sm:sticky sm:top-0">
+            <div class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-5 pt-4 pb-3">
+                <a href="/admin/" class="flex min-w-0 items-center gap-4">
+                    <img
+                        src="/logo/logo-mars.svg"
+                        alt={SITE.shortName}
+                        width="150"
+                        height="42"
+                        class="h-10 w-auto shrink-0"
+                    />
+                    <span class="hidden font-mono text-[11px] uppercase tracking-[0.2em] text-brand sm:block">
+                        Pannello richieste
+                    </span>
+                </a>
+                <form method="POST" action="/api/admin/logout/">
+                    <button
                         type="submit"
-                        class="border border-steel-700 px-2 py-1 text-[11px] uppercase tracking-wider text-steel-400 hover:border-azure hover:text-azure"
-                      >
-                        {c.is_read ? "Segna non letto" : "Segna letto"}
-                      </button>
-                    </form>
-                    <form
-                      method="POST"
-                      action={`/api/admin/contacts/${c.id}/`}
-                      data-confirm="Eliminare definitivamente questo messaggio? Operazione non reversibile."
+                        class={`${pill} border-steel-700 text-steel-400 hover:border-brand hover:text-brand`}
                     >
-                      <input type="hidden" name="_action" value="delete" />
-                      <button
-                        type="submit"
-                        class="border border-danger/40 px-2 py-1 text-[11px] uppercase tracking-wider text-danger hover:bg-danger/10"
-                      >
-                        Elimina
-                      </button>
-                    </form>
-                  </div>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      )
-    }
+                        Esci
+                    </button>
+                </form>
+            </div>
 
-    <h2
-      class="mb-3 flex items-center gap-3 text-xs uppercase tracking-widest text-brand"
-    >
-      Candidature
-      {
-        unreadApplications > 0 && (
-          <span class="border border-brand/50 px-2 py-0.5 text-[11px] text-brand">
-            {unreadApplications} non lett{unreadApplications === 1 ? "a" : "e"}
-          </span>
-        )
-      }
-    </h2>
-
-    {
-      applications.length === 0 ? (
-        <p class="text-steel-500">Nessuna candidatura ricevuta.</p>
-      ) : (
-        <table class="w-full border-collapse">
-          <thead>
-            <tr class="border-b border-steel-800 text-left text-steel-400">
-              <th class="py-2 pr-4">Stato</th>
-              <th class="py-2 pr-4">Data</th>
-              <th class="py-2 pr-4">Nome</th>
-              <th class="py-2 pr-4">Contatto</th>
-              <th class="py-2 pr-4">Messaggio</th>
-              <th class="py-2 pr-4">CV</th>
-              <th class="py-2">Azioni</th>
-            </tr>
-          </thead>
-          <tbody>
-            {applications.map((a: any) => (
-              <tr
-                class={`border-b border-steel-900 ${a.is_read ? "" : "bg-brand/5"}`}
-              >
-                <td class="py-2 pr-4">
-                  {a.is_read ? (
-                    <span class="text-steel-600">letta</span>
-                  ) : (
-                    <span class="text-brand">● non letta</span>
-                  )}
-                </td>
-                <td class="whitespace-nowrap py-2 pr-4">
-                  {new Date(a.created_at).toLocaleString("it-IT")}
-                </td>
-                <td class="py-2 pr-4">{a.name}</td>
-                <td class="py-2 pr-4">{a.email || a.phone}</td>
-                <td class="max-w-[30ch] py-2 pr-4">{a.message || "-"}</td>
-                <td class="py-2 pr-4">
-                  <a
-                    href={`/api/admin/cv/${a.id}`}
-                    class="text-azure underline"
-                  >
-                    {a.cv_original_filename}
-                  </a>
-                </td>
-                <td class="py-2">
-                  <div class="flex gap-2">
-                    <form
-                      method="POST"
-                      action={`/api/admin/applications/${a.id}/`}
+            <nav
+                aria-label="Sezioni del pannello"
+                class="mx-auto flex max-w-5xl flex-wrap items-center gap-2 px-5 pb-4"
+            >
+                {
+                    sections.map((s) => (
+                        <a
+                            href={`#${s.id}`}
+                            class={`${pill} border-steel-800 text-steel-200 hover:border-brand hover:text-brand`}
+                        >
+                            {s.title}
+                            {s.unread > 0 && (
+                                <span class="bg-brand px-1.5 py-0.5 text-brand-ink">{s.unread}</span>
+                            )}
+                        </a>
+                    ))
+                }
+                <span class="ml-auto flex gap-1" role="group" aria-label="Filtro">
+                    <a
+                        href="/admin/"
+                        aria-current={onlyUnread ? undefined : "page"}
+                        class:list={[
+                            pill,
+                            onlyUnread
+                                ? "border-steel-800 text-steel-400 hover:text-brand"
+                                : "border-brand text-brand",
+                        ]}
                     >
-                      <input type="hidden" name="_action" value="toggle_read" />
-                      <button
-                        type="submit"
-                        class="border border-steel-700 px-2 py-1 text-[11px] uppercase tracking-wider text-steel-400 hover:border-azure hover:text-azure"
-                      >
-                        {a.is_read ? "Segna non letta" : "Segna letta"}
-                      </button>
-                    </form>
-                    <form
-                      method="POST"
-                      action={`/api/admin/applications/${a.id}/`}
-                      data-confirm="Eliminare definitivamente questa candidatura e il CV allegato? Operazione non reversibile."
+                        Tutti
+                    </a>
+                    <a
+                        href="/admin/?filtro=non-letti"
+                        aria-current={onlyUnread ? "page" : undefined}
+                        class:list={[
+                            pill,
+                            onlyUnread
+                                ? "border-brand text-brand"
+                                : "border-steel-800 text-steel-400 hover:text-brand",
+                        ]}
                     >
-                      <input type="hidden" name="_action" value="delete" />
-                      <button
-                        type="submit"
-                        class="border border-danger/40 px-2 py-1 text-[11px] uppercase tracking-wider text-danger hover:bg-danger/10"
-                      >
-                        Elimina
-                      </button>
-                    </form>
-                  </div>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      )
-    }
+                        Da leggere
+                    </a>
+                </span>
+            </nav>
+        </header>
 
-    <script>
-      document
-        .querySelectorAll<HTMLFormElement>("form[data-confirm]")
-        .forEach((form) => {
-          form.addEventListener("submit", (e) => {
-            const message = form.dataset.confirm;
-            if (message && !confirm(message)) {
-              e.preventDefault();
+        <main class="mx-auto max-w-5xl space-y-14 px-5 py-8 sm:py-10">
+            {
+                flash && (
+                    <p
+                        role={flash.tone === "error" ? "alert" : "status"}
+                        class:list={[
+                            "border p-4 text-sm text-steel-200",
+                            flash.tone === "error"
+                                ? "border-danger/40 bg-danger/10"
+                                : "border-azure/40 bg-azure/10",
+                        ]}
+                    >
+                        {flash.text}
+                    </p>
+                )
             }
-          });
-        });
-    </script>
-  </body>
+
+            {
+                dbError ? (
+                    <div role="alert" class="border border-danger/40 bg-danger/10 p-6">
+                        <h1 class="font-display text-xl font-bold">Database non raggiungibile</h1>
+                        <p class="mt-2 text-sm text-steel-200">
+                            Non è stato possibile leggere richieste e candidature. Ricarica la
+                            pagina tra qualche minuto; se il problema continua, contatta lo
+                            sviluppatore del sito.
+                        </p>
+                    </div>
+                ) : (
+                    <>
+                        <h1 class="sr-only">Pannello richieste</h1>
+                        {sections.map((s) => (
+                            <section id={s.id} class="scroll-mt-6 sm:scroll-mt-36">
+                                <div class="mb-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-steel-800 pb-3">
+                                    <h2 class="font-display text-2xl font-extrabold">{s.title}</h2>
+                                    <p class="font-mono text-[11px] text-steel-500">
+                                        {s.total} in archivio
+                                        {s.unread > 0 && (
+                                            <span class="text-brand"> · {s.unreadLabel(s.unread)}</span>
+                                        )}
+                                    </p>
+                                </div>
+
+                                {s.shown === 0 ? (
+                                    <p class="border border-dashed border-steel-800 p-6 text-sm text-steel-500">
+                                        {s.empty}
+                                    </p>
+                                ) : (
+                                    <div class="space-y-4">
+                                        {s.id === "contacts"
+                                            ? contacts.map((c) => (
+                                                  <SubmissionCard
+                                                      kind="contacts"
+                                                      id={c.id}
+                                                      name={c.name}
+                                                      email={c.email}
+                                                      phone={c.phone}
+                                                      locale={c.locale}
+                                                      createdAt={c.created_at}
+                                                      isRead={c.is_read}
+                                                      message={c.message}
+                                                      returnTo={returnTo}
+                                                  >
+                                                      {c.company && (
+                                                          <Fragment slot="details">
+                                                              <dt class="pt-0.5 font-mono text-[11px] uppercase tracking-wider text-steel-500">
+                                                                  Azienda
+                                                              </dt>
+                                                              <dd class="break-words text-steel-50">{c.company}</dd>
+                                                          </Fragment>
+                                                      )}
+                                                  </SubmissionCard>
+                                              ))
+                                            : applications.map((a) => (
+                                                  <SubmissionCard
+                                                      kind="applications"
+                                                      id={a.id}
+                                                      name={a.name}
+                                                      email={a.email}
+                                                      phone={a.phone}
+                                                      locale={a.locale}
+                                                      createdAt={a.created_at}
+                                                      isRead={a.is_read}
+                                                      message={a.message}
+                                                      returnTo={returnTo}
+                                                  >
+                                                      <a
+                                                          slot="attachment"
+                                                          href={`/api/admin/cv/${a.id}/`}
+                                                          class="group mt-4 flex items-center gap-4 border border-steel-800 bg-steel-950/60 p-3 transition-colors hover:border-brand"
+                                                      >
+                                                          <span class="grid h-10 w-10 shrink-0 place-items-center border border-steel-700 font-mono text-[10px] font-bold text-steel-200 group-hover:border-brand group-hover:text-brand">
+                                                              {fileType(a.cv_original_filename)}
+                                                          </span>
+                                                          <span class="min-w-0 flex-1">
+                                                              <span class="block truncate text-sm text-steel-50">
+                                                                  {a.cv_original_filename}
+                                                              </span>
+                                                              <span class="font-mono text-[11px] text-steel-500">
+                                                                  Curriculum{formatSize(a.cv_size_bytes) && ` · ${formatSize(a.cv_size_bytes)}`}
+                                                              </span>
+                                                          </span>
+                                                          <span class="shrink-0 font-mono text-[11px] uppercase tracking-wider text-brand">
+                                                              Scarica ↓
+                                                          </span>
+                                                      </a>
+                                                  </SubmissionCard>
+                                              ))}
+                                    </div>
+                                )}
+
+                                {s.shown === LIST_LIMIT && (
+                                    <p class="mt-4 font-mono text-[11px] text-steel-500">
+                                        Mostrati gli ultimi {LIST_LIMIT}. Elimina quelli già gestiti per vedere i precedenti.
+                                    </p>
+                                )}
+                            </section>
+                        ))}
+                    </>
+                )
+            }
+
+            <footer class="border-t border-steel-800 pt-6 font-mono text-[11px] leading-relaxed text-steel-500">
+                {`Messaggi e candidature, CV compresi, vengono eliminati automaticamente ${RETENTION_MONTHS} mesi dopo l'arrivo.`}
+                Aprire un CV segna la candidatura come letta. Ogni nuova richiesta arriva anche
+                via email.
+            </footer>
+        </main>
+
+        <script>
+            document.querySelectorAll<HTMLFormElement>("form[data-confirm]").forEach((form) => {
+                form.addEventListener("submit", (e) => {
+                    const message = form.dataset.confirm;
+                    if (message && !confirm(message)) e.preventDefault();
+                });
+            });
+        </script>
+    </body>
 </html>

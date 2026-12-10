@@ -2,8 +2,9 @@ export const prerender = false;
 
 import type { APIRoute } from 'astro';
 import { getDb } from '../../lib/db';
-import { sendNotification } from '../../lib/mailer';
+import { ADMIN_URL, sendNotification } from '../../lib/mailer';
 import { checkRateLimit, getClientIp, hashIp } from '../../lib/rate-limit';
+import { localeField, textField } from '../../lib/form-input';
 
 export const POST: APIRoute = async ({ request }) => {
   const formData = await request.formData();
@@ -19,12 +20,12 @@ export const POST: APIRoute = async ({ request }) => {
     return new Response(JSON.stringify({ success: false, error: 'too_fast' }), { status: 400 });
   }
 
-  const locale = String(formData.get('locale') ?? 'en');
-  const name = String(formData.get('name') ?? '').trim();
-  const email = String(formData.get('email') ?? '').trim();
-  const phone = String(formData.get('phone') ?? '').trim();
-  const company = String(formData.get('company') ?? '').trim();
-  const message = String(formData.get('message') ?? '').trim();
+  const locale = localeField(formData);
+  const name = textField(formData, 'name');
+  const email = textField(formData, 'email');
+  const phone = textField(formData, 'phone');
+  const company = textField(formData, 'company');
+  const message = textField(formData, 'message');
   const consent = formData.get('consent') === 'on';
 
   if (!name) {
@@ -54,8 +55,11 @@ export const POST: APIRoute = async ({ request }) => {
 
   try {
     await sendNotification(
-      'Nuovo contatto dal sito — marsroboticsystems.com',
-      `Nome: ${name}\nEmail: ${email || '-'}\nTelefono: ${phone || '-'}\nAzienda: ${company || '-'}\n\nMessaggio:\n${message}`
+      `Nuovo contatto dal sito: ${name}${company ? ` (${company})` : ''}`,
+      `Nome: ${name}\nEmail: ${email || '-'}\nTelefono: ${phone || '-'}\nAzienda: ${company || '-'}\nLingua del sito: ${locale.toUpperCase()}\n\nMessaggio:\n${message}\n\n` +
+        (email ? `Rispondi a questa email per scrivere direttamente a ${name}.\n` : '') +
+        `Pannello richieste: ${ADMIN_URL}`,
+      email ? { email, name } : undefined
     );
   } catch (err) {
     console.error('Notifica email fallita (contact):', err);

@@ -4,9 +4,10 @@ import type { APIRoute } from 'astro';
 import { put } from '@vercel/blob';
 import { randomUUID } from 'node:crypto';
 import { getDb } from '../../lib/db';
-import { sendNotification } from '../../lib/mailer';
+import { ADMIN_URL, sendNotification } from '../../lib/mailer';
 import { checkRateLimit, getClientIp, hashIp } from '../../lib/rate-limit';
 import { validateCvFile } from '../../lib/file-validation';
+import { cleanFilename, localeField, textField } from '../../lib/form-input';
 
 export const POST: APIRoute = async ({ request }) => {
   const formData = await request.formData();
@@ -20,11 +21,11 @@ export const POST: APIRoute = async ({ request }) => {
     return new Response(JSON.stringify({ success: false, error: 'too_fast' }), { status: 400 });
   }
 
-  const locale = String(formData.get('locale') ?? 'en');
-  const name = String(formData.get('name') ?? '').trim();
-  const email = String(formData.get('email') ?? '').trim();
-  const phone = String(formData.get('phone') ?? '').trim();
-  const message = String(formData.get('message') ?? '').trim();
+  const locale = localeField(formData);
+  const name = textField(formData, 'name');
+  const email = textField(formData, 'email');
+  const phone = textField(formData, 'phone');
+  const message = textField(formData, 'message');
   const consent = formData.get('consent') === 'on';
   const cvFile = formData.get('cv');
 
@@ -53,24 +54,28 @@ export const POST: APIRoute = async ({ request }) => {
     return new Response(JSON.stringify({ success: false, error: validated.reason }), { status: 400 });
   }
 
-  const blobPathname = `cv/${randomUUID()}.${validated.extension}`;
-  await put(blobPathname, cvFile, {
+  // Nel DB va il pathname restituito da put(), non quello richiesto: se lo
+  // storage lo modificasse (es. suffisso casuale) il CV resterebbe introvabile.
+  const uploaded = await put(`cv/${randomUUID()}.${validated.extension}`, cvFile, {
     access: 'private',
     contentType: validated.mimeType,
   });
+  const blobPathname = uploaded.pathname;
 
   await sql`
     INSERT INTO job_applications
       (locale, name, email, phone, message, cv_blob_pathname, cv_original_filename, cv_mime_type, cv_size_bytes, consent_given)
     VALUES
       (${locale}, ${name}, ${email || null}, ${phone || null}, ${message || null},
-       ${blobPathname}, ${cvFile.name}, ${validated.mimeType}, ${cvFile.size}, ${consent})
+       ${blobPathname}, ${cleanFilename(cvFile.name)}, ${validated.mimeType}, ${cvFile.size}, ${consent})
   `;
 
   try {
     await sendNotification(
-      'Nuova candidatura — marsroboticsystems.com',
-      `Nome: ${name}\nEmail: ${email || '-'}\nTelefono: ${phone || '-'}\n\nMessaggio:\n${message || '-'}\n\nCV disponibile nel pannello admin: https://marsroboticsystems.com/admin/`
+      `Nuova candidatura dal sito: ${name}`,
+      `Nome: ${name}\nEmail: ${email || '-'}\nTelefono: ${phone || '-'}\nLingua del sito: ${locale.toUpperCase()}\n\nMessaggio:\n${message || '-'}\n\n` +
+        `CV disponibile nel pannello richieste: ${ADMIN_URL}`,
+      email ? { email, name } : undefined
     );
   } catch (err) {
     console.error('Notifica email fallita (apply):', err);

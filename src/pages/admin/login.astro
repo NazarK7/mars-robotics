@@ -1,15 +1,26 @@
 ---
+// src/pages/admin/login.astro
 export const prerender = false;
 import "../../styles/global.css";
-import { checkSession } from "../../lib/admin-auth";
+import Favicons from "../../components/seo/Favicons.astro";
+import { SITE } from "../../config/site";
+import { ADMIN_HEADERS, checkSession } from "../../lib/admin-auth";
 
-Astro.response.headers.set("X-Robots-Tag", "noindex, nofollow");
+for (const [name, value] of Object.entries(ADMIN_HEADERS)) {
+    Astro.response.headers.set(name, value);
+}
 
 if (checkSession(Astro.request)) {
     return Astro.redirect("/admin/");
 }
 
-const hasError = Astro.url.searchParams.get("error") === "1";
+const ERRORS: Record<string, string> = {
+    password: "Password errata. Riprova.",
+    rate: "Troppi tentativi falliti da questa connessione. Riprova tra un'ora.",
+    config: "Il pannello non è ancora configurato sul server. Contatta lo sviluppatore del sito.",
+    db: "Database non raggiungibile. Riprova tra qualche minuto.",
+};
+const error = ERRORS[Astro.url.searchParams.get("error") ?? ""];
 ---
 
 <!doctype html>
@@ -18,22 +29,44 @@ const hasError = Astro.url.searchParams.get("error") === "1";
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="robots" content="noindex, nofollow" />
-        <title>Accesso admin — MA.R.S.</title>
+        <title>Accesso pannello — {SITE.shortName}</title>
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <Favicons />
     </head>
     <body
-        class="flex min-h-screen items-center justify-center bg-steel-950 px-5 text-steel-50"
+        class="flex min-h-screen flex-col items-center justify-center gap-6 bg-steel-950 px-5 py-12 text-steel-50 antialiased"
     >
+        <img
+            src="/logo/logo-mars.svg"
+            alt={SITE.shortName}
+            width="150"
+            height="42"
+            class="h-16 w-auto"
+        />
+
         <form
             method="POST"
             action="/api/admin/login/"
             class="w-full max-w-sm space-y-5 border border-steel-800 bg-steel-900/40 p-8"
         >
-            <h1 class="font-display text-xl font-bold">Pannello MA.R.S.</h1>
+            <div>
+                <p
+                    class="font-mono text-[11px] uppercase tracking-[0.2em] text-brand"
+                >
+                    Area riservata
+                </p>
+                <h1 class="mt-2 font-display text-2xl font-extrabold">
+                    Pannello richieste
+                </h1>
+            </div>
 
             {
-                hasError && (
-                    <p class="border border-danger/40 bg-danger/10 p-3 text-sm text-steel-200">
-                        Password errata o troppi tentativi. Riprova.
+                error && (
+                    <p
+                        role="alert"
+                        class="border border-danger/40 bg-danger/10 p-3 text-sm text-steel-200"
+                    >
+                        {error}
                     </p>
                 )
             }
@@ -45,6 +78,7 @@ const hasError = Astro.url.searchParams.get("error") === "1";
                     name="password"
                     required
                     autofocus
+                    autocomplete="current-password"
                     class="mt-1.5 w-full rounded-sm border border-steel-700 bg-steel-900 px-3 py-2.5 text-sm text-steel-50 outline-none transition-colors focus:border-brand"
                 />
             </label>
@@ -56,5 +90,12 @@ const hasError = Astro.url.searchParams.get("error") === "1";
                 Entra
             </button>
         </form>
+
+        <a
+            href="/"
+            class="font-mono text-[11px] text-steel-500 transition-colors hover:text-brand"
+        >
+            ← {SITE.url.replace("https://", "")}
+        </a>
     </body>
 </html>

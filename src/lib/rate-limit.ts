@@ -14,20 +14,26 @@ export function getClientIp(request: Request): string {
   return request.headers.get('x-real-ip') ?? 'unknown';
 }
 
-export async function checkRateLimit(
-  sql: NeonQueryFunction<false, false>,
-  ipHash: string,
-  endpoint: string
-): Promise<boolean> {
+type Sql = NeonQueryFunction<false, false>;
+
+/** true se questo IP ha già raggiunto il limite di eventi nella finestra. */
+export async function isRateLimited(sql: Sql, ipHash: string, endpoint: string): Promise<boolean> {
   const rows = await sql`
     SELECT count(*)::int AS count FROM rate_limits
     WHERE ip_hash = ${ipHash}
       AND endpoint = ${endpoint}
       AND created_at > now() - (${WINDOW_MINUTES} || ' minutes')::interval
   `;
-  const count = (rows[0] as { count: number }).count;
-  if (count >= MAX_PER_WINDOW) return false;
+  return (rows[0] as { count: number }).count >= MAX_PER_WINDOW;
+}
 
+export async function recordAttempt(sql: Sql, ipHash: string, endpoint: string): Promise<void> {
   await sql`INSERT INTO rate_limits (ip_hash, endpoint) VALUES (${ipHash}, ${endpoint})`;
+}
+
+/** Form pubblici: ogni invio conta. Restituisce false se il limite è superato. */
+export async function checkRateLimit(sql: Sql, ipHash: string, endpoint: string): Promise<boolean> {
+  if (await isRateLimited(sql, ipHash, endpoint)) return false;
+  await recordAttempt(sql, ipHash, endpoint);
   return true;
 }

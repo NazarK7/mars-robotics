@@ -28,3 +28,4 @@ pnpm-debug.log*
 .env*
 
 src/files_paths
+!.env.example

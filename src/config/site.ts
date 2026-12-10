@@ -29,13 +29,8 @@ export const SITE = {
   linkedinCompany: null as string | null,
   /** CIF nazionale spagnolo. */
   vatId: 'B93254803',
-  /** NIF-IVA intracomunitario (per fatturazione UE / operazioni transfrontaliere).
-   *  Da verificare con la gestoría (iscrizione al ROI) prima di considerarlo definitivo. */
+  /** NIF-IVA intracomunitario (fatturazione UE / operazioni transfrontaliere). Verificato. */
   vatIdEU: 'ESB93254803',
-  /** Dati di iscrizione al Registro Mercantil (art. 10 LSSI-CE), dalla escritura.
-   *  Es.: 'Registro Mercantil de Valencia, Tomo 0000, Folio 00, Hoja V-000000, Inscripción 1ª'.
-   *  Finché è null la riga non compare nella pagina Aviso Legal / Impressum. */
-  registry: null as string | null,
   /** Amministratore / rappresentante legale, mostrato in Aviso Legal / Impressum. */
   legalRepresentative: 'Ciro Capelletta',
 } as const;
