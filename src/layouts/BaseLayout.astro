@@ -18,6 +18,8 @@ interface Props {
   noindex?: boolean;
   /** Nodi JSON-LD extra (ContactPage, BreadcrumbList, Service...) per pagine non-home. */
   extraGraph?: Record<string, unknown>[];
+  /** Segmenti di path dopo la route (es. slug della pagina marca), già localizzati per lingua. */
+  pathRest?: Partial<Record<Locale, string[]>>;
 }
 
 const {
@@ -28,10 +30,11 @@ const {
   ogImage = "/og/default.jpg",
   noindex = false,
   extraGraph = [],
+  pathRest,
 } = Astro.props;
 
-const alternates = alternatesFor(routeKey);
-const canonical = absoluteUrl(SITE.url, pathFor(locale, routeKey));
+const alternates = alternatesFor(routeKey, pathRest);
+const canonical = absoluteUrl(SITE.url, pathFor(locale, routeKey, ...(pathRest?.[locale] ?? [])));
 const meta = LOCALE_META[locale];
 // Title: parole chiave all'inizio, marchio in coda. Nome completo se il title
 // resta entro 60 caratteri (oltre Google lo taglia), altrimenti "MA.R.S.".
@@ -85,7 +88,7 @@ const fullTitle = brandedTitle.length <= 60 ? brandedTitle : `${title} | MA.R.S.
     <link
       rel="alternate"
       hreflang="x-default"
-      href={absoluteUrl(SITE.url, pathFor("en", routeKey))}
+      href={absoluteUrl(SITE.url, pathFor("en", routeKey, ...(pathRest?.en ?? [])))}
     />
 
     <meta property="og:type" content="website" />
