@@ -56,6 +56,12 @@ export const CEO = {
 export const TEAM = {
   size: 5,
   composition: '1 senior lead programmer (robot, PLC, vision), 2 robot programmers, 2 PLC programmers',
+  /** Ruoli mostrati nella pagina About (etichette in i18n aboutPage.teamRoles). La somma deve fare `size`. */
+  roles: [
+    { key: 'lead', count: 1 },
+    { key: 'robot', count: 2 },
+    { key: 'plc', count: 2 },
+  ],
 } as const;
 
 /** Lingue in cui la squadra lavora con i clienti (JSON-LD knowsLanguage / contactPoint). */
