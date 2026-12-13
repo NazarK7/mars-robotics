@@ -18,7 +18,7 @@ const alternates = alternatesFor(routeKey);
         <li>
           <a
             href={path}
-            hreflang={LOCALE_META[l].htmlLang}
+            hreflang={LOCALE_META[l].hreflang}
             lang={LOCALE_META[l].htmlLang}
             aria-current={active ? 'true' : undefined}
             aria-label={active ? LOCALE_META[l].label : `${t.nav.switchTo} ${LOCALE_META[l].label}`}

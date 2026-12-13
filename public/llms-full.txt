@@ -1,18 +1,19 @@
 # MA.R.S. Robotic Systems
 
-> Technical subcontractor for automotive line integrators across Europe: on-site industrial robot programming, PLC programming, machine vision integration, commissioning and cycle-time optimization. Based in Cullera (Valencia), Spain. In service since 2013.
+> Engineering company in Cullera (Valencia, Spain). A team of 5 robot, PLC and machine vision programmers commissions automotive production lines on site, in Europe and worldwide: industrial robot programming, Siemens PLC programming, machine vision, safety functions, commissioning and cycle-time optimization. Founded in 2013.
 
 ## What we do
 
-MA.R.S. Robotic Systems does not sell hardware and does not build production lines. It makes the equipment already installed on a customer's line run — sent on-site by automotive line integrators across Europe, arriving when a line is down and leaving when it runs at cycle time.
+MA.R.S. Robotic Systems does not sell hardware and does not build production lines. It makes the equipment already installed on a customer's line run — brought in on site by line integrators, automotive OEMs and Tier-1 suppliers in Europe and worldwide, arriving when a line is down and leaving when it runs at cycle time.
 
 ## Services
 
-- **Robot programming** — ABB, KUKA, FANUC, COMAU, Yaskawa, Mitsubishi, Panasonic, Universal Robots. Native languages, customer standards, no shortcuts.
-- **Commissioning & start-up** — Power-on to production. Robots, PLCs and field devices configured to the standard the customer signed off on.
-- **Machine vision** — Cognex, ISRA, VMT, INOS. Part location, robot guidance and inline quality control that survives a real production shift.
-- **PLC programming** — Siemens and Allen-Bradley, to the customer's house standard or MA.R.S.'s own. Fieldbus and device configuration included.
+- **Robot programming** — ABB (RAPID, SafeMove), KUKA (KRL), FANUC, COMAU, Yaskawa, Mitsubishi, Panasonic, Universal Robots. Native languages, customer standards, no shortcuts.
+- **Commissioning & start-up** — Power-on to production. Robots, PLCs and field devices configured to the standard the customer signed off on, including I/O and safety checks and TCP / work object calibration.
+- **Machine vision** — Cognex In-Sight, Keyence, ISRA, VMT, INOS. Part location, robot guidance and inline quality control that survives a real production shift.
+- **PLC programming** — Siemens S7-1200/1500 in TIA Portal (SCL, Safety, PROFINET) and Allen-Bradley, to the customer's house standard or MA.R.S.'s own. Fieldbus and device configuration included.
 - **Offline programming & virtual commissioning** — Simulation before steel. Reach, cycle and collisions validated while the cell is still a CAD model.
+- **Machine safety** — Safety functions such as ABB SafeMove and Siemens Safety programs configured and tested on the real cell, to ISO 13849-1 and ISO 10218. MA.R.S. does not issue CE certification.
 - **Cycle time optimization** — Motion and communication tuned together.
 
 ## Applications / processes run in production
@@ -39,7 +40,11 @@ Plant, application and period. Customer names available under NDA only — MA.R.
 - Email: info@marsroboticsystems.com
 - Phone: +34 601 367 010
 - CIF: B93254803 / EU VAT: ESB93254803
-- Management: Ciro Capelletta (CEO), in industrial automation since 1997, on-site projects in 9 countries
+- Founded: 2013
+- Team: 5 programmers (1 senior lead for robot, PLC and vision; 2 robot programmers; 2 PLC programmers)
+- Management: Ciro Capelletta (CEO and founder), in industrial automation since 1997, on-site projects in 9 countries
+- Languages: English, Spanish, Italian, Polish, German
+- Customers: line integrators, automotive OEMs, Tier-1 suppliers; Europe and worldwide
 - Certified training: ABB, FANUC, KUKA, Cognex
 
 ## Pages

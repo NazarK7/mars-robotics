@@ -8,7 +8,11 @@ import securityHeaders from './src/integrations/security-headers.mjs';
 export default defineConfig({
   site: 'https://marsroboticsystems.com',
   trailingSlash: 'always',
-  redirects: { '/': '/en/' },
+  redirects: {
+    '/': '/en/',
+    // Molti strumenti (e alcuni crawler) cercano /sitemap.xml per primo.
+    '/sitemap.xml': '/sitemap-index.xml',
+  },
   // 'static' + adapter = tutto prerenderizzato tranne le route
   // marcate con `export const prerender = false` (upload CV, admin, API).
   // Il sito vetrina resta HTML statico servito da CDN: TTFB minimo, costo Vercel minimo.
@@ -23,8 +27,11 @@ export default defineConfig({
     sitemap({
       i18n: {
         defaultLocale: 'en',
-        locales: { en: 'en-GB', es: 'es-ES', it: 'it-IT', de: 'de-DE' },
+        // Stessi codici hreflang delle pagine (solo lingua, vedi LOCALE_META).
+        locales: { en: 'en', es: 'es', it: 'it', de: 'de' },
       },
+      // Data del build su ogni URL: aiuta Bing/IndexNow e Google a ricontrollare le pagine.
+      lastmod: new Date(),
       filter: (page) => !page.includes('/admin') && !page.includes('/thank-you'),
     }),
     // Dopo l'adapter: scrive gli header di sicurezza nel config.json di Vercel.

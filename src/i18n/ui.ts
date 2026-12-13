@@ -5,12 +5,14 @@ export type Locale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = 'en';
 
 export const LOCALE_META: Record<Locale, {
-  label: string; short: string; htmlLang: string; ogLocale: string;
+  /** hreflang usa la sola lingua (senza paese): la pagina ES vale anche per il Messico,
+   *  la DE per Austria e Svizzera, la EN per tutto il mondo. */
+  label: string; short: string; htmlLang: string; hreflang: string; ogLocale: string;
 }> = {
-  en: { label: 'English', short: 'EN', htmlLang: 'en', ogLocale: 'en_GB' },
-  es: { label: 'Español', short: 'ES', htmlLang: 'es-ES', ogLocale: 'es_ES' },
-  it: { label: 'Italiano', short: 'IT', htmlLang: 'it-IT', ogLocale: 'it_IT' },
-  de: { label: 'Deutsch', short: 'DE', htmlLang: 'de-DE', ogLocale: 'de_DE' },
+  en: { label: 'English', short: 'EN', htmlLang: 'en', hreflang: 'en', ogLocale: 'en_GB' },
+  es: { label: 'Español', short: 'ES', htmlLang: 'es-ES', hreflang: 'es', ogLocale: 'es_ES' },
+  it: { label: 'Italiano', short: 'IT', htmlLang: 'it-IT', hreflang: 'it', ogLocale: 'it_IT' },
+  de: { label: 'Deutsch', short: 'DE', htmlLang: 'de-DE', hreflang: 'de', ogLocale: 'de_DE' },
 };
 
 export const ui = {
@@ -38,29 +40,30 @@ export const ui = {
       language: 'Language', switchTo: 'Switch to',
     },
     meta: {
-      homeTitle: 'Robot programming and commissioning across Europe',
-      homeDescription: 'On-site robot programming, commissioning and machine vision for automotive lines across Europe. ABB, KUKA, FANUC, COMAU, Yaskawa. Based in Cullera, Spain.',
+      homeTitle: 'Robot & PLC Commissioning',
+      homeDescription: 'On-site robot programming (ABB, FANUC, KUKA, COMAU), Siemens PLC, Cognex and Keyence vision for automotive lines. Europe and worldwide.',
       contactTitle: 'Contact — On-site Robot Programming Engineers',
       contactDescription: 'Send your cell layout, application and dates. On-site robot programming, commissioning and machine vision engineers across Europe, based in Cullera, Spain.',
       notFoundTitle: 'Page Not Found',
-      careersTitle: 'Careers — Robot Programmers Wanted',
-      careersDescription: 'MA.R.S. Robotic Systems is hiring on-site robot programming and commissioning engineers across Europe. Send your CV — ABB, KUKA, FANUC, COMAU, Yaskawa experience welcome.',
+      careersTitle: 'Jobs: Robot & PLC Programmers (Travel)',
+      careersDescription: 'Robot and PLC programmers wanted for on-site commissioning of automotive lines in Europe and worldwide. Apply in two minutes.',
       privacyTitle: 'Privacy Policy — How We Handle Your Data',
       privacyDescription: 'How MA.R.S. Robotic Systems S.L. collects, uses and protects personal data submitted through this website, under the GDPR.',
       cookiesTitle: 'Cookie Policy',
       cookiesDescription: 'Which cookies and similar technologies this site uses, why, and how to manage your consent.',
-      servicesTitle: 'Robot Programming & Machine Vision Services',
-      servicesDescription: 'On-site robot programming, commissioning, PLC programming and machine vision integration for automotive lines across Europe. ABB, KUKA, FANUC, COMAU, Yaskawa.',
-      aboutTitle: 'About Us \u2014 Robot Programming and Commissioning Specialists',
-      aboutDescription: 'MA.R.S. Robotic Systems S.L.: on-site robot programming and commissioning for automotive manufacturers and Tier-1 suppliers. Experience in industrial automation since 1997, projects in 9 countries.',
+      servicesTitle: 'Robot, PLC & Vision Services for Automotive',
+      servicesDescription: 'Robot programming, Siemens TIA Portal PLC, machine vision, safety and commissioning for automotive lines. One team, on site.',
+      aboutTitle: 'Our Team: Robot, PLC & Vision Programmers',
+      aboutDescription: 'Team of 5 robot, PLC and vision programmers from Cullera, Spain. Automotive lines in 9 countries. Founded in 2013.',
       legalTitle: 'Legal Notice',
       legalDescription: 'Legal notice of marsroboticsystems.com: company details of MA.R.S. Robotic Systems S.L., intellectual property and terms of use.',
     },
     hero: {
       eyebrow: `On site since ${'\u200B'}`,
       eyebrowTail: 'Cullera (ES) \u2192 Europe',
-      title: 'Robot programming and commissioning, on your line.',
-      lede: 'MA.R.S. Robotic Systems brings on-site robot engineering into your plant \u2014 ABB, KUKA, FANUC, COMAU, Yaskawa \u2014 for welding, dispensing, machine vision and PLC integration. We arrive when the line is down and leave when it runs at cycle time.',
+      title: 'Robot, PLC and vision commissioning for automotive lines.',
+      lede: 'MA.R.S. Robotic Systems brings on-site robot, PLC and vision engineering into automotive plants \u2014 ABB, KUKA, FANUC, COMAU and Yaskawa robots, Siemens TIA Portal PLCs, Cognex and Keyence vision \u2014 for welding, dispensing, assembly and safety (ABB SafeMove). We arrive when the line is down and leave when it runs at cycle time.',
+      teamLine: 'Team of {team}: robot, PLC and vision programmers \u00b7 {countries} countries',
       certifiedTraining: 'Certified training',
       ctaPrimary: 'Request a quote',
       ctaSecondary: 'Work with us',
@@ -85,7 +88,7 @@ export const ui = {
       items: [
         {
           name: 'Robot programming',
-          body: 'ABB, KUKA, FANUC, COMAU, Yaskawa, Mitsubishi, Panasonic, Universal Robots. Native languages, your customer\u2019s standards, no shortcuts.'
+          body: 'ABB, KUKA, FANUC, COMAU, Yaskawa, Mitsubishi, Panasonic, Universal Robots. Native languages, safety (ABB SafeMove) set up and tested, your customer\u2019s standards, no shortcuts.'
         },
         {
           name: 'Commissioning & start-up',
@@ -93,11 +96,11 @@ export const ui = {
         },
         {
           name: 'Machine vision',
-          body: 'Cognex, ISRA, VMT, INOS. Part location, robot guidance and inline quality control that survives a real production shift.'
+          body: 'Cognex, Keyence, ISRA, VMT, INOS. Part location, robot guidance and inline quality control that survives a real production shift.'
         },
         {
           name: 'PLC programming',
-          body: 'Siemens and Allen-Bradley, to your house standard or to ours. Fieldbus and device configuration included.'
+          body: 'Siemens S7-1200/1500 in TIA Portal (SCL, Safety, PROFINET) and Allen-Bradley, to your house standard or to ours. Fieldbus and device configuration included.'
         },
         {
           name: 'Offline programming & virtual commissioning',
@@ -121,28 +124,28 @@ export const ui = {
       ],
     },
     servicesPage: {
-      title: 'Everything we do on your line.',
+      title: 'Robot, PLC and vision services for automotive lines',
       lede: 'Six services, one job: making the automation you already have run at the standard your customer signed off on. No hardware sales, no line building — on-site engineering only.',
       items: [
         {
           name: 'Robot programming',
           question: 'Which robot brands does MA.R.S. program on-site?',
-          answer: 'MA.R.S. programs ABB, KUKA, FANUC, COMAU, Yaskawa, Mitsubishi, Panasonic and Universal Robots, each in its native language rather than a generic workaround. Programming happens on the physical robot on your line, built to the standard your customer has already approved, with no shortcuts on safety zones or I/O logic.',
+          answer: 'MA.R.S. programs ABB, KUKA, FANUC, COMAU, Yaskawa, Mitsubishi, Panasonic and Universal Robots, each in its native language rather than a generic workaround. Programming happens on the physical robot on your line, built to the standard your customer has already approved, with no shortcuts on safety zones or I/O logic. Safety functions such as ABB SafeMove are configured and tested on the real cell.',
         },
         {
           name: 'Commissioning & start-up',
           question: 'What does on-site commissioning include?',
-          answer: 'Commissioning takes a cell from power-on to production: robots, PLCs and field devices are configured, networked and tuned against the approved standard until the line runs its target cycle. It ends when the customer signs off, not when the equipment simply switches on.',
+          answer: 'Commissioning takes a cell from power-on to production: robots, PLCs and field devices are configured, networked and tuned against the approved standard until the line runs its target cycle, including I/O and safety checks and TCP and work object calibration. It ends when the customer signs off, not when the equipment simply switches on.',
         },
         {
           name: 'Machine vision',
           question: 'Which machine vision systems does MA.R.S. integrate?',
-          answer: 'MA.R.S. integrates Cognex, ISRA, VMT and INOS systems for part location, robot guidance and in-line quality inspection. Vision jobs are built and tuned against the actual part variation on your line, not a lab sample, so they hold up across a full production shift.',
+          answer: 'MA.R.S. integrates Cognex, Keyence, ISRA, VMT and INOS systems for part location, robot guidance and in-line quality inspection. Vision jobs are built and tuned against the actual part variation on your line, not a lab sample, so they hold up across a full production shift.',
         },
         {
           name: 'PLC programming',
           question: 'Which PLC platforms does MA.R.S. support?',
-          answer: 'Siemens and Allen-Bradley, to your house standard or ours, including fieldbus and field device configuration. Logic is written to run alongside the robot cell it controls, not developed in isolation and integrated later.',
+          answer: 'Siemens S7-1200/1500 in TIA Portal (SCL, Safety, PROFINET) and Allen-Bradley, to your house standard or ours, including fieldbus and field device configuration. Logic is written to run alongside the robot cell it controls, not developed in isolation and integrated later.',
         },
         {
           name: 'Offline programming & virtual commissioning',
@@ -169,13 +172,17 @@ export const ui = {
           q: 'Is the work carried out on-site or remotely?',
           a: 'Programming and commissioning happen on-site, on the physical line, because reach, cycle time and safety validation need the real cell. Offline programming and virtual commissioning are prepared remotely beforehand, then validated on-site.',
         },
+        {
+          q: 'Do you configure and test robot safety functions?',
+          a: 'Yes. We configure and test safety functions on the real cell \u2014 for example ABB SafeMove zones and speed supervision, and Siemens Safety programs \u2014 working to ISO 13849-1 and ISO 10218. We do not issue CE certification: that stays with the line builder.',
+        },
       ],
       ctaTitle: 'Have a cell that needs to run?',
     },
     careers: {
       eyebrow: 'Careers',
-      title: 'We are hiring robot programmers.',
-      body: 'Commissioning takes people who can read a plant, not just a manual. If that is you, send your CV. We work across Europe and we answer every application.',
+      title: 'Join a robot and PLC commissioning team.',
+      body: 'We commission robots, PLCs and vision systems on automotive lines in Europe and worldwide. We hire robot and PLC programmers who like the shop floor and want to learn from senior colleagues. Send your CV: we answer every application.',
       cta: 'Send your CV',
       form: {
         heading: 'Send your CV',
@@ -199,6 +206,8 @@ export const ui = {
       form: {
         heading: 'Send your request',
         nameLabel: 'Name', emailLabel: 'Email', phoneLabel: 'Phone (optional)', companyLabel: 'Company (optional)',
+        sourceLabel: 'How did you find us? (optional)', sourcePlaceholder: 'Select\u2026',
+        sourceOptions: { google: 'Google', bing: 'Bing', ai: 'ChatGPT / AI assistant', linkedin: 'LinkedIn', referral: 'Recommendation', fair: 'Trade fair', other: 'Other' },
         messageLabel: 'Message', messagePlaceholder: 'Cell layout, application, plant location, target dates\u2026',
         requiredHint: '* Required field',
         consentPre: 'I have read and accept the ', consentLinkText: 'privacy policy', consentPost: '.',
@@ -267,12 +276,13 @@ export const ui = {
       dataProtectionPost: '.',
     },
     aboutPage: {
-      title: 'Shop-floor automation, since 1997.',
-      lede: 'MA.R.S. Robotic Systems S.L. is a technical subcontractor based in Cullera, Spain. Automotive manufacturers, Tier-1 suppliers and line integrators bring us in to program, commission and optimise robot cells that are already installed \u2014 on site, across Europe.',
+      title: 'One team for robots, PLCs and vision on automotive lines.',
+      lede: 'MA.R.S. Robotic Systems S.L. is an engineering company in Cullera (Valencia, Spain). A team of 5 robot, PLC and machine vision programmers commissions automotive production lines on site, in Europe and worldwide. We do not sell hardware and we do not build lines: automotive manufacturers, Tier-1 suppliers and line integrators bring us in to make installed lines run at the target cycle time.',
       facts: {
         automationSince: 'In industrial automation since',
         countries: 'Countries with on-site projects',
         onSiteSince: 'On site as MA.R.S. since',
+        team: 'Robot, PLC & vision programmers',
         sectors: 'Sectors',
         sectorsValue: 'Automotive \u00b7 Tier-1',
       },
@@ -294,6 +304,14 @@ export const ui = {
         {
           name: 'Discretion by default',
           body: 'Customer names stay out of our marketing. References are available under NDA.',
+        },
+        {
+          name: 'One team, three disciplines',
+          body: 'We commission the robot, the PLC and the camera together. Fewer handovers, faster ramp-up.',
+        },
+        {
+          name: 'Safety on the real cell',
+          body: 'We configure and test safety functions, such as ABB SafeMove and Siemens Safety programs, on the real cell, working to ISO 13849-1 and ISO 10218.',
         },
       ],
     },
@@ -467,29 +485,30 @@ export const ui = {
       language: 'Idioma', switchTo: 'Cambiar a',
     },
     meta: {
-      homeTitle: 'Programación y puesta en marcha de robots en toda Europa',
-      homeDescription: 'Programación de robots, puesta en marcha y visión artificial en planta para líneas de automoción en toda Europa. ABB, KUKA, FANUC, COMAU, Yaskawa. Sede en Cullera, España.',
+      homeTitle: 'Programación de robots y PLC para automoción',
+      homeDescription: 'Programación de robots ABB, FANUC, KUKA y COMAU, PLC Siemens, visión Cognex y Keyence para líneas de automoción. Europa y todo el mundo.',
       contactTitle: 'Contacto — Ingenieros de Programación de Robots',
       contactDescription: 'Envía el layout de la célula, la aplicación y las fechas. Programación de robots, puesta en marcha y visión artificial en toda Europa. Sede en Cullera, España.',
       notFoundTitle: 'Página No Encontrada',
-      careersTitle: 'Empleo — Buscamos programadores de robots',
-      careersDescription: 'MA.R.S. Robotic Systems busca ingenieros de programación de robots y puesta en marcha en toda Europa. Envía tu CV — experiencia en ABB, KUKA, FANUC, COMAU, Yaskawa valorada.',
+      careersTitle: 'Empleo: programadores de robots y PLC',
+      careersDescription: 'Buscamos programadores de robots y PLC para puestas en marcha de líneas de automoción en Europa y en todo el mundo. Candidatura en 2 minutos.',
       privacyTitle: 'Política de Privacidad — Cómo tratamos tus datos',
       privacyDescription: 'Cómo MA.R.S. Robotic Systems S.L. recoge, utiliza y protege los datos personales enviados a través de este sitio, conforme al RGPD.',
       cookiesTitle: 'Política de Cookies',
       cookiesDescription: 'Qué cookies y tecnologías similares utiliza este sitio, para qué, y cómo gestionar tu consentimiento.',
-      servicesTitle: 'Programación de Robots y Visión Artificial — Servicios',
-      servicesDescription: 'Programación de robots, puesta en marcha, programación de PLC y visión artificial en planta para líneas de automoción en toda Europa. ABB, KUKA, FANUC, COMAU.',
-      aboutTitle: 'Empresa \u2014 Especialistas en programación y puesta en marcha de robots',
-      aboutDescription: 'MA.R.S. Robotic Systems S.L.: programación y puesta en marcha de robots en planta para fabricantes de automoción y proveedores Tier-1. Experiencia en automatización industrial desde 1997, proyectos en 9 países.',
+      servicesTitle: 'Servicios: robots, PLC y visión artificial',
+      servicesDescription: 'Programación de robots, PLC Siemens TIA Portal, visión artificial, seguridad y puesta en marcha en planta para líneas de automoción.',
+      aboutTitle: 'Equipo de programadores de robots y PLC',
+      aboutDescription: 'Equipo de 5 programadores de robots, PLC y visión con sede en Cullera (Valencia). Líneas de automoción en 9 países. Fundada en 2013.',
       legalTitle: 'Aviso Legal',
       legalDescription: 'Aviso legal de marsroboticsystems.com: datos identificativos de MA.R.S. Robotic Systems S.L., propiedad intelectual y condiciones de uso.',
     },
     hero: {
       eyebrow: 'En planta desde ',
       eyebrowTail: 'Cullera (ES) \u2192 Europa',
-      title: 'Programación y puesta en marcha de robots, en tu línea.',
-      lede: 'MA.R.S. Robotic Systems lleva la ingeniería robótica a tu planta \u2014 ABB, KUKA, FANUC, COMAU, Yaskawa \u2014 para soldadura, dispensación, visión artificial e integración de PLC. Llegamos con la línea parada y nos vamos cuando produce a tiempo de ciclo.',
+      title: 'Puesta en marcha de robots, PLC y visión para líneas de automoción.',
+      lede: 'MA.R.S. Robotic Systems lleva la ingeniería de robots, PLC y visión a plantas de automoción \u2014 robots ABB, KUKA, FANUC, COMAU y Yaskawa, PLC Siemens con TIA Portal, visión Cognex y Keyence \u2014 para soldadura, dispensación, montaje y seguridad (ABB SafeMove). Llegamos con la línea parada y nos vamos cuando produce a tiempo de ciclo.',
+      teamLine: 'Equipo de {team}: programadores de robots, PLC y visión \u00b7 {countries} países',
       certifiedTraining: 'Formación certificada',
       ctaPrimary: 'Solicitar presupuesto',
       ctaSecondary: 'Trabaja con nosotros',
@@ -514,7 +533,7 @@ export const ui = {
       items: [
         {
           name: 'Programación de robots',
-          body: 'ABB, KUKA, FANUC, COMAU, Yaskawa, Mitsubishi, Panasonic, Universal Robots. Lenguajes nativos, el estándar de tu cliente, sin atajos.'
+          body: 'ABB, KUKA, FANUC, COMAU, Yaskawa, Mitsubishi, Panasonic, Universal Robots. Lenguajes nativos, seguridad (ABB SafeMove) configurada y probada, el estándar de tu cliente, sin atajos.'
         },
         {
           name: 'Puesta en marcha',
@@ -522,11 +541,11 @@ export const ui = {
         },
         {
           name: 'Visión artificial',
-          body: 'Cognex, ISRA, VMT, INOS. Localización de pieza, guiado de robot y control de calidad en línea que aguanta un turno real.'
+          body: 'Cognex, Keyence, ISRA, VMT, INOS. Localización de pieza, guiado de robot y control de calidad en línea que aguanta un turno real.'
         },
         {
           name: 'Programación de PLC',
-          body: 'Siemens y Allen-Bradley, con tu estándar o con el nuestro. Configuración de bus de campo y dispositivos incluida.'
+          body: 'Siemens S7-1200/1500 con TIA Portal (SCL, Safety, PROFINET) y Allen-Bradley, con tu estándar o con el nuestro. Configuración de bus de campo y dispositivos incluida.'
         },
         {
           name: 'Programación offline y virtual commissioning',
@@ -550,28 +569,28 @@ export const ui = {
       ],
     },
     servicesPage: {
-      title: 'Todo lo que hacemos en tu línea.',
+      title: 'Servicios de robots, PLC y visión para líneas de automoción',
       lede: 'Seis servicios, un solo objetivo: hacer funcionar la automatización que ya tienes, según el estándar aprobado por tu cliente. Sin venta de hardware, sin construcción de líneas — solo ingeniería en planta.',
       items: [
         {
           name: 'Programación de robots',
           question: '¿Con qué marcas de robots programa MA.R.S. en planta?',
-          answer: 'MA.R.S. programa ABB, KUKA, FANUC, COMAU, Yaskawa, Mitsubishi, Panasonic y Universal Robots, cada uno en su lenguaje nativo, sin soluciones genéricas. La programación se realiza sobre el robot físico, en tu línea, según el estándar ya aprobado por el cliente, sin atajos en zonas de seguridad ni en la lógica de E/S.',
+          answer: 'MA.R.S. programa ABB, KUKA, FANUC, COMAU, Yaskawa, Mitsubishi, Panasonic y Universal Robots, cada uno en su lenguaje nativo, sin soluciones genéricas. La programación se realiza sobre el robot físico, en tu línea, según el estándar ya aprobado por el cliente, sin atajos en zonas de seguridad ni en la lógica de E/S. Las funciones de seguridad, como ABB SafeMove, se configuran y prueban en la célula real.',
         },
         {
           name: 'Puesta en marcha',
           question: '¿Qué incluye la puesta en marcha en planta?',
-          answer: 'La puesta en marcha lleva una célula del encendido a producción: robots, PLC y dispositivos de campo se configuran, conectan en red y ajustan según el estándar aprobado hasta alcanzar el tiempo de ciclo objetivo. Termina cuando el cliente da su aprobación, no cuando el equipo simplemente se enciende.',
+          answer: 'La puesta en marcha lleva una célula del encendido a producción: robots, PLC y dispositivos de campo se configuran, conectan en red y ajustan según el estándar aprobado hasta alcanzar el tiempo de ciclo objetivo, incluidas las pruebas de E/S y de seguridad y la calibración de TCP y work object. Termina cuando el cliente da su aprobación, no cuando el equipo simplemente se enciende.',
         },
         {
           name: 'Visión artificial',
           question: '¿Qué sistemas de visión artificial integra MA.R.S.?',
-          answer: 'MA.R.S. integra sistemas Cognex, ISRA, VMT e INOS para localización de pieza, guiado de robot y control de calidad en línea. Los jobs de visión se ajustan a la variación real de las piezas de tu línea, no a una muestra de laboratorio, para aguantar un turno de producción real.',
+          answer: 'MA.R.S. integra sistemas Cognex, Keyence, ISRA, VMT e INOS para localización de pieza, guiado de robot y control de calidad en línea. Los jobs de visión se ajustan a la variación real de las piezas de tu línea, no a una muestra de laboratorio, para aguantar un turno de producción real.',
         },
         {
           name: 'Programación de PLC',
           question: '¿Qué plataformas de PLC soporta MA.R.S.?',
-          answer: 'Siemens y Allen-Bradley, con tu estándar o con el nuestro, configuración de bus de campo y dispositivos incluida. La lógica se escribe para funcionar junto con la célula robotizada que controla, no se desarrolla aparte para integrarla después.',
+          answer: 'Siemens S7-1200/1500 con TIA Portal (SCL, Safety, PROFINET) y Allen-Bradley, con tu estándar o con el nuestro, configuración de bus de campo y dispositivos incluida. La lógica se escribe para funcionar junto con la célula robotizada que controla, no se desarrolla aparte para integrarla después.',
         },
         {
           name: 'Programación offline y virtual commissioning',
@@ -598,13 +617,17 @@ export const ui = {
           q: '¿El trabajo se realiza en planta o en remoto?',
           a: 'Programación y puesta en marcha se realizan en planta, sobre la línea física, porque alcance, tiempo de ciclo y validación de seguridad requieren la célula real. La programación offline y el virtual commissioning se preparan en remoto de antemano, y luego se validan en planta.',
         },
+        {
+          q: '¿Configuráis y probáis las funciones de seguridad del robot?',
+          a: 'Sí. Configuramos y probamos las funciones de seguridad en la célula real \u2014 por ejemplo zonas y supervisión de velocidad con ABB SafeMove y programas Safety de Siemens \u2014 según ISO 13849-1 e ISO 10218. No emitimos la certificación CE: corresponde al constructor de la línea.',
+        },
       ],
       ctaTitle: '¿Tienes una célula que tiene que producir?',
     },
     careers: {
       eyebrow: 'Empleo',
-      title: 'Buscamos programadores de robots.',
-      body: 'La puesta en marcha necesita gente que sepa leer una planta, no solo un manual. Si eres de esos, envía tu CV. Trabajamos en toda Europa y respondemos a todas las candidaturas.',
+      title: 'Únete a un equipo de puesta en marcha de robots y PLC.',
+      body: 'Ponemos en marcha robots, PLC y sistemas de visión en líneas de automoción en Europa y en todo el mundo. Buscamos programadores de robots y PLC a los que les guste la planta y quieran aprender de compañeros senior. Envía tu CV: respondemos a todas las candidaturas.',
       cta: 'Enviar mi CV',
       form: {
         heading: 'Envía tu CV',
@@ -628,6 +651,8 @@ export const ui = {
       form: {
         heading: 'Envía tu solicitud',
         nameLabel: 'Nombre', emailLabel: 'Correo', phoneLabel: 'Teléfono (opcional)', companyLabel: 'Empresa (opcional)',
+        sourceLabel: '¿Cómo nos has conocido? (opcional)', sourcePlaceholder: 'Selecciona\u2026',
+        sourceOptions: { google: 'Google', bing: 'Bing', ai: 'ChatGPT / asistente de IA', linkedin: 'LinkedIn', referral: 'Recomendación', fair: 'Feria', other: 'Otro' },
         messageLabel: 'Mensaje', messagePlaceholder: 'Layout de la célula, aplicación, ubicación de la planta, fechas previstas\u2026',
         requiredHint: '* Campo obligatorio',
         consentPre: 'He leído y acepto la ', consentLinkText: 'política de privacidad', consentPost: '.',
@@ -696,12 +721,13 @@ export const ui = {
       dataProtectionPost: '.',
     },
     aboutPage: {
-      title: 'Automatización a pie de línea, desde 1997.',
-      lede: 'MA.R.S. Robotic Systems S.L. es un subcontratista técnico con sede en Cullera (Valencia). Fabricantes de automoción, proveedores Tier-1 e integradores de líneas cuentan con nosotros para programar, poner en marcha y optimizar células robotizadas ya instaladas \u2014 en planta, en toda Europa.',
+      title: 'Un equipo para robots, PLC y visión en líneas de automoción.',
+      lede: 'MA.R.S. Robotic Systems S.L. es una empresa de ingeniería con sede en Cullera (Valencia). Un equipo de 5 programadores de robots, PLC y visión artificial pone en marcha líneas de automoción en planta, en Europa y en todo el mundo. No vendemos hardware ni construimos líneas: fabricantes de automoción, proveedores Tier-1 e integradores de líneas cuentan con nosotros para que las líneas ya instaladas produzcan a tiempo de ciclo.',
       facts: {
         automationSince: 'En la automatización industrial desde',
         countries: 'Países con proyectos en planta',
         onSiteSince: 'En planta como MA.R.S. desde',
+        team: 'Programadores de robots, PLC y visión',
         sectors: 'Sectores',
         sectorsValue: 'Automoción \u00b7 Tier-1',
       },
@@ -723,6 +749,14 @@ export const ui = {
         {
           name: 'Discreción por defecto',
           body: 'Los nombres de nuestros clientes no aparecen en nuestra comunicación. Referencias disponibles bajo NDA.',
+        },
+        {
+          name: 'Un equipo, tres disciplinas',
+          body: 'Ponemos en marcha el robot, el PLC y la cámara a la vez. Menos traspasos, arranque más rápido.',
+        },
+        {
+          name: 'Seguridad en la célula real',
+          body: 'Configuramos y probamos las funciones de seguridad, como ABB SafeMove y los programas Safety de Siemens, en la célula real, según ISO 13849-1 e ISO 10218.',
         },
       ],
     },
@@ -894,8 +928,8 @@ export const ui = {
       language: 'Lingua', switchTo: 'Passa a',
     },
     meta: {
-      homeTitle: 'Programmazione robot e messa in servizio in tutta Europa',
-      homeDescription: 'Programmazione robot, messa in servizio e visione artificiale in stabilimento per linee automotive in tutta Europa. ABB, KUKA, FANUC, COMAU, Yaskawa. Sede a Cullera, Spagna.',
+      homeTitle: 'Programmazione robot e PLC per l’automotive',
+      homeDescription: 'Programmazione robot ABB, FANUC, KUKA e COMAU, PLC Siemens, visione Cognex e Keyence per linee automotive. Europa e resto del mondo.',
       contactTitle: 'Contatti — Ingegneri di Programmazione Robot',
       contactDescription: 'Manda il layout cella, l\u2019applicazione e le date. Programmazione robot, messa in servizio e visione artificiale in tutta Europa. Sede a Cullera, Spagna.',
       notFoundTitle: 'Pagina Non Trovata',
@@ -903,20 +937,21 @@ export const ui = {
       privacyDescription: 'Come MA.R.S. Robotic Systems S.L. raccoglie, utilizza e protegge i dati personali inviati tramite questo sito, ai sensi del GDPR.',
       cookiesTitle: 'Cookie Policy',
       cookiesDescription: 'Quali cookie e tecnologie simili utilizza questo sito, per quali finalità, e come gestire il consenso.',
-      careersTitle: 'Lavora con noi — Cerchiamo programmatori robot',
-      careersDescription: 'MA.R.S. Robotic Systems cerca ingegneri per programmazione robot e messa in servizio in tutta Europa. Invia il tuo CV — esperienza ABB, KUKA, FANUC, COMAU, Yaskawa gradita.',
-      servicesTitle: 'Programmazione Robot e Visione Artificiale — Servizi',
-      servicesDescription: 'Programmazione robot, messa in servizio, programmazione PLC e visione artificiale in stabilimento per linee automotive in tutta Europa. ABB, KUKA, FANUC, COMAU.',
-      aboutTitle: 'Azienda \u2014 Specialisti in programmazione e messa in servizio robot',
-      aboutDescription: 'MA.R.S. Robotic Systems S.L.: programmazione e messa in servizio robot in stabilimento per costruttori automotive e fornitori Tier-1. Esperienza nell\u2019automazione industriale dal 1997, progetti in 9 paesi.',
+      careersTitle: 'Lavora con noi: programmatori robot e PLC',
+      careersDescription: 'Cerchiamo programmatori robot e PLC per la messa in servizio di linee automotive in Europa e nel mondo. Candidatura in 2 minuti.',
+      servicesTitle: 'Servizi: robot, PLC e visione artificiale',
+      servicesDescription: 'Programmazione robot e PLC Siemens TIA Portal, visione artificiale, sicurezza e messa in servizio in stabilimento per linee automotive.',
+      aboutTitle: 'Squadra di programmatori robot e PLC',
+      aboutDescription: 'Squadra di 5 programmatori robot, PLC e visione con sede a Cullera (Valencia). Linee automotive in 9 paesi. Fondata nel 2013.',
       legalTitle: 'Note Legali',
       legalDescription: 'Note legali di marsroboticsystems.com: dati identificativi di MA.R.S. Robotic Systems S.L., proprietà intellettuale e condizioni d\u2019uso.',
     },
     hero: {
       eyebrow: 'In linea dal ',
       eyebrowTail: 'Cullera (ES) \u2192 Europa',
-      title: 'Programmazione robot e messa in servizio, sulla tua linea.',
-      lede: 'MA.R.S. Robotic Systems porta l\u2019ingegneria robotica nel tuo stabilimento \u2014 ABB, KUKA, FANUC, COMAU, Yaskawa \u2014 per saldatura, dispensing, visione artificiale e integrazione PLC. Arriviamo a linea ferma e ripartiamo quando produce a tempo ciclo.',
+      title: 'Messa in servizio di robot, PLC e visione per linee automotive.',
+      lede: 'MA.R.S. Robotic Systems porta l\u2019ingegneria di robot, PLC e visione negli stabilimenti automotive \u2014 robot ABB, KUKA, FANUC, COMAU e Yaskawa, PLC Siemens con TIA Portal, visione Cognex e Keyence \u2014 per saldatura, dispensing, assemblaggio e sicurezza (ABB SafeMove). Arriviamo a linea ferma e ripartiamo quando produce a tempo ciclo.',
+      teamLine: 'Squadra di {team}: programmatori robot, PLC e visione \u00b7 {countries} paesi',
       certifiedTraining: 'Formazione certificata',
       ctaPrimary: 'Richiedi un preventivo',
       ctaSecondary: 'Lavora con noi',
@@ -941,7 +976,7 @@ export const ui = {
       items: [
         {
           name: 'Programmazione robot',
-          body: 'ABB, KUKA, FANUC, COMAU, Yaskawa, Mitsubishi, Panasonic, Universal Robots. Linguaggi nativi, lo standard del tuo cliente, senza scorciatoie.'
+          body: 'ABB, KUKA, FANUC, COMAU, Yaskawa, Mitsubishi, Panasonic, Universal Robots. Linguaggi nativi, sicurezza (ABB SafeMove) configurata e testata, lo standard del tuo cliente, senza scorciatoie.'
         },
         {
           name: 'Messa in servizio e avviamento',
@@ -949,11 +984,11 @@ export const ui = {
         },
         {
           name: 'Visione artificiale',
-          body: 'Cognex, ISRA, VMT, INOS. Localizzazione pezzo, guida robot e controllo qualità in linea che regge un turno vero.'
+          body: 'Cognex, Keyence, ISRA, VMT, INOS. Localizzazione pezzo, guida robot e controllo qualità in linea che regge un turno vero.'
         },
         {
           name: 'Programmazione PLC',
-          body: 'Siemens e Allen-Bradley, con il tuo standard o con il nostro. Configurazione bus di campo e dispositivi inclusa.'
+          body: 'Siemens S7-1200/1500 con TIA Portal (SCL, Safety, PROFINET) e Allen-Bradley, con il tuo standard o con il nostro. Configurazione bus di campo e dispositivi inclusa.'
         },
         {
           name: 'Programmazione offline e virtual commissioning',
@@ -977,28 +1012,28 @@ export const ui = {
       ],
     },
     servicesPage: {
-      title: 'Tutto quello che facciamo sulla tua linea.',
+      title: 'Servizi robot, PLC e visione per linee automotive',
       lede: 'Sei servizi, un solo obiettivo: far funzionare l\u2019automazione che hai già, secondo lo standard approvato dal tuo cliente. Niente vendita di hardware, niente costruzione di linee — solo ingegneria in stabilimento.',
       items: [
         {
           name: 'Programmazione robot',
           question: 'Su quali marche di robot programma MA.R.S. in stabilimento?',
-          answer: 'MA.R.S. programma ABB, KUKA, FANUC, COMAU, Yaskawa, Mitsubishi, Panasonic e Universal Robots, ognuno nel proprio linguaggio nativo, senza soluzioni generiche. La programmazione avviene sul robot fisico, sulla tua linea, secondo lo standard già approvato dal cliente, senza scorciatoie su zone di sicurezza o logica I/O.',
+          answer: 'MA.R.S. programma ABB, KUKA, FANUC, COMAU, Yaskawa, Mitsubishi, Panasonic e Universal Robots, ognuno nel proprio linguaggio nativo, senza soluzioni generiche. La programmazione avviene sul robot fisico, sulla tua linea, secondo lo standard già approvato dal cliente, senza scorciatoie su zone di sicurezza o logica I/O. Le funzioni di sicurezza, come ABB SafeMove, vengono configurate e testate sulla cella reale.',
         },
         {
           name: 'Messa in servizio e avviamento',
           question: 'Cosa comprende la messa in servizio in stabilimento?',
-          answer: 'La messa in servizio porta una cella dall\u2019accensione alla produzione: robot, PLC e dispositivi di campo vengono configurati, messi in rete e tarati sullo standard approvato finché la linea non raggiunge il tempo ciclo target. Finisce quando il cliente firma l\u2019accettazione, non quando l\u2019impianto si accende.',
+          answer: 'La messa in servizio porta una cella dall\u2019accensione alla produzione: robot, PLC e dispositivi di campo vengono configurati, messi in rete e tarati sullo standard approvato finché la linea non raggiunge il tempo ciclo target, compresi i test di I/O e sicurezza e la calibrazione di TCP e work object. Finisce quando il cliente firma l\u2019accettazione, non quando l\u2019impianto si accende.',
         },
         {
           name: 'Visione artificiale',
           question: 'Quali sistemi di visione artificiale integra MA.R.S.?',
-          answer: 'MA.R.S. integra sistemi Cognex, ISRA, VMT e INOS per localizzazione pezzo, guida robot e controllo qualità in linea. I job di visione vengono tarati sulla variazione reale dei pezzi della tua linea, non su un campione da laboratorio, per reggere un turno di produzione vero.',
+          answer: 'MA.R.S. integra sistemi Cognex, Keyence, ISRA, VMT e INOS per localizzazione pezzo, guida robot e controllo qualità in linea. I job di visione vengono tarati sulla variazione reale dei pezzi della tua linea, non su un campione da laboratorio, per reggere un turno di produzione vero.',
         },
         {
           name: 'Programmazione PLC',
           question: 'Quali piattaforme PLC supporta MA.R.S.?',
-          answer: 'Siemens e Allen-Bradley, con il tuo standard o con il nostro, configurazione bus di campo e dispositivi inclusa. La logica viene scritta per funzionare insieme alla cella robot che controlla, non sviluppata a parte e integrata dopo.',
+          answer: 'Siemens S7-1200/1500 con TIA Portal (SCL, Safety, PROFINET) e Allen-Bradley, con il tuo standard o con il nostro, configurazione bus di campo e dispositivi inclusa. La logica viene scritta per funzionare insieme alla cella robot che controlla, non sviluppata a parte e integrata dopo.',
         },
         {
           name: 'Programmazione offline e virtual commissioning',
@@ -1025,13 +1060,17 @@ export const ui = {
           q: 'Il lavoro si svolge in stabilimento o da remoto?',
           a: 'Programmazione e messa in servizio avvengono in stabilimento, sulla linea fisica, perché raggiungibilità, tempo ciclo e validazione di sicurezza richiedono la cella reale. Programmazione offline e virtual commissioning vengono preparati da remoto in anticipo, poi validati in stabilimento.',
         },
+        {
+          q: 'Configurate e testate le funzioni di sicurezza dei robot?',
+          a: 'Sì. Configuriamo e testiamo le funzioni di sicurezza sulla cella reale \u2014 per esempio zone e controllo velocità con ABB SafeMove e programmi Safety Siemens \u2014 secondo ISO 13849-1 e ISO 10218. Non rilasciamo la certificazione CE: resta al costruttore della linea.',
+        },
       ],
       ctaTitle: 'Hai una cella che deve produrre?',
     },
     careers: {
       eyebrow: 'Lavora con noi',
-      title: 'Cerchiamo programmatori robot.',
-      body: 'La messa in servizio richiede gente che sappia leggere uno stabilimento, non solo un manuale. Se sei così, mandaci il CV. Lavoriamo in tutta Europa e rispondiamo a ogni candidatura.',
+      title: 'Entra in una squadra di messa in servizio robot e PLC.',
+      body: 'Mettiamo in servizio robot, PLC e sistemi di visione su linee automotive in Europa e nel resto del mondo. Cerchiamo programmatori robot e PLC a cui piace lo stabilimento e che vogliono imparare da colleghi senior. Mandaci il CV: rispondiamo a ogni candidatura.',
       cta: 'Invia il tuo CV',
       form: {
         heading: 'Invia il tuo CV',
@@ -1055,6 +1094,8 @@ export const ui = {
       form: {
         heading: 'Invia la tua richiesta',
         nameLabel: 'Nome', emailLabel: 'Email', phoneLabel: 'Telefono (facoltativo)', companyLabel: 'Azienda (facoltativo)',
+        sourceLabel: 'Come ci hai trovato? (facoltativo)', sourcePlaceholder: 'Seleziona\u2026',
+        sourceOptions: { google: 'Google', bing: 'Bing', ai: 'ChatGPT / assistente AI', linkedin: 'LinkedIn', referral: 'Passaparola', fair: 'Fiera', other: 'Altro' },
         messageLabel: 'Messaggio', messagePlaceholder: 'Layout cella, applicazione, sede stabilimento, date previste\u2026',
         requiredHint: '* Campo obbligatorio',
         consentPre: 'Ho letto e accetto l\u2019', consentLinkText: 'informativa privacy', consentPost: '.',
@@ -1123,12 +1164,13 @@ export const ui = {
       dataProtectionPost: '.',
     },
     aboutPage: {
-      title: 'Automazione a bordo linea, dal 1997.',
-      lede: 'MA.R.S. Robotic Systems S.L. è un subfornitore tecnico con sede a Cullera (Valencia). Costruttori automotive, fornitori Tier-1 e integratori di linea ci chiamano per programmare, mettere in servizio e ottimizzare celle robot già installate \u2014 in stabilimento, in tutta Europa.',
+      title: 'Una squadra per robot, PLC e visione sulle linee automotive.',
+      lede: 'MA.R.S. Robotic Systems S.L. è un\u2019azienda di ingegneria con sede a Cullera (Valencia, Spagna). Una squadra di 5 programmatori robot, PLC e visione artificiale mette in servizio linee automotive in stabilimento, in Europa e nel resto del mondo. Non vendiamo hardware e non costruiamo linee: costruttori automotive, fornitori Tier-1 e integratori di linea ci chiamano per far produrre a tempo ciclo le linee già installate.',
       facts: {
         automationSince: 'Nell\u2019automazione industriale dal',
         countries: 'Paesi con progetti in stabilimento',
         onSiteSince: 'In stabilimento come MA.R.S. dal',
+        team: 'Programmatori robot, PLC e visione',
         sectors: 'Settori',
         sectorsValue: 'Automotive \u00b7 Tier-1',
       },
@@ -1150,6 +1192,14 @@ export const ui = {
         {
           name: 'Riservatezza di default',
           body: 'I nomi dei clienti restano fuori dalla nostra comunicazione. Referenze disponibili sotto NDA.',
+        },
+        {
+          name: 'Una squadra, tre discipline',
+          body: 'Mettiamo in servizio robot, PLC e telecamera insieme. Meno passaggi di consegne, avviamento più rapido.',
+        },
+        {
+          name: 'Sicurezza sulla cella reale',
+          body: 'Configuriamo e testiamo le funzioni di sicurezza, come ABB SafeMove e i programmi Safety Siemens, sulla cella reale, secondo ISO 13849-1 e ISO 10218.',
         },
       ],
     },
@@ -1321,29 +1371,30 @@ export const ui = {
       language: 'Sprache', switchTo: 'Wechseln zu',
     },
     meta: {
-      homeTitle: 'Roboterprogrammierung und Inbetriebnahme in ganz Europa',
-      homeDescription: 'Roboterprogrammierung, Inbetriebnahme und Bildverarbeitung vor Ort für Automotive-Linien in ganz Europa. ABB, KUKA, FANUC, COMAU, Yaskawa. Sitz in Cullera, Spanien.',
+      homeTitle: 'Roboterprogrammierung & SPS für Automotive',
+      homeDescription: 'Roboterprogrammierung (ABB, FANUC, KUKA, COMAU), Siemens-SPS und Bildverarbeitung für Automobillinien. Europa und weltweit.',
       contactTitle: 'Kontakt — Ingenieure für Roboterprogrammierung',
       contactDescription: 'Senden Sie Zellenlayout, Anwendung und Termine. Roboterprogrammierung, Inbetriebnahme und Bildverarbeitung in ganz Europa. Sitz in Cullera, Spanien.',
       notFoundTitle: 'Seite Nicht Gefunden',
-      careersTitle: 'Karriere — Roboterprogrammierer gesucht',
-      careersDescription: 'MA.R.S. Robotic Systems sucht Ingenieure für Roboterprogrammierung und Inbetriebnahme in ganz Europa. Senden Sie Ihren Lebenslauf — Erfahrung mit ABB, KUKA, FANUC, COMAU, Yaskawa von Vorteil.',
+      careersTitle: 'Karriere: Roboter- und SPS-Programmierer',
+      careersDescription: 'Roboter- und SPS-Programmierer (m/w/d) für Inbetriebnahmen von Automobillinien in Europa und weltweit gesucht. Bewerbung in 2 Minuten.',
       privacyTitle: 'Datenschutzerklärung — Wie wir Ihre Daten behandeln',
       privacyDescription: 'Wie MA.R.S. Robotic Systems S.L. personenbezogene Daten, die über diese Website übermittelt werden, gemäß DSGVO erhebt, verwendet und schützt.',
       cookiesTitle: 'Cookie-Richtlinie',
       cookiesDescription: 'Welche Cookies und ähnliche Technologien diese Website verwendet, wozu, und wie Sie Ihre Einwilligung verwalten.',
-      servicesTitle: 'Roboterprogrammierung und Bildverarbeitung — Leistungen',
-      servicesDescription: 'Roboterprogrammierung, Inbetriebnahme, SPS-Programmierung und Bildverarbeitung vor Ort für Automotive-Linien in ganz Europa. ABB, KUKA, FANUC, COMAU, Yaskawa.',
-      aboutTitle: 'Unternehmen \u2014 Spezialisten für Roboterprogrammierung und Inbetriebnahme',
-      aboutDescription: 'MA.R.S. Robotic Systems S.L.: Roboterprogrammierung und Inbetriebnahme vor Ort für Automobilhersteller und Tier-1-Zulieferer. Erfahrung in der Industrieautomation seit 1997, Projekte in 9 Ländern.',
+      servicesTitle: 'Leistungen: Roboter, SPS, Bildverarbeitung',
+      servicesDescription: 'Roboter- und SPS-Programmierung (TIA Portal), Bildverarbeitung, Safety und Inbetriebnahme vor Ort für Automobil-Fertigungslinien.',
+      aboutTitle: 'Team für Roboter, SPS und Bildverarbeitung',
+      aboutDescription: 'Team aus 5 Roboter-, SPS- und Bildverarbeitungs-Programmierern aus Cullera (Spanien). Projekte in 9 Ländern. Gegründet 2013.',
       legalTitle: 'Impressum',
       legalDescription: 'Impressum von marsroboticsystems.com: Anbieterangaben der MA.R.S. Robotic Systems S.L., Urheberrecht und Nutzungsbedingungen.',
     },
     hero: {
       eyebrow: 'Vor Ort seit ',
       eyebrowTail: 'Cullera (ES) \u2192 Europa',
-      title: 'Roboterprogrammierung und Inbetriebnahme \u2013 an Ihrer Linie.',
-      lede: 'MA.R.S. Robotic Systems bringt Robotik-Engineering direkt in Ihr Werk \u2014 ABB, KUKA, FANUC, COMAU, Yaskawa \u2014 für Schweißen, Dosiertechnik, Bildverarbeitung und SPS-Integration. Wir kommen, wenn die Linie steht, und gehen, wenn sie in Taktzeit produziert.',
+      title: 'Inbetriebnahme von Robotern, SPS und Bildverarbeitung für Automobillinien.',
+      lede: 'MA.R.S. Robotic Systems bringt Roboter-, SPS- und Bildverarbeitungs-Engineering direkt in Automobilwerke \u2014 ABB-, KUKA-, FANUC-, COMAU- und Yaskawa-Roboter, Siemens-SPS mit TIA Portal, Cognex- und Keyence-Bildverarbeitung \u2014 für Schweißen, Dosiertechnik, Montage und Safety (ABB SafeMove). Wir kommen, wenn die Linie steht, und gehen, wenn sie in Taktzeit produziert.',
+      teamLine: 'Team aus {team}: Roboter-, SPS- und Vision-Programmierer \u00b7 {countries} Länder',
       certifiedTraining: 'Zertifizierte Schulungen',
       ctaPrimary: 'Angebot anfordern',
       ctaSecondary: 'Mit uns arbeiten',
@@ -1368,7 +1419,7 @@ export const ui = {
       items: [
         {
           name: 'Roboterprogrammierung',
-          body: 'ABB, KUKA, FANUC, COMAU, Yaskawa, Mitsubishi, Panasonic, Universal Robots. Native Sprachen, der Standard Ihres Kunden, keine Abkürzungen.'
+          body: 'ABB, KUKA, FANUC, COMAU, Yaskawa, Mitsubishi, Panasonic, Universal Robots. Native Sprachen, Safety (ABB SafeMove) eingerichtet und getestet, der Standard Ihres Kunden, keine Abkürzungen.'
         },
         {
           name: 'Inbetriebnahme und Hochlauf',
@@ -1376,11 +1427,11 @@ export const ui = {
         },
         {
           name: 'Bildverarbeitung',
-          body: 'Cognex, ISRA, VMT, INOS. Bauteillokalisierung, Roboterführung und Inline-Qualitätskontrolle, die eine echte Schicht übersteht.'
+          body: 'Cognex, Keyence, ISRA, VMT, INOS. Bauteillokalisierung, Roboterführung und Inline-Qualitätskontrolle, die eine echte Schicht übersteht.'
         },
         {
           name: 'SPS-Programmierung',
-          body: 'Siemens und Allen-Bradley, nach Ihrem oder unserem Standard. Feldbus- und Gerätekonfiguration inklusive.'
+          body: 'Siemens S7-1200/1500 mit TIA Portal (SCL, Safety, PROFINET) und Allen-Bradley, nach Ihrem oder unserem Standard. Feldbus- und Gerätekonfiguration inklusive.'
         },
         {
           name: 'Offline-Programmierung und virtuelle Inbetriebnahme',
@@ -1404,28 +1455,28 @@ export const ui = {
       ],
     },
     servicesPage: {
-      title: 'Alles, was wir an Ihrer Linie tun.',
+      title: 'Leistungen: Roboter, SPS und Bildverarbeitung für Automobillinien',
       lede: 'Sechs Leistungen, ein Ziel: die Automatisierung, die Sie bereits haben, nach dem von Ihrem Kunden freigegebenen Standard zum Laufen zu bringen. Kein Hardwareverkauf, kein Linienbau — nur Engineering vor Ort.',
       items: [
         {
           name: 'Roboterprogrammierung',
           question: 'Für welche Robotermarken programmiert MA.R.S. vor Ort?',
-          answer: 'MA.R.S. programmiert ABB, KUKA, FANUC, COMAU, Yaskawa, Mitsubishi, Panasonic und Universal Robots jeweils in der herstellereigenen Sprache, statt mit einer generischen Notlösung. Programmiert wird am physischen Roboter auf Ihrer Linie, nach dem vom Kunden bereits freigegebenen Standard, ohne Abstriche bei Schutzzonen oder E/A-Logik.',
+          answer: 'MA.R.S. programmiert ABB, KUKA, FANUC, COMAU, Yaskawa, Mitsubishi, Panasonic und Universal Robots jeweils in der herstellereigenen Sprache, statt mit einer generischen Notlösung. Programmiert wird am physischen Roboter auf Ihrer Linie, nach dem vom Kunden bereits freigegebenen Standard, ohne Abstriche bei Schutzzonen oder E/A-Logik. Sicherheitsfunktionen wie ABB SafeMove werden an der realen Zelle konfiguriert und getestet.',
         },
         {
           name: 'Inbetriebnahme und Hochlauf',
           question: 'Was umfasst die Inbetriebnahme vor Ort?',
-          answer: 'Die Inbetriebnahme bringt eine Zelle vom Einschalten bis zur Produktion: Roboter, SPS und Feldgeräte werden konfiguriert, vernetzt und abgestimmt, bis die Linie die Ziel-Taktzeit erreicht. Abgeschlossen ist sie erst mit der Freigabe durch den Kunden, nicht mit dem bloßen Einschalten der Anlage.',
+          answer: 'Die Inbetriebnahme bringt eine Zelle vom Einschalten bis zur Produktion: Roboter, SPS und Feldgeräte werden konfiguriert, vernetzt und abgestimmt, bis die Linie die Ziel-Taktzeit erreicht \u2013 einschließlich E/A- und Sicherheitstests sowie TCP- und Werkobjekt-Kalibrierung. Abgeschlossen ist sie erst mit der Freigabe durch den Kunden, nicht mit dem bloßen Einschalten der Anlage.',
         },
         {
           name: 'Bildverarbeitung',
           question: 'Welche Bildverarbeitungssysteme integriert MA.R.S.?',
-          answer: 'MA.R.S. integriert Cognex-, ISRA-, VMT- und INOS-Systeme für Bauteillokalisierung, Roboterführung und Inline-Qualitätskontrolle. Die Vision-Jobs werden auf die reale Bauteilstreuung Ihrer Linie abgestimmt, nicht auf ein Labormuster, damit sie eine echte Produktionsschicht überstehen.',
+          answer: 'MA.R.S. integriert Cognex-, Keyence-, ISRA-, VMT- und INOS-Systeme für Bauteillokalisierung, Roboterführung und Inline-Qualitätskontrolle. Die Vision-Jobs werden auf die reale Bauteilstreuung Ihrer Linie abgestimmt, nicht auf ein Labormuster, damit sie eine echte Produktionsschicht überstehen.',
         },
         {
           name: 'SPS-Programmierung',
           question: 'Welche SPS-Plattformen unterstützt MA.R.S.?',
-          answer: 'Siemens und Allen-Bradley, nach Ihrem oder unserem Standard, Feldbus- und Gerätekonfiguration inklusive. Die Logik wird so geschrieben, dass sie mit der Roboterzelle zusammenspielt, die sie steuert, statt getrennt entwickelt und später integriert zu werden.',
+          answer: 'Siemens S7-1200/1500 mit TIA Portal (SCL, Safety, PROFINET) und Allen-Bradley, nach Ihrem oder unserem Standard, Feldbus- und Gerätekonfiguration inklusive. Die Logik wird so geschrieben, dass sie mit der Roboterzelle zusammenspielt, die sie steuert, statt getrennt entwickelt und später integriert zu werden.',
         },
         {
           name: 'Offline-Programmierung und virtuelle Inbetriebnahme',
@@ -1452,13 +1503,17 @@ export const ui = {
           q: 'Findet die Arbeit vor Ort oder remote statt?',
           a: 'Programmierung und Inbetriebnahme finden vor Ort an der physischen Linie statt, weil Reichweite, Taktzeit und Sicherheitsvalidierung die reale Zelle brauchen. Offline-Programmierung und virtuelle Inbetriebnahme werden vorab remote vorbereitet und anschließend vor Ort validiert.',
         },
+        {
+          q: 'Konfigurieren und testen Sie Sicherheitsfunktionen am Roboter?',
+          a: 'Ja. Wir konfigurieren und testen Sicherheitsfunktionen an der realen Zelle \u2014 zum Beispiel Schutzzonen und Geschwindigkeitsüberwachung mit ABB SafeMove sowie Siemens-Safety-Programme \u2014 nach ISO 13849-1 und ISO 10218. Eine CE-Zertifizierung stellen wir nicht aus: Sie bleibt beim Linienbauer.',
+        },
       ],
       ctaTitle: 'Haben Sie eine Zelle, die produzieren muss?',
     },
     careers: {
       eyebrow: 'Karriere',
-      title: 'Wir suchen Roboterprogrammierer.',
-      body: 'Inbetriebnahme braucht Leute, die ein Werk lesen können, nicht nur ein Handbuch. Wenn das auf Sie zutrifft, senden Sie uns Ihren Lebenslauf. Wir arbeiten europaweit und beantworten jede Bewerbung.',
+      title: 'Werden Sie Teil eines Inbetriebnahme-Teams für Roboter und SPS.',
+      body: 'Wir nehmen Roboter, SPS und Bildverarbeitungssysteme an Automobillinien in Europa und weltweit in Betrieb. Wir suchen Roboter- und SPS-Programmierer (m/w/d), die gern in der Fertigung arbeiten und von erfahrenen Kollegen lernen wollen. Senden Sie uns Ihren Lebenslauf: Wir beantworten jede Bewerbung.',
       cta: 'Lebenslauf senden',
       form: {
         heading: 'Lebenslauf senden',
@@ -1482,6 +1537,8 @@ export const ui = {
       form: {
         heading: 'Anfrage senden',
         nameLabel: 'Name', emailLabel: 'E-Mail', phoneLabel: 'Telefon (optional)', companyLabel: 'Unternehmen (optional)',
+        sourceLabel: 'Wie haben Sie uns gefunden? (optional)', sourcePlaceholder: 'Bitte wählen\u2026',
+        sourceOptions: { google: 'Google', bing: 'Bing', ai: 'ChatGPT / KI-Assistent', linkedin: 'LinkedIn', referral: 'Empfehlung', fair: 'Messe', other: 'Sonstiges' },
         messageLabel: 'Nachricht', messagePlaceholder: 'Zellenlayout, Anwendung, Werksstandort, geplante Termine\u2026',
         requiredHint: '* Pflichtfeld',
         consentPre: 'Ich habe die ', consentLinkText: 'Datenschutzerklärung', consentPost: ' gelesen und akzeptiere sie.',
@@ -1550,12 +1607,13 @@ export const ui = {
       dataProtectionPost: ' beschrieben.',
     },
     aboutPage: {
-      title: 'Automatisierung an der Linie, seit 1997.',
-      lede: 'MA.R.S. Robotic Systems S.L. ist ein technischer Subunternehmer mit Sitz in Cullera (Valencia, Spanien). Automobilhersteller, Tier-1-Zulieferer und Linienintegratoren holen uns, um bereits installierte Roboterzellen zu programmieren, in Betrieb zu nehmen und zu optimieren \u2014 vor Ort, in ganz Europa.',
+      title: 'Ein Team für Roboter, SPS und Bildverarbeitung an Automobillinien.',
+      lede: 'MA.R.S. Robotic Systems S.L. ist ein Engineering-Unternehmen mit Sitz in Cullera (Valencia, Spanien). Ein Team aus 5 Roboter-, SPS- und Bildverarbeitungsprogrammierern nimmt Automobil-Fertigungslinien vor Ort in Betrieb \u2013 in Europa und weltweit. Wir verkaufen keine Hardware und bauen keine Linien: Automobilhersteller, Tier-1-Zulieferer und Linienintegratoren holen uns, damit bereits installierte Linien in Taktzeit produzieren.',
       facts: {
         automationSince: 'In der Industrieautomation seit',
         countries: 'Länder mit Projekten vor Ort',
         onSiteSince: 'Als MA.R.S. vor Ort seit',
+        team: 'Roboter-, SPS- und Vision-Programmierer',
         sectors: 'Branchen',
         sectorsValue: 'Automotive \u00b7 Tier-1',
       },
@@ -1577,6 +1635,14 @@ export const ui = {
         {
           name: 'Diskretion als Standard',
           body: 'Kundennamen bleiben aus unserer Kommunikation heraus. Referenzen auf Anfrage unter NDA.',
+        },
+        {
+          name: 'Ein Team, drei Disziplinen',
+          body: 'Wir nehmen Roboter, SPS und Kamera gemeinsam in Betrieb. Weniger Schnittstellen, schnellerer Hochlauf.',
+        },
+        {
+          name: 'Sicherheit an der realen Zelle',
+          body: 'Wir konfigurieren und testen Sicherheitsfunktionen wie ABB SafeMove und Siemens-Safety-Programme an der realen Zelle, nach ISO 13849-1 und ISO 10218.',
         },
       ],
     },

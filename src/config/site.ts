@@ -27,6 +27,9 @@ export const SITE = {
    *  useranno al posto di questo. */
   linkedin: 'https://www.linkedin.com/in/ciro-capelletta/',
   linkedinCompany: null as string | null,
+  /** Scheda Google Business Profile (URL "Condividi" della scheda, es. https://maps.app.goo.gl/...
+   *  oppure https://www.google.com/maps?cid=...). Finché è null non compare nel JSON-LD. */
+  googleBusinessProfile: null as string | null,
   /** CIF nazionale spagnolo. */
   vatId: 'B93254803',
   /** NIF-IVA intracomunitario (fatturazione UE / operazioni transfrontaliere). Verificato. */
@@ -47,6 +50,40 @@ export const CEO = {
 } as const;
 
 /** Formazione certificata dal costruttore: solo attestati effettivamente posseduti. */
+/** Dimensione e composizione della squadra: alimenta Home (riga sotto la lede), About e JSON-LD
+ *  (numberOfEmployees). Se cambia, aggiornare anche i testi con "5" in i18n/ui.ts
+ *  (meta aboutDescription, aboutPage.lede) e public/llms.txt / llms-full.txt. */
+export const TEAM = {
+  size: 5,
+  composition: '1 senior lead programmer (robot, PLC, vision), 2 robot programmers, 2 PLC programmers',
+} as const;
+
+/** Lingue in cui la squadra lavora con i clienti (JSON-LD knowsLanguage / contactPoint). */
+export const TEAM_LANGUAGES = ['en', 'es', 'it', 'pl', 'de'] as const;
+/** Lingue del CEO (nodo Person). */
+export const CEO_LANGUAGES = ['it', 'es', 'en', 'pl'] as const;
+
+/** Testo fisso dell'entità per JSON-LD: deve restare identico su tutte le pagine
+ *  e coerente con LinkedIn, Google Business Profile e directory. */
+export const ORG_DESCRIPTION =
+  'Engineering company in Cullera (Valencia, Spain). A team of 5 robot, PLC and machine vision programmers commissions automotive production lines on site, in Europe and worldwide. Founded in 2013.';
+
+/** Area servita in schema.org: Europa + resto del mondo (non solo UE). */
+export const AREA_SERVED_SCHEMA = [
+  { '@type': 'Place', name: 'Europe' },
+  { '@type': 'Place', name: 'Worldwide' },
+];
+
+/** Competenze dichiarate in JSON-LD (knowsAbout) e llms.txt, oltre alle marche. */
+export const SKILLS = [
+  'Industrial robot programming', 'Robot commissioning', 'Automotive production lines',
+  'ABB RAPID', 'ABB SafeMove', 'KUKA KRL', 'Siemens S7-1500', 'Siemens S7-1200', 'TIA Portal',
+  'SCL', 'Siemens Safety', 'PROFINET', 'Cognex In-Sight', 'Machine vision',
+  'TCP calibration', 'Work object calibration', 'ISO 13849-1', 'ISO 10218',
+  'PLC programming', 'Offline programming', 'Virtual commissioning', 'Cycle time optimization',
+  'Resistance spot welding', 'Sealing and dispensing', 'Roller hemming', 'Electric motor assembly',
+] as const;
+
 export const CERTIFIED_TRAINING = ['ABB', 'FANUC', 'KUKA', 'Cognex'] as const;
 
 /** Piattaforme robot su cui MA.R.S. programma. Testo, non loghi: evita il nodo licenze marchi. */
@@ -56,7 +93,7 @@ export const ROBOT_PLATFORMS = [
 ] as const;
 
 export const CONTROL_PLATFORMS = ['Siemens', 'Allen-Bradley'] as const;
-export const VISION_PLATFORMS = ['Cognex', 'ISRA', 'VMT', 'INOS'] as const;
+export const VISION_PLATFORMS = ['Cognex', 'Keyence', 'ISRA', 'VMT', 'INOS'] as const;
 
 export type ApplicationKey =
   | 'sealing' | 'welding' | 'hemming' | 'motorAssembly';

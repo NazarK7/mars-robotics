@@ -65,6 +65,18 @@ const inputClass =
       class={`${inputClass} resize-y`}></textarea>
   </label>
 
+  <!-- Misura da dove arrivano i clienti (Google, Bing, assistenti AI, LinkedIn…).
+       Valori fissi, validati in /api/contact. -->
+  <label class="block text-sm">
+    <span class="text-steel-200">{f.sourceLabel}</span>
+    <select name="source" class={inputClass}>
+      <option value="">{f.sourcePlaceholder}</option>
+      {Object.entries(f.sourceOptions).map(([value, label]) => (
+        <option value={value}>{label}</option>
+      ))}
+    </select>
+  </label>
+
   <label class="flex items-start gap-2.5 text-xs text-steel-400">
     <input
       type="checkbox"
