@@ -30,6 +30,9 @@ MA.R.S. Robotic Systems S.L. does not sell hardware and does not build lines. Li
 - [ABB robot programming](https://marsroboticsystems.com/en/services/abb-robot-programming/): RAPID, SafeMove, TCP/work object calibration
 - [FANUC robot programming](https://marsroboticsystems.com/en/services/fanuc-robot-programming/): programming, safety tests, TCP/frame calibration
 - [KUKA robot programming](https://marsroboticsystems.com/en/services/kuka-robot-programming/): KRL, safety tests, TCP/base calibration
+- [COMAU robot programming](https://marsroboticsystems.com/en/services/comau-robot-programming/): programming, safety tests, TCP/frame calibration
+- [Siemens PLC programming](https://marsroboticsystems.com/en/services/siemens-plc-programming/): S7-1200/1500, TIA Portal, SCL, Safety, PROFINET
+- [Projects](https://marsroboticsystems.com/en/projects/): automotive plants, applications and periods (customer names under NDA)
 - [Team and company](https://marsroboticsystems.com/en/about/): team, key facts, certified training
 - [Careers](https://marsroboticsystems.com/en/careers/): robot and PLC programmer jobs with travel
 - [Contact](https://marsroboticsystems.com/en/contact/): request a quote with cell layout, application and dates

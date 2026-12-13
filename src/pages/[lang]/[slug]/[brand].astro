@@ -9,7 +9,7 @@ import { LOCALES, type Locale } from "../../../i18n/ui";
 import { ROUTES } from "../../../i18n/routes";
 import { useTranslations, absoluteUrl, pathFor } from "../../../i18n/utils";
 import {
-  BRAND_KEYS, BRAND_PAGES, BRAND_SLUGS, BRAND_NAMES, brandFaq, brandPathRest,
+  BRAND_KEYS, BRAND_PAGES, BRAND_SLUGS, BRAND_SERVICE_TYPE, brandFaq, brandPathRest,
   type BrandKey,
 } from "../../../i18n/brandPages";
 import { SITE, AREA_SERVED_SCHEMA } from "../../../config/site";
@@ -51,7 +51,7 @@ const extraGraph = [
     "@type": "Service",
     "@id": `${canonical}#service`,
     name: page.h1,
-    serviceType: `${BRAND_NAMES[brandKey]} industrial robot programming and commissioning`,
+    serviceType: BRAND_SERVICE_TYPE[brandKey],
     description: page.lede,
     provider: { "@id": `${SITE.url}/#organization` },
     areaServed: AREA_SERVED_SCHEMA,

@@ -18,5 +18,5 @@ export const ROUTES = {
 export type RouteKey = keyof typeof ROUTES;
 
 export const SLUG_ROUTE_KEYS = [
-  'services', 'about', 'contact', 'careers',
+  'services', 'projects', 'about', 'contact', 'careers',
 ] as const satisfies readonly RouteKey[];

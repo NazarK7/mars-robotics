@@ -11,6 +11,8 @@ import {
   AREA_SERVED_SCHEMA, SKILLS, ROBOT_PLATFORMS, VISION_PLATFORMS, CONTROL_PLATFORMS,
 } from '../../config/site';
 import { LOCALE_META, LOCALES, type Locale } from '../../i18n/ui';
+import { BRAND_KEYS, BRAND_SLUGS, BRAND_SERVICE_TYPE } from '../../i18n/brandPages';
+import { pathFor } from '../../i18n/utils';
 
 interface Props {
   locale: Locale; pageUrl: string; pageTitle: string; pageDescription: string;
@@ -59,6 +61,18 @@ const graph = {
       },
       ...(orgSameAs.length ? { sameAs: orgSameAs } : {}),
       areaServed: AREA_SERVED_SCHEMA,
+      // Catalogo servizi: collega l'azienda alle pagine per marca (stessi @id dei nodi Service).
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Robot and PLC programming and commissioning services',
+        itemListElement: BRAND_KEYS.map((k) => {
+          const url = `${SITE.url}${pathFor('en', 'services', BRAND_SLUGS[k].en)}`;
+          return {
+            '@type': 'Offer',
+            itemOffered: { '@type': 'Service', '@id': `${url}#service`, name: BRAND_SERVICE_TYPE[k], url },
+          };
+        }),
+      },
       knowsLanguage: [...TEAM_LANGUAGES],
       knowsAbout: [...new Set([...SKILLS, ...ROBOT_PLATFORMS, ...VISION_PLATFORMS, ...CONTROL_PLATFORMS])],
       contactPoint: [{

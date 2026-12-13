@@ -115,13 +115,15 @@ export function cityName(city: CityName, locale: Locale): string {
  *  profilo LinkedIn; il nome dell'OEM resta fuori finché non arriva autorizzazione
  *  scritta (vedi nota marchi). */
 export const DEPLOYMENTS: ReadonlyArray<{
+  /** Chiave stabile: collega il progetto al case study in i18n/projectsPage.ts. */
+  id: string;
   city: CityName; country: string; app: ApplicationKey; from: number; to: number;
 }> = [
-  { city: { en: 'Brussels', es: 'Bruselas', it: 'Bruxelles', de: 'Brüssel' },
+  { id: 'brussels-sealing', city: { en: 'Brussels', es: 'Bruselas', it: 'Bruxelles', de: 'Brüssel' },
                                        country: 'BE', app: 'sealing',       from: 2017, to: 2019 },
-  { city: 'Sant’Agata Bolognese', country: 'IT', app: 'sealing',       from: 2018, to: 2018 },
-  { city: 'Liverpool',                 country: 'GB', app: 'welding',       from: 2018, to: 2019 },
-  { city: 'Zwickau',                   country: 'DE', app: 'welding',       from: 2021, to: 2022 },
-  { city: 'Stuttgart',                 country: 'DE', app: 'hemming',       from: 2022, to: 2023 },
-  { city: 'Floby',                     country: 'SE', app: 'motorAssembly', from: 2025, to: 2026 },
+  { id: 'santagata-sealing', city: 'Sant’Agata Bolognese', country: 'IT', app: 'sealing',       from: 2018, to: 2018 },
+  { id: 'liverpool-welding', city: 'Liverpool',                 country: 'GB', app: 'welding',       from: 2018, to: 2019 },
+  { id: 'zwickau-welding', city: 'Zwickau',                   country: 'DE', app: 'welding',       from: 2021, to: 2022 },
+  { id: 'stuttgart-hemming', city: 'Stuttgart',                 country: 'DE', app: 'hemming',       from: 2022, to: 2023 },
+  { id: 'floby-motor-assembly', city: 'Floby',                     country: 'SE', app: 'motorAssembly', from: 2025, to: 2026 },
 ];
