@@ -26,7 +26,7 @@ export const SITE = {
    *  su LinkedIn, metterla in `linkedinCompany`: footer e schema.org la
    *  useranno al posto di questo. */
   linkedin: 'https://www.linkedin.com/in/ciro-capelletta/',
-  linkedinCompany: null as string | null,
+  linkedinCompany: 'https://www.linkedin.com/company/ma.r.s.-robotic-systems/' as string | null,
   /** Scheda Google Business Profile (URL "Condividi" della scheda, es. https://maps.app.goo.gl/...
    *  oppure https://www.google.com/maps?cid=...). Finché è null non compare nel JSON-LD. */
   googleBusinessProfile: null as string | null,
