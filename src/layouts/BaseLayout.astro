@@ -33,7 +33,10 @@ const {
 const alternates = alternatesFor(routeKey);
 const canonical = absoluteUrl(SITE.url, pathFor(locale, routeKey));
 const meta = LOCALE_META[locale];
-const fullTitle = `${title} | ${SITE.shortName}`;
+// Title: parole chiave all'inizio, marchio in coda. Nome completo se il title
+// resta entro 60 caratteri (oltre Google lo taglia), altrimenti "MA.R.S.".
+const brandedTitle = `${title} | ${SITE.shortName}`;
+const fullTitle = brandedTitle.length <= 60 ? brandedTitle : `${title} | MA.R.S.`;
 ---
 
 <!doctype html>
@@ -74,7 +77,7 @@ const fullTitle = `${title} | ${SITE.shortName}`;
       alternates.map(({ locale: l, path }) => (
         <link
           rel="alternate"
-          hreflang={LOCALE_META[l].htmlLang}
+          hreflang={LOCALE_META[l].hreflang}
           href={absoluteUrl(SITE.url, path)}
         />
       ))

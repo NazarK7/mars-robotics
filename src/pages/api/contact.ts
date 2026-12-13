@@ -28,6 +28,15 @@ export const POST: APIRoute = async ({ request }) => {
   const message = textField(formData, 'message');
   const consent = formData.get('consent') === 'on';
 
+  // "Come ci hai trovato?" (facoltativo). Solo valori noti; viene salvato in coda
+  // al messaggio, così non serve cambiare lo schema del database.
+  const SOURCES: Record<string, string> = {
+    google: 'Google', bing: 'Bing', ai: 'ChatGPT / assistente AI', linkedin: 'LinkedIn',
+    referral: 'Passaparola', fair: 'Fiera', other: 'Altro',
+  };
+  const sourceKey = String(formData.get('source') ?? '');
+  const source = Object.hasOwn(SOURCES, sourceKey) ? SOURCES[sourceKey] : '';
+
   if (!name) {
     return new Response(JSON.stringify({ success: false, error: 'missing_name' }), { status: 400 });
   }
@@ -41,6 +50,8 @@ export const POST: APIRoute = async ({ request }) => {
     return new Response(JSON.stringify({ success: false, error: 'missing_contact' }), { status: 400 });
   }
 
+  const storedMessage = source ? `${message}\n\n— Come ci ha trovato: ${source}` : message;
+
   const sql = getDb();
   const ipHash = hashIp(getClientIp(request));
   const allowed = await checkRateLimit(sql, ipHash, 'contact');
@@ -50,13 +61,13 @@ export const POST: APIRoute = async ({ request }) => {
 
   await sql`
     INSERT INTO contact_submissions (locale, name, email, phone, company, message, consent_given)
-    VALUES (${locale}, ${name}, ${email || null}, ${phone || null}, ${company || null}, ${message}, ${consent})
+    VALUES (${locale}, ${name}, ${email || null}, ${phone || null}, ${company || null}, ${storedMessage}, ${consent})
   `;
 
   try {
     await sendNotification(
       `Nuovo contatto dal sito: ${name}${company ? ` (${company})` : ''}`,
-      `Nome: ${name}\nEmail: ${email || '-'}\nTelefono: ${phone || '-'}\nAzienda: ${company || '-'}\nLingua del sito: ${locale.toUpperCase()}\n\nMessaggio:\n${message}\n\n` +
+      `Nome: ${name}\nEmail: ${email || '-'}\nTelefono: ${phone || '-'}\nAzienda: ${company || '-'}\nLingua del sito: ${locale.toUpperCase()}\nCome ci ha trovato: ${source || '-'}\n\nMessaggio:\n${message}\n\n` +
         (email ? `Rispondi a questa email per scrivere direttamente a ${name}.\n` : '') +
         `Pannello richieste: ${ADMIN_URL}`,
       email ? { email, name } : undefined

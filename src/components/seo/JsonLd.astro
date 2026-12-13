@@ -1,7 +1,16 @@
 ---
 // src/components/seo/JsonLd.astro
-import { SITE, FOUNDED_YEAR, ROBOT_PLATFORMS, VISION_PLATFORMS, CONTROL_PLATFORMS } from '../../config/site';
-import { LOCALE_META, type Locale } from '../../i18n/ui';
+//
+// Grafo schema.org comune a tutte le pagine: Organization (+ ProfessionalService),
+// Person (CEO e fondatore), WebSite, WebPage. I dati dell'entità sono FISSI
+// (non dipendono dalla pagina) e devono coincidere con LinkedIn, Google Business
+// Profile e directory: è così che motori di ricerca e assistenti AI capiscono che
+// "MA.R.S. Robotic Systems" di Cullera è un'unica azienda (il nome è ambiguo).
+import {
+  SITE, CEO, FOUNDED_YEAR, TEAM, TEAM_LANGUAGES, CEO_LANGUAGES, ORG_DESCRIPTION,
+  AREA_SERVED_SCHEMA, SKILLS, ROBOT_PLATFORMS, VISION_PLATFORMS, CONTROL_PLATFORMS,
+} from '../../config/site';
+import { LOCALE_META, LOCALES, type Locale } from '../../i18n/ui';
 
 interface Props {
   locale: Locale; pageUrl: string; pageTitle: string; pageDescription: string;
@@ -12,6 +21,13 @@ const { locale, pageUrl, pageTitle, pageDescription, extraGraph = [] } = Astro.p
 
 const orgId = `${SITE.url}/#organization`;
 const siteId = `${SITE.url}/#website`;
+const ceoId = `${SITE.url}/#ceo`;
+
+// sameAs = profili della STESSA entità (azienda). Il profilo personale del CEO
+// sta nel nodo Person. Si attivano da soli quando gli URL sono in config/site.ts.
+const orgSameAs = [SITE.linkedinCompany, SITE.googleBusinessProfile].filter(
+  (u): u is string => Boolean(u),
+);
 
 const graph = {
   '@context': 'https://schema.org',
@@ -21,12 +37,18 @@ const graph = {
       '@id': orgId,
       name: SITE.shortName,
       legalName: SITE.legalName,
+      alternateName: ['MARS Robotic Systems', 'MA.R.S.'],
       url: SITE.url,
       logo: `${SITE.url}/logo/logo-mars.svg`,
+      image: `${SITE.url}/og/default.jpg`,
+      description: ORG_DESCRIPTION,
       email: SITE.email,
       telephone: SITE.phone,
       foundingDate: String(FOUNDED_YEAR),
-      description: pageDescription,
+      founder: { '@id': ceoId },
+      numberOfEmployees: { '@type': 'QuantitativeValue', value: TEAM.size },
+      taxID: SITE.vatId,
+      vatID: SITE.vatIdEU,
       address: {
         '@type': 'PostalAddress',
         streetAddress: SITE.street,
@@ -35,32 +57,40 @@ const graph = {
         addressRegion: SITE.region,
         addressCountry: SITE.country,
       },
-      // sameAs = stessa entità: solo la pagina aziendale. Il profilo personale
-      // del CEO sta nel nodo Person della pagina About.
-      ...(SITE.linkedinCompany ? { sameAs: [SITE.linkedinCompany] } : {}),
-      areaServed: ['ES', 'DE', 'IT', 'FR', 'GB', 'SE', 'BE', 'NL', 'PL', 'CZ', 'AT', 'PT', 'HU', 'SK', 'RO'],
-      knowsAbout: [
-        'Industrial robot programming', 'Robot commissioning', 'Machine vision',
-        'PLC programming', 'Offline programming', 'Virtual commissioning',
-        'Cycle time optimization', 'Resistance spot welding', 'Sealing and dispensing',
-        'Roller hemming', ...ROBOT_PLATFORMS, ...VISION_PLATFORMS, ...CONTROL_PLATFORMS,
-      ],
+      ...(orgSameAs.length ? { sameAs: orgSameAs } : {}),
+      areaServed: AREA_SERVED_SCHEMA,
+      knowsLanguage: [...TEAM_LANGUAGES],
+      knowsAbout: [...new Set([...SKILLS, ...ROBOT_PLATFORMS, ...VISION_PLATFORMS, ...CONTROL_PLATFORMS])],
       contactPoint: [{
         '@type': 'ContactPoint',
         contactType: 'sales',
         email: SITE.email,
         telephone: SITE.phone,
-        availableLanguage: ['en', 'es', 'it', 'de'],
-        areaServed: 'EU',
+        availableLanguage: [...TEAM_LANGUAGES],
       }],
+    },
+    {
+      '@type': 'Person',
+      '@id': ceoId,
+      name: CEO.name,
+      jobTitle: 'CEO, senior robot, PLC and machine vision programmer',
+      worksFor: { '@id': orgId },
+      knowsLanguage: [...CEO_LANGUAGES],
+      knowsAbout: [
+        'ABB RAPID', 'ABB SafeMove', 'FANUC', 'KUKA KRL', 'COMAU', 'Siemens TIA Portal',
+        'Cognex In-Sight', 'Keyence', 'ISO 13849-1', 'ISO 10218',
+      ],
+      sameAs: [SITE.linkedin],
+      ...(CEO.photo ? { image: `${SITE.url}${CEO.photo}` } : {}),
     },
     {
       '@type': 'WebSite',
       '@id': siteId,
       url: SITE.url,
       name: SITE.shortName,
+      alternateName: 'MA.R.S.',
       publisher: { '@id': orgId },
-      inLanguage: LOCALE_META[locale].htmlLang,
+      inLanguage: LOCALES.map((l) => LOCALE_META[l].hreflang),
     },
     {
       '@type': 'WebPage',
