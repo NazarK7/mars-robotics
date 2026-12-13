@@ -12,7 +12,7 @@ const { locale, brand } = Astro.props;
 const t = useTranslations(locale);
 const copy = BRAND_PAGES[locale];
 const page = copy.brands[brand];
-const items = [...page.items, ...copy.commonItems];
+const items = [...page.items, ...(page.commonItems ?? copy.commonItems)];
 const faq = brandFaq(locale, brand);
 const others = BRAND_KEYS.filter((k) => k !== brand);
 ---

@@ -32,6 +32,27 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
+# Meta AI
+User-agent: meta-externalagent
+Allow: /
+
+User-agent: meta-externalfetcher
+Allow: /
+
+# Mistral (Le Chat), DuckDuckGo AI answers, Amazon (Alexa / Rufus)
+User-agent: MistralAI-User
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+# Common Crawl: dataset used to train many language models
+User-agent: CCBot
+Allow: /
+
 # All other crawlers (Googlebot, Bingbot, etc.)
 User-agent: *
 Allow: /
