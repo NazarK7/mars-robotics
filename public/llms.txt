@@ -22,6 +22,7 @@ MA.R.S. Robotic Systems S.L. does not sell hardware and does not build lines. Li
 - Customers: line integrators, automotive OEMs, Tier-1 suppliers
 - Area: Europe and worldwide
 - Contact: info@marsroboticsystems.com, +34 601 367 010
+- LinkedIn: https://www.linkedin.com/company/ma.r.s.-robotic-systems/
 
 ## Pages
 - [Home](https://marsroboticsystems.com/en/): services, platforms, deployment log
