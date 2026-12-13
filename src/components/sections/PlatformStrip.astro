@@ -1,20 +1,28 @@
 ---
 // src/components/sections/PlatformStrip.astro
 import { type Locale } from '../../i18n/ui';
-import { useTranslations } from '../../i18n/utils';
+import { useTranslations, pathFor } from '../../i18n/utils';
+import { BRAND_KEYS, BRAND_NAMES, BRAND_SLUGS } from '../../i18n/brandPages';
 import { ROBOT_PLATFORMS, CONTROL_PLATFORMS, VISION_PLATFORMS } from '../../config/site';
 
 interface Props { locale: Locale; }
 const { locale } = Astro.props;
 const t = useTranslations(locale);
 const all = [...ROBOT_PLATFORMS, ...CONTROL_PLATFORMS, ...VISION_PLATFORMS];
+// Le marche con pagina dedicata diventano link (link interni utili a Google e alle AI).
+const brandHref = (p: string) => {
+  const k = BRAND_KEYS.find((key) => BRAND_NAMES[key] === p);
+  return k ? pathFor(locale, 'services', BRAND_SLUGS[k][locale]) : null;
+};
 ---
 <section class="border-b border-steel-800 bg-steel-900/30">
   <div class="mx-auto max-w-[1400px] px-5 py-10 lg:px-10">
     <h2 class="mb-6 font-mono text-[11px] uppercase tracking-[0.2em] text-steel-500">{t.platforms.title}</h2>
     <ul class="flex flex-wrap items-center gap-x-8 gap-y-4">
       {all.map((p) => (
-        <li class="font-display text-lg font-semibold tracking-tight text-steel-400 transition-colors hover:text-steel-50">{p}</li>
+        <li class="font-display text-lg font-semibold tracking-tight text-steel-400 transition-colors hover:text-steel-50">
+          {brandHref(p) ? <a href={brandHref(p)} class="underline decoration-steel-700 underline-offset-4 hover:text-brand">{p}</a> : p}
+        </li>
       ))}
     </ul>
     <p class="mt-8 max-w-[80ch] text-[11px] leading-relaxed text-steel-500">{t.platforms.note}</p>

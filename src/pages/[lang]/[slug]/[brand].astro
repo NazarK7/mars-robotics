@@ -1,0 +1,95 @@
+---
+// src/pages/[lang]/[slug]/[brand].astro
+//
+// Pagine servizio per marca robot sotto la route "services" di ogni lingua:
+// /en/services/abb-robot-programming/, /it/servizi/programmazione-robot-abb/ ...
+// Testi in i18n/brandPages.ts. hreflang, canonical e switcher di lingua usano
+// pathRest perché lo slug della marca cambia da lingua a lingua.
+import { LOCALES, type Locale } from "../../../i18n/ui";
+import { ROUTES } from "../../../i18n/routes";
+import { useTranslations, absoluteUrl, pathFor } from "../../../i18n/utils";
+import {
+  BRAND_KEYS, BRAND_PAGES, BRAND_SLUGS, BRAND_NAMES, brandFaq, brandPathRest,
+  type BrandKey,
+} from "../../../i18n/brandPages";
+import { SITE, AREA_SERVED_SCHEMA } from "../../../config/site";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Header from "../../../components/layout/Header.astro";
+import Footer from "../../../components/layout/Footer.astro";
+import BrandServicePage from "../../../components/sections/BrandServicePage.astro";
+
+export function getStaticPaths() {
+  return LOCALES.flatMap((lang) =>
+    BRAND_KEYS.map((brand) => ({
+      params: { lang, slug: ROUTES.services[lang], brand: BRAND_SLUGS[brand][lang] },
+      props: { brandKey: brand },
+    })),
+  );
+}
+
+const { brandKey } = Astro.props as { brandKey: BrandKey };
+const locale = Astro.params.lang as Locale;
+const t = useTranslations(locale);
+const copy = BRAND_PAGES[locale];
+const page = copy.brands[brandKey];
+const pathRest = brandPathRest(brandKey);
+
+const servicesUrl = absoluteUrl(SITE.url, pathFor(locale, "services"));
+const canonical = absoluteUrl(SITE.url, pathFor(locale, "services", BRAND_SLUGS[brandKey][locale]));
+
+const extraGraph = [
+  {
+    "@type": "BreadcrumbList",
+    "@id": `${canonical}#breadcrumb`,
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: SITE.shortName, item: SITE.url },
+      { "@type": "ListItem", position: 2, name: t.meta.servicesTitle, item: servicesUrl },
+      { "@type": "ListItem", position: 3, name: page.h1, item: canonical },
+    ],
+  },
+  {
+    "@type": "Service",
+    "@id": `${canonical}#service`,
+    name: page.h1,
+    serviceType: `${BRAND_NAMES[brandKey]} industrial robot programming and commissioning`,
+    description: page.lede,
+    provider: { "@id": `${SITE.url}/#organization` },
+    areaServed: AREA_SERVED_SCHEMA,
+    audience: {
+      "@type": "BusinessAudience",
+      audienceType: "Automotive OEMs, Tier-1 suppliers and line integrators",
+    },
+    url: canonical,
+  },
+  {
+    "@type": "FAQPage",
+    "@id": `${canonical}#faq`,
+    mainEntity: brandFaq(locale, brandKey).map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  locale={locale}
+  routeKey="services"
+  pathRest={pathRest}
+  title={page.title}
+  description={page.description}
+  extraGraph={extraGraph}
+>
+  <a
+    href="#main"
+    class="sr-only focus:not-sr-only focus:fixed focus:z-[100] focus:m-3 focus:bg-brand focus:px-4 focus:py-2 focus:font-display focus:text-sm focus:font-bold focus:uppercase focus:tracking-wider focus:text-brand-ink"
+  >
+    {t.nav.skipToContent}
+  </a>
+  <Header locale={locale} routeKey="services" pathRest={pathRest} />
+  <main id="main">
+    <BrandServicePage locale={locale} brand={brandKey} />
+  </main>
+  <Footer locale={locale} />
+</BaseLayout>

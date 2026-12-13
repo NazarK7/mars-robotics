@@ -51,6 +51,9 @@ Plant, application and period. Customer names available under NDA only — MA.R.
 
 - [Home](https://marsroboticsystems.com/en/)
 - [Services](https://marsroboticsystems.com/en/services/)
+- [ABB robot programming](https://marsroboticsystems.com/en/services/abb-robot-programming/)
+- [FANUC robot programming](https://marsroboticsystems.com/en/services/fanuc-robot-programming/)
+- [KUKA robot programming](https://marsroboticsystems.com/en/services/kuka-robot-programming/)
 - [About](https://marsroboticsystems.com/en/about/)
 - [Contact](https://marsroboticsystems.com/en/contact/)
 - [Careers](https://marsroboticsystems.com/en/careers/)

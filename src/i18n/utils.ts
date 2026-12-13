@@ -25,6 +25,6 @@ export function absoluteUrl(siteUrl: string, path: string): string {
 }
 
 /** Tutte le varianti di lingua della pagina corrente: alimenta hreflang e switcher. */
-export function alternatesFor(key: RouteKey, ...rest: string[]) {
-  return LOCALES.map((locale) => ({ locale, path: pathFor(locale, key, ...rest) }));
+export function alternatesFor(key: RouteKey, rest?: Partial<Record<Locale, string[]>>) {
+  return LOCALES.map((locale) => ({ locale, path: pathFor(locale, key, ...(rest?.[locale] ?? [])) }));
 }
