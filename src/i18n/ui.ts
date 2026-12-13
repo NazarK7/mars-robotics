@@ -291,6 +291,13 @@ export const ui = {
       ceoEyebrow: 'Management',
       ceoBio: 'In industrial automation since 1997, with robot programming and commissioning projects for automotive manufacturers and Tier-1 suppliers in nine countries.',
       ceoLinkedIn: 'LinkedIn profile',
+      teamTitle: 'The team',
+      teamBody: 'Five programmers who commission the robot, the PLC and the camera together, on the same line.',
+      teamRoles: {
+        lead: 'Senior lead programmer: robot, PLC and vision',
+        robot: 'Robot programmers',
+        plc: 'PLC programmers',
+      },
       principlesTitle: 'How we work',
       principles: [
         {
@@ -736,6 +743,13 @@ export const ui = {
       ceoEyebrow: 'Dirección',
       ceoBio: 'En la automatización industrial desde 1997, con proyectos de programación y puesta en marcha de robots para fabricantes de automoción y proveedores Tier-1 en nueve países.',
       ceoLinkedIn: 'Perfil de LinkedIn',
+      teamTitle: 'El equipo',
+      teamBody: 'Cinco programadores que ponen en marcha el robot, el PLC y la cámara juntos, en la misma línea.',
+      teamRoles: {
+        lead: 'Programador jefe sénior: robot, PLC y visión',
+        robot: 'Programadores de robots',
+        plc: 'Programadores de PLC',
+      },
       principlesTitle: 'Cómo trabajamos',
       principles: [
         {
@@ -1179,6 +1193,13 @@ export const ui = {
       ceoEyebrow: 'Direzione',
       ceoBio: 'Nell\u2019automazione industriale dal 1997, con progetti di programmazione e messa in servizio robot per costruttori automotive e fornitori Tier-1 in nove paesi.',
       ceoLinkedIn: 'Profilo LinkedIn',
+      teamTitle: 'La squadra',
+      teamBody: 'Cinque programmatori che mettono in servizio robot, PLC e telecamera insieme, sulla stessa linea.',
+      teamRoles: {
+        lead: 'Programmatore capo senior: robot, PLC e visione',
+        robot: 'Programmatori robot',
+        plc: 'Programmatori PLC',
+      },
       principlesTitle: 'Come lavoriamo',
       principles: [
         {
@@ -1622,6 +1643,13 @@ export const ui = {
       ceoEyebrow: 'Geschäftsführung',
       ceoBio: 'Seit 1997 in der Industrieautomation, mit Projekten zur Roboterprogrammierung und Inbetriebnahme für Automobilhersteller und Tier-1-Zulieferer in neun Ländern.',
       ceoLinkedIn: 'LinkedIn-Profil',
+      teamTitle: 'Das Team',
+      teamBody: 'Fünf Programmierer, die Roboter, SPS und Kamera gemeinsam an derselben Linie in Betrieb nehmen.',
+      teamRoles: {
+        lead: 'Leitender Senior-Programmierer: Roboter, SPS und Bildverarbeitung',
+        robot: 'Roboterprogrammierer',
+        plc: 'SPS-Programmierer',
+      },
       principlesTitle: 'Wie wir arbeiten',
       principles: [
         {
