@@ -45,7 +45,8 @@ export const CEO = {
   initials: 'CC',
   jobTitle: 'CEO',
   photo: null as string | null,
-  automationSince: 1997,
+  /** Dato confermato da Ciro (21/12/2026). Se cambia: ceoBio in i18n/ui.ts e llms*.txt. */
+  experienceYears: '37+',
   countries: 9,
 } as const;
 
@@ -86,6 +87,8 @@ export const SKILLS = [
   'ABB RAPID', 'ABB SafeMove', 'KUKA KRL', 'Siemens S7-1500', 'Siemens S7-1200', 'TIA Portal',
   'SCL', 'Siemens Safety', 'PROFINET', 'Cognex In-Sight', 'Machine vision',
   'TCP calibration', 'Work object calibration', 'ISO 13849-1', 'ISO 10218',
+  'Robot cell troubleshooting', 'Robot cell alignment', 'Root cause analysis', 'Robot payload definition',
+  'Camera-to-robot calibration',
   'PLC programming', 'Offline programming', 'Virtual commissioning', 'Cycle time optimization',
   'Resistance spot welding', 'Sealing and dispensing', 'Roller hemming', 'Electric motor assembly',
 ] as const;

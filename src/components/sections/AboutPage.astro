@@ -23,7 +23,7 @@ const a = t.aboutPage;
 
 const facts = [
     { value: String(TEAM.size), label: a.facts.team },
-    { value: String(CEO.automationSince), label: a.facts.automationSince },
+    { value: CEO.experienceYears, label: a.facts.experience },
     { value: String(CEO.countries), label: a.facts.countries },
     { value: String(FOUNDED_YEAR), label: a.facts.onSiteSince },
     { value: a.facts.sectorsValue, label: a.facts.sectors },
@@ -151,6 +151,12 @@ const facts = [
                     ))
                 }
             </ul>
+            <h2 class="mt-12 text-2xl font-extrabold leading-tight sm:text-3xl">
+                {a.supplierTitle}
+            </h2>
+            <p class="mt-3 text-sm leading-relaxed text-steel-400 lg:text-base">
+                {a.supplierBody}
+            </p>
         </div>
     </div>
 </section>

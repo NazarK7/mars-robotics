@@ -4,11 +4,13 @@ import { type Locale } from '../../i18n/ui';
 import { useTranslations, pathFor } from '../../i18n/utils';
 import PlatformStrip from './PlatformStrip.astro';
 import { BRAND_KEYS, BRAND_NAMES, BRAND_PAGES, BRAND_SLUGS } from '../../i18n/brandPages';
+import { CELL_PAGE } from '../../i18n/cellPage';
 
 interface Props { locale: Locale; }
 const { locale } = Astro.props;
 const t = useTranslations(locale);
 const brandCopy = BRAND_PAGES[locale];
+const cell = CELL_PAGE[locale];
 ---
 <section class="border-b border-steel-800 py-20 lg:py-28">
   <div class="mx-auto max-w-[1400px] px-5 lg:px-10">
@@ -50,6 +52,20 @@ const brandCopy = BRAND_PAGES[locale];
         </li>
       ))}
     </ul>
+  </div>
+</section>
+
+<section class="border-b border-steel-800 bg-steel-900/30 py-16 lg:py-20">
+  <div class="mx-auto max-w-[1400px] px-5 lg:px-10">
+    <h2 class="max-w-[24ch] text-3xl font-extrabold leading-tight sm:text-4xl">{cell.teaserTitle}</h2>
+    <p class="mt-3 max-w-[60ch] text-sm leading-relaxed text-steel-400 lg:text-base">{cell.teaserBody}</p>
+    <a href={pathFor(locale, 'cell')}
+       class="mt-8 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-azure hover:text-brand">
+      {cell.linkLabel}
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M3 8h10M9 4l4 4-4 4" />
+      </svg>
+    </a>
   </div>
 </section>
 

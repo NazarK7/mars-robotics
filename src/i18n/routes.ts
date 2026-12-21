@@ -5,6 +5,7 @@ export const ROUTES = {
   home: { en: '', es: '', it: '', de: '' },
   services: { en: 'services', es: 'servicios', it: 'servizi', de: 'leistungen' },
   applications: { en: 'applications', es: 'aplicaciones', it: 'applicazioni', de: 'anwendungen' },
+  cell: { en: 'robot-cell-troubleshooting', es: 'diagnostico-celulas-robotizadas', it: 'diagnosi-celle-robotizzate', de: 'fehlersuche-roboterzellen' },
   projects: { en: 'projects', es: 'proyectos', it: 'progetti', de: 'projekte' },
   about: { en: 'about', es: 'empresa', it: 'azienda', de: 'unternehmen' },
   careers: { en: 'careers', es: 'empleo', it: 'lavora-con-noi', de: 'karriere' },

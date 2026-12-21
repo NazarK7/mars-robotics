@@ -27,5 +27,8 @@ pnpm-debug.log*
 .vercel
 .env*
 
+# documenti interni (dati di clienti e stazioni): mai nel repo
+private_files/
+
 src/files_paths
 !.env.example

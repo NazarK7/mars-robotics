@@ -6,6 +6,7 @@ import { useTranslations, pathFor } from "../../i18n/utils";
 import {
   BRAND_KEYS, BRAND_NAMES, BRAND_PAGES, BRAND_SLUGS, brandFaq, type BrandKey,
 } from "../../i18n/brandPages";
+import { CELL_PAGE } from "../../i18n/cellPage";
 
 interface Props { locale: Locale; brand: BrandKey; }
 const { locale, brand } = Astro.props;
@@ -93,6 +94,10 @@ const others = BRAND_KEYS.filter((k) => k !== brand);
       <a href={pathFor(locale, "services")}
          class="font-display text-base font-semibold text-steel-200 transition-colors hover:text-brand">
         {copy.allServices}
+      </a>
+      <a href={pathFor(locale, "cell")}
+         class="font-display text-base font-semibold text-steel-200 transition-colors hover:text-brand">
+        {CELL_PAGE[locale].linkLabel}
       </a>
     </div>
   </div>

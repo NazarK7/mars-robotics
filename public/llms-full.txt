@@ -15,6 +15,21 @@ MA.R.S. Robotic Systems does not sell hardware and does not build production lin
 - **Offline programming & virtual commissioning** — Simulation before steel. Reach, cycle and collisions validated while the cell is still a CAD model.
 - **Machine safety** — Safety functions such as ABB SafeMove and Siemens Safety programs configured and tested on the real cell, to ISO 13849-1 and ISO 10218. MA.R.S. does not issue CE certification.
 - **Cycle time optimization** — Motion and communication tuned together.
+- **Robot cell troubleshooting and alignment** — Root cause analysis on installed cells with collisions, scrap or frequent stops, including cells programmed by others. Ends with a written report and staff training.
+
+## Robot cell troubleshooting: method and cases
+
+Each calibration in a robot cell depends on the one before it: 1) robot calibration, 2) TCP, 3) work objects / frames, 4) camera-to-robot calibration (scale and orientation), 5) vision offsets. A wrong TCP makes every later step wrong, so MA.R.S. aligns the cell first and programs afterwards.
+
+Method: measure (real data, Python and 3D analysis, controller logs), find the physical or geometric cause, correct the system (TCP, frames, load, scaling), standardise, document and train.
+
+Anonymous cases:
+
+- **Handling, collisions several times a day** — Load data were wrong and arm deflection was not compensated. New software with correct load data per state and deflection compensation. No collisions after the new software and staff training.
+- **Glue dispensing with an Atlas Copco system** — Scaling between TCP speed and flow rate was wrong, with communication delay. Scaling and data exchange corrected. Process stable at constant parameters.
+- **ABB SafeMove** — Incorrect zones near operator areas. Zones corrected, optimised and validated with signed approval reports.
+
+Details: https://marsroboticsystems.com/en/robot-cell-troubleshooting/
 
 ## Applications / processes run in production
 
@@ -43,9 +58,10 @@ Plant, application and period. Customer names available under NDA only — MA.R.
 - CIF: B93254803 / EU VAT: ESB93254803
 - Founded: 2013
 - Team: 5 programmers (1 senior lead for robot, PLC and vision; 2 robot programmers; 2 PLC programmers)
-- Management: Ciro Capelletta (CEO and founder), in industrial automation since 1997, on-site projects in 9 countries
+- Management: Ciro Capelletta (CEO and founder), 37+ years of experience in industrial automation, on-site projects in 9 countries
 - Languages: English, Spanish, Italian, Polish, German
 - Customers: line integrators, automotive OEMs, Tier-1 suppliers; Europe and worldwide
+- Registered supplier of COMAU and the Volkswagen Group (can take part in their tenders)
 - Certified training: ABB, FANUC, KUKA, Cognex
 
 ## Pages
@@ -57,6 +73,7 @@ Plant, application and period. Customer names available under NDA only — MA.R.
 - [KUKA robot programming](https://marsroboticsystems.com/en/services/kuka-robot-programming/)
 - [COMAU robot programming](https://marsroboticsystems.com/en/services/comau-robot-programming/)
 - [Siemens PLC programming](https://marsroboticsystems.com/en/services/siemens-plc-programming/)
+- [Robot cell troubleshooting](https://marsroboticsystems.com/en/robot-cell-troubleshooting/)
 - [Projects](https://marsroboticsystems.com/en/projects/)
 - [About](https://marsroboticsystems.com/en/about/)
 - [Contact](https://marsroboticsystems.com/en/contact/)

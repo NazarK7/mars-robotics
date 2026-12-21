@@ -9,6 +9,7 @@ MA.R.S. Robotic Systems S.L. does not sell hardware and does not build lines. Li
 - PLC programming: Siemens S7-1200/1500 in TIA Portal (SCL, Safety, PROFINET), Allen-Bradley
 - Machine vision: Cognex In-Sight, Keyence, ISRA, VMT, INOS (part location, robot guidance, in-line inspection)
 - Commissioning of robot cells and lines: I/O and safety checks, TCP and work object calibration
+- Robot cell troubleshooting: root cause of collisions, scrap and stops (TCP, work objects, payload, camera-to-robot calibration, PLC signal scaling, SafeMove)
 - Machine safety functions to ISO 13849-1 and ISO 10218 (configuration and tests on the real cell; no CE certification)
 - Offline programming, virtual commissioning and cycle time optimization
 
@@ -16,7 +17,8 @@ MA.R.S. Robotic Systems S.L. does not sell hardware and does not build lines. Li
 - Legal name: MA.R.S. Robotic Systems S.L. (CIF B93254803, EU VAT ESB93254803)
 - Address: Calle José Burguera 37, P. 1-1, 46400 Cullera (Valencia), Spain
 - Team: 5 programmers (1 senior lead for robot, PLC and vision; 2 robot programmers; 2 PLC programmers)
-- CEO: Ciro Capelletta, in industrial automation since 1997, on-site projects in 9 countries
+- CEO: Ciro Capelletta, 37+ years of experience in industrial automation, on-site projects in 9 countries
+- Registered supplier of COMAU and the Volkswagen Group (can take part in their tenders)
 - Certified training: ABB, FANUC, KUKA, Cognex
 - Languages: English, Spanish, Italian, Polish, German
 - Customers: line integrators, automotive OEMs, Tier-1 suppliers
@@ -32,6 +34,7 @@ MA.R.S. Robotic Systems S.L. does not sell hardware and does not build lines. Li
 - [KUKA robot programming](https://marsroboticsystems.com/en/services/kuka-robot-programming/): KRL, safety tests, TCP/base calibration
 - [COMAU robot programming](https://marsroboticsystems.com/en/services/comau-robot-programming/): programming, safety tests, TCP/frame calibration
 - [Siemens PLC programming](https://marsroboticsystems.com/en/services/siemens-plc-programming/): S7-1200/1500, TIA Portal, SCL, Safety, PROFINET
+- [Robot cell troubleshooting](https://marsroboticsystems.com/en/robot-cell-troubleshooting/): symptoms and causes, calibration order, 5-step method, anonymous real cases, FAQ
 - [Projects](https://marsroboticsystems.com/en/projects/): automotive plants, applications and periods (customer names under NDA)
 - [Team and company](https://marsroboticsystems.com/en/about/): team, key facts, certified training
 - [Careers](https://marsroboticsystems.com/en/careers/): robot and PLC programmer jobs with travel

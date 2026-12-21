@@ -20,6 +20,8 @@ import ServicesPage from "../../components/sections/ServicesPage.astro";
 import LegalNoticePage from "../../components/sections/legal/LegalNoticePage.astro";
 import AboutPage from "../../components/sections/AboutPage.astro";
 import ProjectsPage from "../../components/sections/ProjectsPage.astro";
+import CellPage from "../../components/sections/CellPage.astro";
+import { CELL_PAGE, CELL_PAGE_DATES, CELL_SERVICE_TYPE } from "../../i18n/cellPage";
 import { PROJECTS_PAGE, CASE_STUDIES } from "../../i18n/projectsPage";
 import { DEPLOYMENTS, cityName } from "../../config/site";
 
@@ -32,6 +34,7 @@ export const SHELL_ROUTE_KEYS = [
   "legal",
   "about",
   "projects",
+  "cell",
 ] as const;
 type ShellRouteKey = (typeof SHELL_ROUTE_KEYS)[number];
 
@@ -83,6 +86,10 @@ const pageMeta: Record<ShellRouteKey, { title: string; description: string }> =
     projects: {
       title: PROJECTS_PAGE[locale].title,
       description: PROJECTS_PAGE[locale].description,
+    },
+    cell: {
+      title: CELL_PAGE[locale].title,
+      description: CELL_PAGE[locale].description,
     },
   };
 const { title, description } = pageMeta[routeKey];
@@ -169,8 +176,59 @@ const projectsNode = {
   }),
 };
 
+// Diagnosi celle: servizio + articolo tecnico firmato dal CEO + FAQ visibili in pagina.
+const cell = CELL_PAGE[locale];
+const cellNodes = [
+  {
+    ...breadcrumb,
+    itemListElement: [
+      breadcrumb.itemListElement[0],
+      { "@type": "ListItem", position: 2, name: t.meta.servicesTitle, item: absoluteUrl(SITE.url, pathFor(locale, "services")) },
+      { "@type": "ListItem", position: 3, name: cell.h1, item: canonical },
+    ],
+  },
+  {
+    "@type": "Service",
+    "@id": `${canonical}#service`,
+    name: cell.h1,
+    serviceType: CELL_SERVICE_TYPE,
+    description: cell.lede,
+    provider: { "@id": `${SITE.url}/#organization` },
+    areaServed: AREA_SERVED_SCHEMA,
+    audience: {
+      "@type": "BusinessAudience",
+      audienceType: "Automotive OEMs, Tier-1 suppliers and line integrators",
+    },
+    url: canonical,
+  },
+  {
+    "@type": "TechArticle",
+    "@id": `${canonical}#article`,
+    headline: cell.h1,
+    description: cell.description,
+    author: { "@id": `${SITE.url}/#ceo` },
+    publisher: { "@id": `${SITE.url}/#organization` },
+    datePublished: CELL_PAGE_DATES.published,
+    dateModified: CELL_PAGE_DATES.modified,
+    image: `${SITE.url}/og/default.jpg`,
+    mainEntityOfPage: { "@id": `${canonical}#webpage` },
+    inLanguage: locale,
+  },
+  {
+    "@type": "FAQPage",
+    "@id": `${canonical}#faq`,
+    mainEntity: cell.faq.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  },
+];
+
 const extraGraph =
-  routeKey === "projects"
+  routeKey === "cell"
+    ? cellNodes
+    : routeKey === "projects"
     ? [breadcrumb, projectsNode]
     : routeKey === "contact"
     ? [breadcrumb, contactPageNode]
@@ -209,6 +267,7 @@ const extraGraph =
     {routeKey === "legal" && <LegalNoticePage locale={locale} />}
     {routeKey === "about" && <AboutPage locale={locale} />}
     {routeKey === "projects" && <ProjectsPage locale={locale} />}
+    {routeKey === "cell" && <CellPage locale={locale} />}
     {
       routeKey === "careers" && (
         <section class="border-b border-steel-800 py-20 lg:py-28">

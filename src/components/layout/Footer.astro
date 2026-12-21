@@ -3,6 +3,7 @@
 import { LOCALE_META, type Locale } from "../../i18n/ui";
 import { useTranslations, pathFor } from "../../i18n/utils";
 import { SLUG_ROUTE_KEYS } from "../../i18n/routes";
+import { CELL_PAGE } from "../../i18n/cellPage";
 import { SITE } from "../../config/site";
 
 interface Props {
@@ -63,6 +64,14 @@ const trustpilotLocale = LOCALE_META[locale].ogLocale.replace("_", "-");
               </li>
             ))
           }
+          <li>
+            <a
+              href={pathFor(locale, "cell")}
+              class="text-sm text-steel-400 transition-colors hover:text-brand"
+            >
+              {CELL_PAGE[locale].linkLabel}
+            </a>
+          </li>
         </ul>
       </nav>
 

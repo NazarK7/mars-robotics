@@ -1,0 +1,183 @@
+---
+// src/components/sections/CellPage.astro
+// Pagina "Diagnosi e allineamento celle robotizzate". Testi in i18n/cellPage.ts.
+import { LOCALE_META, type Locale } from "../../i18n/ui";
+import { useTranslations, pathFor } from "../../i18n/utils";
+import { CELL_PAGE, CELL_PAGE_DATES } from "../../i18n/cellPage";
+import { BRAND_KEYS, BRAND_NAMES, BRAND_PAGES, BRAND_SLUGS } from "../../i18n/brandPages";
+import { CEO } from "../../config/site";
+
+interface Props { locale: Locale; }
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const c = CELL_PAGE[locale];
+const updated = new Intl.DateTimeFormat(LOCALE_META[locale].ogLocale.replace("_", "-"), {
+  dateStyle: "long", timeZone: "UTC",
+}).format(new Date(CELL_PAGE_DATES.modified));
+const h2 = "max-w-[28ch] text-3xl font-extrabold leading-tight sm:text-4xl";
+const label = "font-mono text-[11px] uppercase tracking-[0.2em] text-brand";
+---
+
+<section class="border-b border-steel-800 py-20 lg:py-28">
+  <div class="mx-auto max-w-[1400px] px-5 lg:px-10">
+    <nav aria-label="Breadcrumb" class="font-mono text-[11px] uppercase tracking-[0.2em]">
+      <a href={pathFor(locale, "services")} class="text-steel-500 transition-colors hover:text-brand">{t.nav.services}</a>
+      <span class="mx-2 text-steel-600" aria-hidden="true">/</span>
+      <span class="text-brand">{c.linkLabel}</span>
+    </nav>
+    <h1 class="mt-3 max-w-[24ch] text-4xl font-extrabold leading-[1.05] sm:text-5xl lg:text-[3.5rem]">{c.h1}</h1>
+    <p class="mt-5 max-w-[60ch] text-base leading-relaxed text-steel-400 lg:text-lg">{c.lede}</p>
+    <p class="mt-6 text-sm text-steel-400">
+      {c.bylineLabel} <a href={pathFor(locale, "about")} class="text-steel-200 hover:text-brand">{CEO.name}</a>, {CEO.jobTitle}
+      <span aria-hidden="true"> · </span>
+      {c.updatedLabel} <time datetime={CELL_PAGE_DATES.modified}>{updated}</time>
+    </p>
+    <p class="mt-3 max-w-[60ch] text-sm leading-relaxed text-steel-400">{t.aboutPage.supplierBody}</p>
+  </div>
+</section>
+
+<section class="border-b border-steel-800 py-16 lg:py-20">
+  <div class="mx-auto max-w-[1400px] px-5 lg:px-10">
+    <h2 class={h2}>{c.symptomsTitle}</h2>
+    <table class="mt-10 w-full border-collapse text-left text-sm leading-relaxed lg:text-base">
+      <thead>
+        <tr class="border-b border-steel-800">
+          <th scope="col" class={`w-2/5 py-3 pr-5 font-normal ${label}`}>{c.colSymptom}</th>
+          <th scope="col" class={`py-3 font-normal ${label}`}>{c.colCause}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {c.symptoms.map((s) => (
+          <tr class="border-b border-steel-800 align-top">
+            <th scope="row" class="py-5 pr-5 font-bold text-steel-50">{s.symptom}</th>
+            <td class="py-5 text-steel-400">{s.cause}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="border-b border-steel-800 bg-steel-900/30 py-16 lg:py-20">
+  <div class="mx-auto max-w-[1400px] px-5 lg:px-10">
+    <h2 class={h2}>{c.chainTitle}</h2>
+    <p class="mt-4 max-w-[60ch] text-base leading-relaxed text-steel-400">{c.chainIntro}</p>
+    <ol class="mt-10 grid border-l border-t border-steel-800 lg:grid-cols-5">
+      {c.chain.map((step, i) => (
+        <li class="border-b border-r border-steel-800 bg-steel-950 p-6">
+          <span class="font-mono text-[11px] tracking-[0.2em] text-brand" aria-hidden="true">0{i + 1}</span>
+          <h3 class="mt-2 text-lg font-bold text-steel-50">{step.name}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-steel-400">{step.body}</p>
+        </li>
+      ))}
+    </ol>
+    <p class="mt-8 max-w-[70ch] text-base leading-relaxed text-steel-200">{c.chainOutro}</p>
+  </div>
+</section>
+
+<section class="border-b border-steel-800 py-16 lg:py-20">
+  <div class="mx-auto max-w-[1400px] px-5 lg:px-10">
+    <h2 class={h2}>{c.scopeTitle}</h2>
+    <ul class="mt-10 grid border-l border-t border-steel-800 md:grid-cols-2">
+      {c.scope.map((item) => (
+        <li class="flex gap-4 border-b border-r border-steel-800 p-6 text-sm leading-relaxed text-steel-200 lg:p-7 lg:text-base">
+          <span class="mt-2 h-1.5 w-1.5 shrink-0 bg-brand" aria-hidden="true"></span>
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<section class="border-b border-steel-800 bg-steel-900/30 py-16 lg:py-20">
+  <div class="mx-auto max-w-[1400px] px-5 lg:px-10">
+    <h2 class={h2}>{c.methodTitle}</h2>
+    <ol class="mt-10 divide-y divide-steel-800 border-y border-steel-800">
+      {c.method.map((step, i) => (
+        <li class="grid gap-x-8 gap-y-1 py-5 sm:grid-cols-[3rem_16rem_1fr] sm:items-baseline">
+          <span class="font-mono text-[11px] tracking-[0.2em] text-brand" aria-hidden="true">0{i + 1}</span>
+          <h3 class="text-lg font-bold text-steel-50">{step.name}</h3>
+          <p class="text-sm leading-relaxed text-steel-400 lg:text-base">{step.body}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<section class="border-b border-steel-800 py-16 lg:py-20">
+  <div class="mx-auto max-w-[1400px] px-5 lg:px-10">
+    <h2 class={h2}>{c.casesTitle}</h2>
+    <p class="mt-3 text-sm leading-relaxed text-steel-400">{c.casesNote}</p>
+    <div class="mt-10 grid border-l border-t border-steel-800">
+      {c.cases.map((k) => (
+        <article class="border-b border-r border-steel-800 p-6 lg:p-9">
+          <h3 class="text-2xl font-extrabold leading-tight text-steel-50">{k.name}</h3>
+          <div class="mt-6 grid gap-8 lg:grid-cols-3">
+            {[[c.problem, k.problem], [c.work, k.work], [c.result, k.result]].map(([name, body]) => (
+              <div>
+                <h4 class={label}>{name}</h4>
+                <p class="mt-3 text-sm leading-relaxed text-steel-200">{body}</p>
+              </div>
+            ))}
+          </div>
+        </article>
+      ))}
+    </div>
+    <h3 class="mt-14 text-xl font-extrabold text-steel-50">{c.moreCasesTitle}</h3>
+    <ul class="mt-5 max-w-[80ch] space-y-3 text-sm leading-relaxed text-steel-400 lg:text-base">
+      {c.moreCases.map((item) => (
+        <li class="flex gap-4">
+          <span class="mt-2 h-1.5 w-1.5 shrink-0 bg-brand" aria-hidden="true"></span>
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<section class="border-b border-steel-800 py-16 lg:py-20">
+  <div class="mx-auto max-w-[1400px] px-5 lg:px-10">
+    <h2 class={h2}>{c.faqTitle}</h2>
+    <div class="mt-10 divide-y divide-steel-800 border-y border-steel-800">
+      {c.faq.map((item) => (
+        <details class="group py-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
+            <h3 class="font-display text-lg font-bold text-steel-50">{item.q}</h3>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"
+                 class="shrink-0 text-steel-400 transition-transform group-open:rotate-180" aria-hidden="true">
+              <path d="M3 6l5 5 5-5" />
+            </svg>
+          </summary>
+          <p class="mt-3 max-w-[70ch] text-sm leading-relaxed text-steel-400">{item.a}</p>
+        </details>
+      ))}
+    </div>
+
+    <div class="mt-12 flex flex-wrap items-center gap-x-6 gap-y-3">
+      {BRAND_KEYS.map((k) => (
+        <a href={pathFor(locale, "services", BRAND_SLUGS[k][locale])}
+           class="font-display text-base font-semibold text-steel-200 transition-colors hover:text-brand">
+          {BRAND_NAMES[k]}
+        </a>
+      ))}
+      <a href={pathFor(locale, "services")}
+         class="font-display text-base font-semibold text-steel-200 transition-colors hover:text-brand">
+        {BRAND_PAGES[locale].allServices}
+      </a>
+    </div>
+    <p class="mt-6 max-w-[80ch] text-xs leading-relaxed text-steel-500">{t.platforms.note}</p>
+  </div>
+</section>
+
+<section class="bg-brand text-brand-ink">
+  <div class="mx-auto grid max-w-[1400px] gap-8 px-5 py-16 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-16 lg:px-10 lg:py-20">
+    <h2 class="max-w-[22ch] text-3xl font-extrabold leading-tight sm:text-4xl lg:text-[2.75rem]">{c.ctaTitle}</h2>
+    <a href={pathFor(locale, "contact")}
+       class="inline-flex shrink-0 items-center gap-2 bg-brand-ink px-7 py-4 font-display text-sm font-bold uppercase tracking-wider text-brand transition-opacity hover:opacity-90">
+      {t.hero.ctaPrimary}
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M3 8h10M9 4l4 4-4 4" />
+      </svg>
+    </a>
+  </div>
+</section>
