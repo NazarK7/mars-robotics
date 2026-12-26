@@ -9,8 +9,8 @@
 // esegue gli hook in ordine, quindi config.json qui esiste già.
 //
 // CSP volutamente minima: limita framing, <base>, plugin e destinazione dei
-// form, senza toccare gli script (Google Analytics, Trustpilot e Vercel
-// Analytics restano gestiti dal consenso cookie). L'area admin ha in più una
+// form, senza toccare gli script (Google Analytics, Trustpilot, Vercel
+// Analytics e Ahrefs restano gestiti dal consenso cookie). L'area admin ha in più una
 // CSP restrittiva propria (src/lib/admin-auth.ts).
 import { readFile, writeFile } from 'node:fs/promises';
 

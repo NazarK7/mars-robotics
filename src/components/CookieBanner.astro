@@ -12,6 +12,8 @@
 //   "denied"; gtag.js viene scaricato da qui solo dopo il consenso a
 //   "Statistiche" (nessuna richiesta a Google, nessun cookie _ga prima).
 // - Vercel Analytics: import() dinamico solo dopo consenso a "Statistiche".
+// - Ahrefs Web Analytics: analytics.js caricato solo dopo consenso a
+//   "Statistiche".
 // - Trustpilot: lo script del widget si carica solo dopo il consenso a
 //   "Contenuti esterni"; senza consenso nel footer resta il semplice link.
 import { type Locale } from "../i18n/ui";
@@ -143,17 +145,20 @@ const checkboxClass =
 </div>
 
 <script>
-    import { GA_MEASUREMENT_ID } from "../config/site";
+    import { AHREFS_ANALYTICS_KEY, GA_MEASUREMENT_ID } from "../config/site";
 
     const STORAGE_KEY = "mars_cookie_consent";
     // v2 (dic 2026): con la v1 "Statistiche" era pre-spuntata, quindi quei
     // consensi non sono validi e vanno richiesti di nuovo. Aggiunta anche la
     // categoria "Contenuti esterni" (Trustpilot).
-    const CONSENT_VERSION = 2;
+    // v3 (dic 2026): Ahrefs aggiunto a "Statistiche"; chi aveva accettato
+    // lo aveva fatto solo per Vercel e Google, quindi si chiede di nuovo.
+    const CONSENT_VERSION = 3;
     // La Guida AEPD sull'uso dei cookie (maggio 2024) raccomanda di far
     // ripetere la scelta all'utente al massimo ogni 24 mesi.
     const CONSENT_MAX_AGE_MS = 24 * 30 * 24 * 60 * 60 * 1000;
     const GA_SRC = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
+    const AHREFS_SRC = "https://analytics.ahrefs.com/analytics.js";
     const TRUSTPILOT_SRC =
         "https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js";
 
@@ -195,16 +200,25 @@ const checkboxClass =
         return consent;
     }
 
-    function loadScript(src: string, onload?: () => void) {
-        if (document.querySelector(`script[src="${src}"]`)) return;
+    function findScript(src: string) {
+        return document.querySelector<HTMLScriptElement>(
+            `script[src="${src}"]`,
+        );
+    }
+
+    /** Aggiunge lo script una sola volta; restituisce sempre il suo elemento. */
+    function loadScript(src: string, onload?: () => void): HTMLScriptElement {
+        const existing = findScript(src);
+        if (existing) return existing;
         const script = document.createElement("script");
         script.async = true;
         script.src = src;
         if (onload) script.addEventListener("load", onload, { once: true });
         document.head.appendChild(script);
+        return script;
     }
 
-    // --- Google Analytics + Vercel Analytics (categoria "Statistiche") ---
+    // --- Google, Vercel e Ahrefs Analytics (categoria "Statistiche") ---
 
     let gaConfigured = false;
     let vercelInjected = false;
@@ -233,6 +247,10 @@ const checkboxClass =
                     // client): non deve impedire il resto.
                 });
         }
+
+        // analytics.js legge data-key a ogni evento: impostarla qui vale sia
+        // al primo caricamento sia se il consenso viene ridato dopo una revoca.
+        loadScript(AHREFS_SRC).dataset.key = AHREFS_ANALYTICS_KEY;
     }
 
     /** Cancella i cookie _ga / _ga_* rimasti da un consenso revocato. GA li
@@ -261,6 +279,8 @@ const checkboxClass =
             analytics_storage: "denied",
         });
         deleteGaCookies();
+        // Senza data-key lo script Ahrefs già in pagina non invia più nulla.
+        findScript(AHREFS_SRC)?.removeAttribute("data-key");
     }
 
     // --- Trustpilot (categoria "Contenuti esterni") ---

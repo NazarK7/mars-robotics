@@ -3,7 +3,9 @@ import type { Locale } from '../i18n/ui';
 
 export const FOUNDED_YEAR = 2013;
 export const GA_MEASUREMENT_ID = 'G-BZNL3BLNEJ';
-export const POLICY_EFFECTIVE_DATE = '2026-12-10';
+/** Chiave pubblica del progetto Ahrefs Web Analytics (data-key dello snippet). */
+export const AHREFS_ANALYTICS_KEY = '71OcmihbyONSoq+chJMlbw';
+export const POLICY_EFFECTIVE_DATE = '2026-12-26';
 export const SITE = {
   url: 'https://marsroboticsystems.com',
   legalName: 'MA.R.S. Robotic Systems S.L.',
